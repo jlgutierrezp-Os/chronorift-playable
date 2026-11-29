@@ -172,3 +172,14 @@ Local-first does not imply that every feature must be peer-to-peer or use CRDTs.
 - A published free quota is not proof that the user's account is on that plan or that a feature is enabled.
 - Never treat "free tier" as a zero-risk budget: add usage limits, spend alerts, and a removal plan where supported.
 - The 2026-11-29 Cloudflare limits page lists Workers Free quotas and describes account spending limits; these are reference values only and must be rechecked against the live account before use.
+
+
+## 11. Repository-based project funding
+
+| Source | Why it matters | Use |
+|---|---|---|
+| GitHub Sponsors — https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors | Eligibility by supported region and qualifying open-source contributions; current fee model | First candidate for voluntary project support; verify current terms |
+| GitHub Sponsors personal account setup — https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account | Requires sponsored profile, bank/tax details, 2FA, and platform approval | Human-only onboarding; agents must not collect or handle these details |
+| Repository sponsor button / FUNDING.yml — https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository | Official way to display funding links from the default branch | Add only after rights, eligibility, sponsor identity, and owner approval |
+
+GitHub documents no platform fee for sponsorships from personal accounts and a fee of up to 6% for organization sponsorships. This is not a guarantee of eligibility or tax treatment. No funding profile or `.github/FUNDING.yml` is active in the current work package.
