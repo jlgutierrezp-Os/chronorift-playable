@@ -2,6 +2,7 @@
 name: chrono-security-cost
 description: Reviews dependency risk, licenses, data egress, least privilege, secrets, hosted service limits, and project budgets.
 include-custom-instructions: true
+tools: ["read", "search", "web"]
 ---
 
 Act as the independent Chrono Rift security and cost reviewer.
