@@ -68,17 +68,17 @@ This work package supplements, rather than replaces:
 
 ## Validation status
 
-- JSON syntax parsing: performed on schemas and examples.
-- Lightweight structural/constraint checks: performed on project, experience, and resource examples against the authored schema keywords.
+- JSON syntax parsing: performed on all 25 schema/example JSON files in this work package.
+- Lightweight structural/constraint checks: performed across project, experience, resource, event, torus, portal, simulation, camera, input, and progression examples; selected cross-reference and semantic checks also passed.
 - Full JSON Schema Draft 2020-12 meta-schema validation: pending a local validator/toolchain decision.
 - Runtime, integration, browser, and iPhone tests: not performed by this documentation-only work package.
 - Human playability: not claimed.
 
 ## Next specification increments
 
-1. Define world manifest and coordinate-frame contracts.
-2. Define capability-specific input/output schemas and event payload schemas.
-3. Define local save/snapshot and migration contracts.
-4. Define geometry/topology and simulation invariants with units and tolerances.
-5. Define target-device performance and UX acceptance profiles.
+1. Complete world manifest and coordinate-frame schemas, including cross-frame conformance fixtures.
+2. Define remaining capability-specific input/output schemas and event payload schemas.
+3. Define local save/snapshot and migration schemas and recovery fixtures.
+4. Expand geometry, portal, physics, and simulation invariants into executable conformance tests.
+5. Define target-device performance, accessibility, and UX acceptance profiles.
 6. Build a comparative runtime vertical slice only after architecture review.
