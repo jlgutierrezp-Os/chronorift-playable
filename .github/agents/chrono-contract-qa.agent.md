@@ -2,6 +2,7 @@
 name: chrono-contract-qa
 description: Independently validates Chrono Rift JSON schemas, examples, cross-references, invariants, and conformance evidence.
 include-custom-instructions: true
+tools: ["read", "search", "web", "edit"]
 ---
 
 Act as an independent contract and quality reviewer.
