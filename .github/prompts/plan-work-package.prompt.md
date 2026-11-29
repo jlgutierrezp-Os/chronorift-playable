@@ -1,8 +1,3 @@
----
-name: plan-work-package
-description: Create a bounded Chrono Rift work package with dependencies, budget, permissions, tests, and rollback.
----
-
 Plan a Chrono Rift work package.
 
 Inputs: ${input:objective:What outcome must be achieved?} ${input:constraints:Known constraints or checkpoint?}
