@@ -22,6 +22,12 @@ Provide one entry point to the current architecture, contracts, methods, operati
 | Architecture | [Local-first Data & Recovery Contract](architecture/CHRONO_LOCAL_FIRST_DATA_AND_RECOVERY_CONTRACT_V1.md) | Meso/Micro | Candidate |
 | Architecture | [Project Lifecycle State Machine](architecture/CHRONO_PROJECT_LIFECYCLE_STATE_MACHINE_V1.md) | Meso | Candidate |
 | Validation | [Cross-Experience Conformance Matrix](validation/CHRONO_CROSS_EXPERIENCE_CONFORMANCE_MATRIX_V1.md) | Meso/Micro | Candidate |
+| Contract | [Torus Surface Schema](contracts/CHRONO_TORUS_SURFACE_V1.schema.json) | Atomic | Draft |
+| Contract | [Portal Pair Schema](contracts/CHRONO_PORTAL_PAIR_V1.schema.json) | Atomic | Draft |
+| Contract | [Simulation Profile Schema](contracts/CHRONO_SIMULATION_PROFILE_V1.schema.json) | Atomic | Draft |
+| Contract | [Camera Profile Schema](contracts/CHRONO_CAMERA_PROFILE_V1.schema.json) | Atomic | Draft |
+| Contract | [Input Profile Schema](contracts/CHRONO_INPUT_PROFILE_V1.schema.json) | Atomic | Draft |
+| Contract | [Progression Profile Schema](contracts/CHRONO_PROGRESSION_PROFILE_V1.schema.json) | Atomic | Draft |
 | Contract | [Project Manifest Schema](contracts/CHRONO_PROJECT_MANIFEST_V1.schema.json) | Atomic | Draft |
 | Contract | [Experience Profile Schema](contracts/CHRONO_EXPERIENCE_PROFILE_V1.schema.json) | Atomic | Draft |
 | Contract | [Resource Manifest Schema](contracts/CHRONO_RESOURCE_MANIFEST_V1.schema.json) | Atomic | Draft |
@@ -42,6 +48,12 @@ Provide one entry point to the current architecture, contracts, methods, operati
 - [Vehicle Engineering Lab profile](examples/CHRONO_EXPERIENCE_PROFILE_VEHICLE_ENGINEERING_LAB_V1.json)
 - [Toroidal surface resource manifest](examples/CHRONO_RESOURCE_MANIFEST_TORUS_SURFACE_V1.json)
 - [Enemy destroyed domain event](examples/CHRONO_DOMAIN_EVENT_ENEMY_DESTROYED_V1.json)
+- [Torus surface example](examples/CHRONO_TORUS_SURFACE_EXAMPLE_V1.json)
+- [Portal pair example](examples/CHRONO_PORTAL_PAIR_EXAMPLE_V1.json)
+- [Simulation profile example](examples/CHRONO_SIMULATION_PROFILE_EXAMPLE_V1.json)
+- [Camera profile example](examples/CHRONO_CAMERA_PROFILE_EXAMPLE_V1.json)
+- [Input profile example](examples/CHRONO_INPUT_PROFILE_EXAMPLE_V1.json)
+- [Progression profile example](examples/CHRONO_PROGRESSION_PROFILE_EXAMPLE_V1.json)
 
 ## Existing project sources preserved
 
