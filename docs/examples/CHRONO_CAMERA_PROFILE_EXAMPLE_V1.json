@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "camera_profile_id": "camera.toroid.freeplay.thirdperson",
+  "version": "0.1.0",
+  "perspective": "THIRD_PERSON",
+  "projection": "PERSPECTIVE",
+  "field_of_view_degrees": 65,
+  "near_clip_m": 0.05,
+  "far_clip_m": 500,
+  "transition_duration_ms": 350,
+  "camera_relative_controls": false,
+  "collision_avoidance": true,
+  "simulation_mutation": false
+}
