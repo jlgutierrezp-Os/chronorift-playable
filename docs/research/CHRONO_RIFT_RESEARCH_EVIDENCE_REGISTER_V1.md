@@ -139,3 +139,35 @@ Before selecting the runtime or storage stack, research and compare:
 
 Each investigation must end in an evidence-backed decision record or a documented no-decision.
 
+
+
+## 8. Agent instructions, delegation, and tool governance
+
+| Source | Why it matters | Use |
+|---|---|---|
+| GitHub Copilot customization cheat sheet — https://docs.github.com/en/copilot/reference/customization-cheat-sheet | Official mapping of repository instructions, path-specific instructions, prompt files, custom agents, skills, hooks, and MCP | Choose the smallest portable agent configuration |
+| GitHub custom agents for Copilot cloud agent — https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/create-custom-agents | Official profile format and capability/plan caveats | Specialist profiles in `.github/agents/`; availability must be verified |
+| GitHub custom instruction support matrix — https://docs.github.com/en/copilot/reference/custom-instructions-support | Feature support differs across clients and surfaces | Do not assume every agent consumes every instruction file |
+| Vercel Agent Resources — https://vercel.com/docs/agent-resources | Machine-readable docs, MCP, and reusable skills | Optional research/integration guidance; not a runtime dependency |
+| Vercel Agent Skills — https://vercel.com/docs/agent-resources/skills | Reusable task-specific skills for coding agents | Prefer progressive disclosure; install only when a real task needs the skill |
+| Cloudflare Workers local development — https://developers.cloudflare.com/workers/local-development/ | Wrangler/Miniflare local simulation and remote binding distinction | If ever used, treat local simulator as a development tool, not a hardened sandbox for untrusted code |
+| Cloudflare Workers limits and spending limits — https://developers.cloudflare.com/workers/platform/limits/ | Current quotas and account-level spending limit controls | Verify live plan and configure spending guardrails before any provisioning |
+
+GitHub agent profiles and prompt files are configuration artifacts, not proof that Copilot cloud agent, subagents, or paid plan features are enabled. The official documentation describes support by client and plan; availability must be checked in the user's actual account before assigning work to those agents.
+
+Cloudflare's own documentation warns that Miniflare is not a hardened sandbox for untrusted code. It must not be used to execute community-supplied or quarantined resources directly on a developer machine.
+
+## 9. Local-first principles and evidence
+
+| Source | Why it matters | Use |
+|---|---|---|
+| Kleppmann, Wiggins, van Hardenberg & McGranaghan (2019), “Local-First Software: You Own Your Data, in spite of the Cloud”, ACM Onward! '19, DOI 10.1145/3359591.3359737 — https://martin.kleppmann.com/papers/local-first.pdf | Academic framing of offline availability, user ownership, privacy, preservation, and collaboration trade-offs | Product and data architecture principles; not a mandate to adopt CRDTs |
+
+Local-first does not imply that every feature must be peer-to-peer or use CRDTs. It requires that core user value and data ownership survive without the service provider.
+
+## 10. Research and pricing freshness policy
+
+- Product limits and prices are time-sensitive; verify the official current plan, usage model, overage behavior, and account-specific state immediately before adoption.
+- A published free quota is not proof that the user's account is on that plan or that a feature is enabled.
+- Never treat "free tier" as a zero-risk budget: add usage limits, spend alerts, and a removal plan where supported.
+- The 2026-11-29 Cloudflare limits page lists Workers Free quotas and describes account spending limits; these are reference values only and must be rechecked against the live account before use.
