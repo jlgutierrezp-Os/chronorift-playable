@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "surface_id": "torus.main_surface",
+  "version": "0.1.0",
+  "surface_type": "RING_TORUS",
+  "major_radius": 12,
+  "minor_radius": 4,
+  "length_unit": "METER",
+  "unit_scale_to_meters": 1,
+  "coordinate_frame_id": "torus.local.v1",
+  "angular_unit": "RADIAN",
+  "orientation_convention": {
+    "major_plane_axes": [
+      "x",
+      "y"
+    ],
+    "tube_height_axis": "z",
+    "handedness": "RIGHT_HANDED"
+  },
+  "semantic_validator_ref": "validators/torus-surface-semantic-v1"
+}

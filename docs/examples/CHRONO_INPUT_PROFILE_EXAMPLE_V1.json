@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "input_profile_id": "input.cross-platform.default",
+  "version": "0.1.0",
+  "bindings": [
+    {
+      "action_id": "MOVE_XY",
+      "device_class": "TOUCH",
+      "input_control": "virtual_stick",
+      "dead_zone": 0.08,
+      "sensitivity": 1,
+      "response_curve": "POWER",
+      "power_exponent": 1.3
+    },
+    {
+      "action_id": "LOOK_XY",
+      "device_class": "TOUCH",
+      "input_control": "direct_drag_camera",
+      "dead_zone": 0,
+      "sensitivity": 0.8,
+      "response_curve": "LINEAR"
+    },
+    {
+      "action_id": "INTERACT",
+      "device_class": "TOUCH",
+      "input_control": "context_button",
+      "dead_zone": 0,
+      "sensitivity": 1,
+      "response_curve": "LINEAR"
+    },
+    {
+      "action_id": "MOVE_XY",
+      "device_class": "KEYBOARD_MOUSE",
+      "input_control": "wasd",
+      "dead_zone": 0,
+      "sensitivity": 1,
+      "response_curve": "LINEAR"
+    },
+    {
+      "action_id": "MOVE_XY",
+      "device_class": "GAMEPAD",
+      "input_control": "left_stick",
+      "dead_zone": 0.12,
+      "sensitivity": 1,
+      "response_curve": "POWER",
+      "power_exponent": 1.2
+    }
+  ],
+  "motion_input_optional": true,
+  "accessible_alternatives": [
+    "KEYBOARD_MOUSE",
+    "GAMEPAD",
+    "ACCESSIBLE_INPUT"
+  ],
+  "orientation_compensation": true,
+  "input_filter_profile_ref": "profiles/input/filter-default-v1"
+}

@@ -1,0 +1,18 @@
+{
+  "event_id": "evt_enemy_0001",
+  "event_type": "ENEMY_DESTROYED",
+  "event_schema_version": "1.0.0",
+  "payload_schema_ref": "docs/contracts/CHRONO_ENEMY_DESTROYED_PAYLOAD_V1.schema.json",
+  "project_id": "crp_chrono_toroid_portfolio",
+  "experience_id": "toroid_survival",
+  "source_subsystem": "simulation.combat",
+  "subject_id": "enemy_scout_01",
+  "occurred_at": "2026-11-29T12:00:00Z",
+  "simulation_tick": 120,
+  "correlation_id": "corr_survival_session_01",
+  "payload": {
+    "destroyed_by": "player_001",
+    "weapon_resource_id": "weapon_pulse_basic",
+    "score_delta": 100
+  }
+}

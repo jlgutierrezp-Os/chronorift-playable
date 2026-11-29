@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:chronorift:schema:camera-profile:1",
+  "title": "Chrono Camera Profile v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "camera_profile_id",
+    "version",
+    "perspective",
+    "projection",
+    "transition_duration_ms",
+    "camera_relative_controls",
+    "simulation_mutation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "camera_profile_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "perspective": {
+      "enum": [
+        "TOP_DOWN",
+        "ISOMETRIC",
+        "THIRD_PERSON",
+        "FIRST_PERSON",
+        "FREE_CAMERA",
+        "DYNAMIC_HYBRID"
+      ]
+    },
+    "projection": {
+      "enum": [
+        "PERSPECTIVE",
+        "ORTHOGRAPHIC"
+      ]
+    },
+    "field_of_view_degrees": {
+      "type": "number",
+      "minimum": 10,
+      "maximum": 150
+    },
+    "near_clip_m": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "far_clip_m": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "transition_duration_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "camera_relative_controls": {
+      "type": "boolean"
+    },
+    "control_frame_ref": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "collision_avoidance": {
+      "type": "boolean"
+    },
+    "smoothing_profile_ref": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "simulation_mutation": {
+      "const": false
+    }
+  }
+}

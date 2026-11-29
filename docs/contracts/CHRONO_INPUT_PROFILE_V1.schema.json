@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:chronorift:schema:input-profile:1",
+  "title": "Chrono Input Profile v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "input_profile_id",
+    "version",
+    "bindings",
+    "motion_input_optional",
+    "accessible_alternatives"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "input_profile_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "bindings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action_id",
+          "device_class",
+          "input_control",
+          "dead_zone",
+          "sensitivity",
+          "response_curve"
+        ],
+        "properties": {
+          "action_id": {
+            "enum": [
+              "MOVE_XY",
+              "LOOK_XY",
+              "INTERACT",
+              "CONFIRM",
+              "CANCEL",
+              "JUMP",
+              "GRAB",
+              "RELEASE",
+              "USE_PRIMARY",
+              "USE_SECONDARY",
+              "SWITCH_PERSPECTIVE",
+              "OPEN_OBJECTIVE",
+              "OPEN_INVENTORY",
+              "PAUSE",
+              "FREE_CAMERA_ORBIT",
+              "FREE_CAMERA_ZOOM"
+            ]
+          },
+          "device_class": {
+            "enum": [
+              "TOUCH",
+              "KEYBOARD_MOUSE",
+              "GAMEPAD",
+              "GYROSCOPE",
+              "ACCESSIBLE_INPUT"
+            ]
+          },
+          "input_control": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "dead_zone": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.95
+          },
+          "sensitivity": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 10
+          },
+          "response_curve": {
+            "enum": [
+              "LINEAR",
+              "POWER",
+              "EXPONENTIAL"
+            ]
+          },
+          "power_exponent": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 5
+          },
+          "calibration_profile_ref": {
+            "type": "string",
+            "maxLength": 512
+          }
+        }
+      }
+    },
+    "motion_input_optional": {
+      "const": true
+    },
+    "accessible_alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 128
+      },
+      "uniqueItems": true
+    },
+    "orientation_compensation": {
+      "type": "boolean"
+    },
+    "input_filter_profile_ref": {
+      "type": "string",
+      "maxLength": 512
+    }
+  }
+}

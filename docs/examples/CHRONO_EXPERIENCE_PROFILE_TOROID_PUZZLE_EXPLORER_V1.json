@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "experience_id": "toroid_puzzle_explorer",
+  "version": "0.1.0",
+  "name": "Toroid Puzzle Explorer",
+  "description": "Declarative pilot profile for Toroid Puzzle Explorer.",
+  "families": [
+    "ROUTE_PUZZLE",
+    "EXPLORATION_ADVENTURE"
+  ],
+  "mode": "PUZZLE",
+  "world_ref": "worlds/chrono_torus_001",
+  "objectives": {
+    "enabled": true,
+    "required_for_session_completion": false
+  },
+  "activities": [
+    "OBSERVE",
+    "EXPLORE",
+    "MOVE",
+    "SOLVE"
+  ],
+  "capabilities": [
+    {
+      "capability_id": "geometry.core",
+      "version_range": "^0.1.0",
+      "required": true
+    },
+    {
+      "capability_id": "camera.core",
+      "version_range": "^0.1.0",
+      "required": true
+    },
+    {
+      "capability_id": "input.core",
+      "version_range": "^0.1.0",
+      "required": true
+    }
+  ],
+  "enemies": {
+    "enabled": false,
+    "aggression": "NONE"
+  },
+  "progression": {
+    "scope": "EXPERIENCE_LOCAL",
+    "dimensions": [
+      "KNOWLEDGE",
+      "EXPLORATION",
+      "MASTERY"
+    ],
+    "expiry_policy": "NO_EXPIRY"
+  },
+  "camera": {
+    "default_perspective": "ISOMETRIC",
+    "allowed_perspectives": [
+      "ISOMETRIC",
+      "TOP_DOWN",
+      "FREE_CAMERA"
+    ],
+    "camera_changes_simulation": false
+  },
+  "immersion": {
+    "environmental_narrative": false,
+    "rest_areas_enabled": true
+  },
+  "difficulty": {
+    "profile": "SELECTABLE"
+  },
+  "session": {
+    "resumable": true,
+    "offline_supported": true,
+    "session_completion": "OBJECTIVE"
+  },
+  "events": {
+    "subscribes_to": [
+      "REGION_DISCOVERED"
+    ],
+    "emits": [
+      "PUZZLE_SOLVED"
+    ]
+  },
+  "safety": {
+    "arbitrary_code": false,
+    "external_network_access": false,
+    "untrusted_extensions": false
+  },
+  "input_profile_ref": "docs/examples/CHRONO_INPUT_PROFILE_EXAMPLE_V1.json",
+  "simulation_profile_ref": "docs/examples/CHRONO_SIMULATION_PROFILE_EXAMPLE_V1.json"
+}
