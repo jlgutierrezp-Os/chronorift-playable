@@ -1,8 +1,3 @@
----
-name: review-dependency
-description: Evaluate a proposed dependency for Chrono Rift necessity, cost, permissions, security, and local-first compatibility.
----
-
 Evaluate this dependency/service: ${input:dependency:Name, package, or service}.
 
 Assess:
