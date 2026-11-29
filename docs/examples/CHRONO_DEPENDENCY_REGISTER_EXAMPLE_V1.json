@@ -159,7 +159,7 @@
       "dependency_id": "TOOL-GITHUB-SPONSORS-01",
       "name": "GitHub Sponsors",
       "provider": "GitHub",
-      "category": "media",
+      "category": "funding",
       "purpose": "Optional repository-based voluntary funding for Chrono Rift after open-source rights, eligibility, tax, banking, and governance checks are completed.",
       "lifecycle": "proposed",
       "scope": "documentation",
