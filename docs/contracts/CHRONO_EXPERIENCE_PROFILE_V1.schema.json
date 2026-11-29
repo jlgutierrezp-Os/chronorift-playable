@@ -1,39 +1,118 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://chronorift.local/schemas/experience-profile/v1",
+  "$id": "urn:chronorift:schema:experience-profile:1",
   "title": "Chrono Rift Experience Profile v1",
   "description": "Declarative composition of experience families, modes, objectives, progression, perspectives, and registered capabilities. Arbitrary executable behavior is prohibited.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "experience_id", "version", "name", "families", "mode", "capabilities", "camera", "session"],
+  "required": [
+    "schema_version",
+    "experience_id",
+    "version",
+    "name",
+    "families",
+    "mode",
+    "capabilities",
+    "camera",
+    "session"
+  ],
   "properties": {
-    "schema_version": { "const": "1.0.0" },
-    "experience_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,95}$" },
-    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$" },
-    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
-    "description": { "type": "string", "maxLength": 3000 },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "experience_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,95}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 3000
+    },
     "families": {
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": { "enum": ["FREE_PLAY_TOY", "ENDLESS_SURVIVAL", "ROUTE_PUZZLE", "EXPLORATION_ADVENTURE", "CONSTRUCTION_ENGINEERING", "COMBAT_TACTICS", "NARRATIVE_ROLE_IDENTITY", "IDLE_AUTOMATION"] }
+      "items": {
+        "enum": [
+          "FREE_PLAY_TOY",
+          "ENDLESS_SURVIVAL",
+          "ROUTE_PUZZLE",
+          "EXPLORATION_ADVENTURE",
+          "CONSTRUCTION_ENGINEERING",
+          "COMBAT_TACTICS",
+          "NARRATIVE_ROLE_IDENTITY",
+          "IDLE_AUTOMATION"
+        ]
+      }
     },
-    "mode": { "enum": ["FREE_PLAY", "ENDLESS", "ROUTE", "PUZZLE", "EXPLORATION", "SURVIVAL", "CAMPAIGN", "CHALLENGE", "SANDBOX", "AUTOMATION"] },
-    "world_ref": { "type": "string", "maxLength": 512 },
+    "mode": {
+      "enum": [
+        "FREE_PLAY",
+        "ENDLESS",
+        "ROUTE",
+        "PUZZLE",
+        "EXPLORATION",
+        "SURVIVAL",
+        "CAMPAIGN",
+        "CHALLENGE",
+        "SANDBOX",
+        "AUTOMATION"
+      ]
+    },
+    "world_ref": {
+      "type": "string",
+      "maxLength": 512
+    },
     "objectives": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "enabled": { "type": "boolean", "default": false },
-        "required_for_session_completion": { "type": "boolean", "default": false },
-        "objective_set_ref": { "type": "string", "maxLength": 512 },
-        "mission_set_ref": { "type": "string", "maxLength": 512 }
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "required_for_session_completion": {
+          "type": "boolean",
+          "default": false
+        },
+        "objective_set_ref": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "mission_set_ref": {
+          "type": "string",
+          "maxLength": 512
+        }
       }
     },
     "activities": {
       "type": "array",
       "uniqueItems": true,
-      "items": { "enum": ["OBSERVE", "EXPLORE", "MOVE", "DRIVE", "BUILD", "ASSEMBLE", "SOLVE", "FIGHT", "DEFEND", "AUTOMATE", "SOCIALIZE", "CREATE"] }
+      "items": {
+        "enum": [
+          "OBSERVE",
+          "EXPLORE",
+          "MOVE",
+          "DRIVE",
+          "BUILD",
+          "ASSEMBLE",
+          "SOLVE",
+          "FIGHT",
+          "DEFEND",
+          "AUTOMATE",
+          "SOCIALIZE",
+          "CREATE"
+        ]
+      }
     },
     "capabilities": {
       "type": "array",
@@ -41,12 +120,27 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["capability_id", "version_range", "required"],
+        "required": [
+          "capability_id",
+          "version_range",
+          "required"
+        ],
         "properties": {
-          "capability_id": { "type": "string", "maxLength": 128 },
-          "version_range": { "type": "string", "maxLength": 128 },
-          "required": { "type": "boolean" },
-          "configuration_ref": { "type": "string", "maxLength": 512 }
+          "capability_id": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "version_range": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "configuration_ref": {
+            "type": "string",
+            "maxLength": 512
+          }
         }
       }
     },
@@ -54,88 +148,221 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "enabled": { "type": "boolean", "default": false },
-        "profile_ref": { "type": "string", "maxLength": 512 },
-        "aggression": { "enum": ["NONE", "LOW", "MEDIUM", "HIGH", "ADAPTIVE"] }
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "profile_ref": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "aggression": {
+          "enum": [
+            "NONE",
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "ADAPTIVE"
+          ]
+        }
       }
     },
     "progression": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "scope": { "enum": ["EXPERIENCE_LOCAL", "PROJECT_SHARED", "UNIVERSE_GLOBAL"] },
+        "scope": {
+          "enum": [
+            "EXPERIENCE_LOCAL",
+            "PROJECT_SHARED",
+            "UNIVERSE_GLOBAL"
+          ]
+        },
         "dimensions": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "enum": ["SKILL", "LEVEL", "EQUIPMENT", "NARRATIVE", "SOCIAL", "EXPLORATION", "KNOWLEDGE", "IDENTITY", "CREATION", "MASTERY"] }
+          "items": {
+            "enum": [
+              "SKILL",
+              "LEVEL",
+              "EQUIPMENT",
+              "NARRATIVE",
+              "SOCIAL",
+              "EXPLORATION",
+              "KNOWLEDGE",
+              "IDENTITY",
+              "CREATION",
+              "MASTERY"
+            ]
+          }
         },
-        "achievement_set_ref": { "type": "string", "maxLength": 512 },
-        "profile_ref": { "type": "string", "maxLength": 512 },
-        "expiry_policy": { "enum": ["NO_EXPIRY", "EXPLICIT_EVENT_WINDOW"] }
+        "achievement_set_ref": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "profile_ref": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "expiry_policy": {
+          "enum": [
+            "NO_EXPIRY",
+            "EXPLICIT_EVENT_WINDOW"
+          ]
+        }
       }
     },
     "camera": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["default_perspective", "allowed_perspectives"],
+      "required": [
+        "default_perspective",
+        "allowed_perspectives"
+      ],
       "properties": {
-        "default_perspective": { "enum": ["TOP_DOWN", "ISOMETRIC", "THIRD_PERSON", "FIRST_PERSON", "FREE_CAMERA", "DYNAMIC_HYBRID"] },
+        "default_perspective": {
+          "enum": [
+            "TOP_DOWN",
+            "ISOMETRIC",
+            "THIRD_PERSON",
+            "FIRST_PERSON",
+            "FREE_CAMERA",
+            "DYNAMIC_HYBRID"
+          ]
+        },
         "allowed_perspectives": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "enum": ["TOP_DOWN", "ISOMETRIC", "THIRD_PERSON", "FIRST_PERSON", "FREE_CAMERA", "DYNAMIC_HYBRID"] }
+          "items": {
+            "enum": [
+              "TOP_DOWN",
+              "ISOMETRIC",
+              "THIRD_PERSON",
+              "FIRST_PERSON",
+              "FREE_CAMERA",
+              "DYNAMIC_HYBRID"
+            ]
+          }
         },
-        "camera_profile_ref": { "type": "string", "maxLength": 512 },
-        "camera_changes_simulation": { "const": false }
+        "camera_profile_ref": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "camera_changes_simulation": {
+          "const": false
+        }
       }
     },
     "immersion": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "environmental_narrative": { "type": "boolean" },
-        "reactive_audio_profile_ref": { "type": "string", "maxLength": 512 },
-        "visual_feedback_profile_ref": { "type": "string", "maxLength": 512 },
-        "haptic_profile_ref": { "type": "string", "maxLength": 512 },
-        "rest_areas_enabled": { "type": "boolean" }
+        "environmental_narrative": {
+          "type": "boolean"
+        },
+        "reactive_audio_profile_ref": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "visual_feedback_profile_ref": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "haptic_profile_ref": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "rest_areas_enabled": {
+          "type": "boolean"
+        }
       }
     },
     "difficulty": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "profile": { "enum": ["FIXED", "SELECTABLE", "ADAPTIVE"] },
-        "difficulty_profile_ref": { "type": "string", "maxLength": 512 },
-        "adaptation_bounds_ref": { "type": "string", "maxLength": 512 }
+        "profile": {
+          "enum": [
+            "FIXED",
+            "SELECTABLE",
+            "ADAPTIVE"
+          ]
+        },
+        "difficulty_profile_ref": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "adaptation_bounds_ref": {
+          "type": "string",
+          "maxLength": 512
+        }
       }
     },
     "session": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["resumable", "offline_supported"],
+      "required": [
+        "resumable",
+        "offline_supported"
+      ],
       "properties": {
-        "resumable": { "type": "boolean" },
-        "offline_supported": { "type": "boolean" },
-        "session_completion": { "enum": ["NONE", "OBJECTIVE", "TIME_LIMIT", "FAILURE_STATE", "PLAYER_EXIT"] },
-        "save_profile_ref": { "type": "string", "maxLength": 512 }
+        "resumable": {
+          "type": "boolean"
+        },
+        "offline_supported": {
+          "type": "boolean"
+        },
+        "session_completion": {
+          "enum": [
+            "NONE",
+            "OBJECTIVE",
+            "TIME_LIMIT",
+            "FAILURE_STATE",
+            "PLAYER_EXIT"
+          ]
+        },
+        "save_profile_ref": {
+          "type": "string",
+          "maxLength": 512
+        }
       }
     },
     "events": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "subscribes_to": { "type": "array", "items": { "type": "string", "maxLength": 128 }, "uniqueItems": true },
-        "emits": { "type": "array", "items": { "type": "string", "maxLength": 128 }, "uniqueItems": true }
+        "subscribes_to": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "uniqueItems": true
+        },
+        "emits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "uniqueItems": true
+        }
       }
     },
     "safety": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "arbitrary_code": { "const": false },
-        "external_network_access": { "const": false },
-        "untrusted_extensions": { "const": false }
+        "arbitrary_code": {
+          "const": false
+        },
+        "external_network_access": {
+          "const": false
+        },
+        "untrusted_extensions": {
+          "const": false
+        }
       }
     }
   }
