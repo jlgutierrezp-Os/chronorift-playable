@@ -98,7 +98,30 @@ Haptics are optional feedback. Every critical signal must also be perceivable th
 
 The current Godot web-export documentation notes mobile-specific performance caveats and that native exports can perform better than web exports. This reinforces the need for a comparative real-device test before choosing an engine. Browser persistence must not be treated as equivalent to user-controlled backup.
 
-## 8. Research gaps and next investigations
+
+## 8. Physics, input, accessibility, and camera
+
+| Source | Why it matters | Use |
+|---|---|---|
+| Godot fixed physics tick/interpolation — https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html | Separation of fixed physics ticks and rendered frames; interpolation | Simulation-time contract |
+| Box2D simulation docs — https://box2d.org/documentation/md_simulation.html | Fixed time-step guidance and sub-stepping | Physics-engine comparison |
+| W3C Pointer Events Level 3 — https://www.w3.org/TR/pointerevents3/ | Hardware-agnostic pointer model for mouse, pen, and touch | Input adapter |
+| WCAG 2.2 — https://www.w3.org/TR/wcag/ | Pointer cancellation, dragging alternatives, target-size and motion-actuation criteria | Accessibility acceptance |
+| Apple HIG Game Controls — https://developer.apple.com/design/human-interface-guidelines/game-controls | Mobile control placement, virtual sticks, direct camera touch, control simplification | iOS interaction review |
+
+W3C Pointer Events Level 3 is a Recommendation; Level 4 surfaced in research as a Working Draft and is not treated as normative. The game input layer must still provide keyboard/assistive alternatives because pointer events do not cover all accessibility input paths.
+
+## 9. Additional engine and physics research
+
+| Source | Why it matters | Use |
+|---|---|---|
+| Rapier documentation — https://rapier.rs/docs/ | Rust/WebAssembly physics engine and API capabilities | Candidate physics adapter |
+| Bevy ECS — https://bevy.org/learn/quick-start/getting-started/ecs/ | Data-oriented entities/components/systems | Architectural pattern comparator |
+| Godot physics interpolation and CPU optimization docs | Engine-specific tick and performance trade-offs | Engine comparison only |
+
+No engine or physics library is selected by this register.
+
+## 10. Research gaps and next investigations
 
 Before selecting the runtime or storage stack, research and compare:
 - current Godot, Babylon.js/Three.js, Bevy, and other viable runtime candidates against identical workloads;
