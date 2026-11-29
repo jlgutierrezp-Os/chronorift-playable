@@ -50,6 +50,7 @@ Delegation is task-scoped. Use the narrowest capability that can complete the ta
 
 | Date | Task/PR | Tool/dependency | Action | Scope/permission | Data touched | Cost | Approval | Result |
 |---|---|---|---|---|---|---:|---|---|
+| 2026-11-29 | PR #22 / CP02 | TOOL-GITHUB-01 | Read repo, create branch, create/update scoped documentation and contracts, open draft PR | Repository docs and PR only; no main write, merge, or deployment | Public repository docs/contracts/metadata | 0 additional | User's task authorization | PR #22 |
 | YYYY-MM-DD | PR/issue | ID | Read/write/deploy/etc. | Exact scope | Data class | USD | Ref | Evidence |
 
 ## 5. Approval request format
