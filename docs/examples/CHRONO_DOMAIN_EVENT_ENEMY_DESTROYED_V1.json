@@ -2,7 +2,7 @@
   "event_id": "evt_enemy_0001",
   "event_type": "ENEMY_DESTROYED",
   "event_schema_version": "1.0.0",
-  "payload_schema_ref": "contracts/events/enemy-destroyed-payload-v1.schema.json",
+  "payload_schema_ref": "docs/contracts/CHRONO_ENEMY_DESTROYED_PAYLOAD_V1.schema.json",
   "project_id": "crp_chrono_toroid_portfolio",
   "experience_id": "toroid_survival",
   "source_subsystem": "simulation.combat",
