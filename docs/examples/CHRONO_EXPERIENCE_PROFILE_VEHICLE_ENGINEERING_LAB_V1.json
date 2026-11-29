@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "experience_id": "vehicle_engineering_lab",
+  "version": "0.1.0",
+  "name": "Vehicle Engineering Lab",
+  "description": "Declarative pilot profile for Vehicle Engineering Lab.",
+  "families": [
+    "CONSTRUCTION_ENGINEERING",
+    "FREE_PLAY_TOY",
+    "IDLE_AUTOMATION"
+  ],
+  "mode": "SANDBOX",
+  "world_ref": "worlds/chrono_torus_001",
+  "objectives": {
+    "enabled": false,
+    "required_for_session_completion": false
+  },
+  "activities": [
+    "OBSERVE",
+    "BUILD",
+    "ASSEMBLE",
+    "CREATE",
+    "AUTOMATE"
+  ],
+  "capabilities": [
+    {
+      "capability_id": "geometry.core",
+      "version_range": "^0.1.0",
+      "required": true
+    },
+    {
+      "capability_id": "camera.core",
+      "version_range": "^0.1.0",
+      "required": true
+    },
+    {
+      "capability_id": "input.core",
+      "version_range": "^0.1.0",
+      "required": true
+    }
+  ],
+  "enemies": {
+    "enabled": false,
+    "aggression": "NONE"
+  },
+  "progression": {
+    "scope": "EXPERIENCE_LOCAL",
+    "dimensions": [
+      "CREATION",
+      "KNOWLEDGE",
+      "MASTERY"
+    ],
+    "expiry_policy": "NO_EXPIRY"
+  },
+  "camera": {
+    "default_perspective": "FREE_CAMERA",
+    "allowed_perspectives": [
+      "FREE_CAMERA",
+      "THIRD_PERSON",
+      "TOP_DOWN"
+    ],
+    "camera_changes_simulation": false
+  },
+  "immersion": {
+    "environmental_narrative": false,
+    "rest_areas_enabled": true
+  },
+  "difficulty": {
+    "profile": "SELECTABLE"
+  },
+  "session": {
+    "resumable": true,
+    "offline_supported": true,
+    "session_completion": "PLAYER_EXIT"
+  },
+  "events": {
+    "subscribes_to": [
+      "REGION_DISCOVERED"
+    ],
+    "emits": [
+      "REGION_DISCOVERED"
+    ]
+  },
+  "safety": {
+    "arbitrary_code": false,
+    "external_network_access": false,
+    "untrusted_extensions": false
+  }
+}
