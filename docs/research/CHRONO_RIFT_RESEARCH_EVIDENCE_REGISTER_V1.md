@@ -86,6 +86,18 @@ Design implication: player motivation is heterogeneous. Chrono should support op
 
 Haptics are optional feedback. Every critical signal must also be perceivable through visual and/or audio channels. Browser support must be tested on target devices; native APIs are not assumed available in web runtime.
 
+
+### Browser storage and target-platform constraints
+
+| Source | Why it matters | Use |
+|---|---|---|
+| MDN IndexedDB — https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API | Transactional structured browser storage and offline access | Web adapter candidate |
+| MDN storage quotas/eviction — https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria | Browser quotas, best-effort/persistent modes, eviction | Recovery and backup requirements |
+| WebKit storage policy — https://webkit.org/blog/14403/updates-to-storage-policy/ | Safari/WebKit storage quotas and origin-wide eviction behavior | iPhone/iPad target testing |
+| Godot Web export docs — https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html | WebAssembly/WebGL 2 requirements, C# export caveat, single-thread and mobile caveats | Engine comparison only; no selection |
+
+The current Godot web-export documentation notes mobile-specific performance caveats and that native exports can perform better than web exports. This reinforces the need for a comparative real-device test before choosing an engine. Browser persistence must not be treated as equivalent to user-controlled backup.
+
 ## 8. Research gaps and next investigations
 
 Before selecting the runtime or storage stack, research and compare:
