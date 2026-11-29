@@ -14,11 +14,13 @@ Provide one entry point to the current architecture, contracts, methods, operati
 |---|---|---|---|
 | Architecture | [Project & Experience Factory Architecture](architecture/CHRONO_RIFT_PROJECT_EXPERIENCE_FACTORY_ARCHITECTURE_V1.md) | Macro | Candidate |
 | Architecture | [Subsystem Boundaries & Event Contract](architecture/CHRONO_SUBSYSTEM_BOUNDARIES_AND_EVENT_CONTRACT_V1.md) | Meso | Candidate |
+| Architecture | [Local-first Data & Recovery Contract](architecture/CHRONO_LOCAL_FIRST_DATA_AND_RECOVERY_CONTRACT_V1.md) | Meso/Micro | Candidate |
 | Architecture | [Project Lifecycle State Machine](architecture/CHRONO_PROJECT_LIFECYCLE_STATE_MACHINE_V1.md) | Meso | Candidate |
 | Validation | [Cross-Experience Conformance Matrix](validation/CHRONO_CROSS_EXPERIENCE_CONFORMANCE_MATRIX_V1.md) | Meso/Micro | Candidate |
 | Contract | [Project Manifest Schema](contracts/CHRONO_PROJECT_MANIFEST_V1.schema.json) | Atomic | Draft |
 | Contract | [Experience Profile Schema](contracts/CHRONO_EXPERIENCE_PROFILE_V1.schema.json) | Atomic | Draft |
 | Contract | [Resource Manifest Schema](contracts/CHRONO_RESOURCE_MANIFEST_V1.schema.json) | Atomic | Draft |
+| Contract | [Enemy Destroyed Payload Schema](contracts/CHRONO_ENEMY_DESTROYED_PAYLOAD_V1.schema.json) | Atomic | Draft |
 | Contract | [Domain Event Schema](contracts/CHRONO_DOMAIN_EVENT_V1.schema.json) | Atomic | Draft |
 | Method | [Specification Method](methods/CHRONO_RIFT_SPECIFICATION_METHOD_V1.md) | All | Candidate |
 | Operations | [Engineering Operations Manual](operations/CHRONO_RIFT_ENGINEERING_OPERATIONS_MANUAL_V1.md) | Operational | Candidate |
