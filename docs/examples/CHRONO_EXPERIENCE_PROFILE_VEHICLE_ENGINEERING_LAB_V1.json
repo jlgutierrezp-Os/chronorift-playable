@@ -85,5 +85,7 @@
     "arbitrary_code": false,
     "external_network_access": false,
     "untrusted_extensions": false
-  }
+  },
+  "input_profile_ref": "docs/examples/CHRONO_INPUT_PROFILE_EXAMPLE_V1.json",
+  "simulation_profile_ref": "docs/examples/CHRONO_SIMULATION_PROFILE_EXAMPLE_V1.json"
 }
