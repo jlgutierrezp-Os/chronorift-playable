@@ -1,40 +1,124 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://chronorift.local/schemas/project-manifest/v1",
+  "$id": "urn:chronorift:schema:project-manifest:1",
   "title": "Chrono Rift Project Manifest v1",
   "description": "Declarative, local-first identity and composition manifest for a Chrono Rift project. Does not authorize executable code or network access.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "project_id", "project_version", "name", "lifecycle_state", "created_at", "world", "experiences", "resources", "local_first"],
+  "required": [
+    "schema_version",
+    "project_id",
+    "project_version",
+    "name",
+    "lifecycle_state",
+    "created_at",
+    "world",
+    "experiences",
+    "resources",
+    "local_first"
+  ],
   "properties": {
-    "schema_version": { "const": "1.0.0" },
-    "project_id": { "type": "string", "pattern": "^crp_[a-z0-9][a-z0-9._-]{2,63}$" },
-    "project_version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$" },
-    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
-    "description": { "type": "string", "maxLength": 4000 },
-    "lifecycle_state": { "enum": ["DRAFT", "COMPOSING", "VALIDATING", "PROTOTYPE", "FROZEN", "PACKAGED", "RETIRED"] },
-    "created_at": { "type": "string", "format": "date-time" },
-    "updated_at": { "type": "string", "format": "date-time" },
-    "owner_ref": { "type": "string", "maxLength": 256 },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^crp_[a-z0-9][a-z0-9._-]{2,63}$"
+    },
+    "project_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "lifecycle_state": {
+      "enum": [
+        "DRAFT",
+        "COMPOSING",
+        "VALIDATING",
+        "PROTOTYPE",
+        "FROZEN",
+        "PACKAGED",
+        "RETIRED"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "owner_ref": {
+      "type": "string",
+      "maxLength": 256
+    },
     "intent": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "product_goal": { "type": "string", "minLength": 1, "maxLength": 2000 },
-        "target_audience": { "type": "array", "items": { "type": "string", "maxLength": 120 }, "uniqueItems": true },
-        "quality_goals": { "type": "array", "items": { "type": "string", "maxLength": 120 }, "uniqueItems": true },
-        "constraints": { "type": "array", "items": { "type": "string", "maxLength": 500 } }
+        "product_goal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "target_audience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "uniqueItems": true
+        },
+        "quality_goals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "uniqueItems": true
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
       }
     },
     "world": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["world_id", "world_version"],
+      "required": [
+        "world_id",
+        "world_version"
+      ],
       "properties": {
-        "world_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,95}$" },
-        "world_version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$" },
-        "world_manifest_ref": { "type": "string", "maxLength": 512 },
-        "universe_id": { "type": "string", "maxLength": 128 }
+        "world_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{2,95}$"
+        },
+        "world_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+        },
+        "world_manifest_ref": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "universe_id": {
+          "type": "string",
+          "maxLength": 128
+        }
       }
     },
     "experiences": {
@@ -43,12 +127,28 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["experience_id", "profile_ref", "profile_version"],
+        "required": [
+          "experience_id",
+          "profile_ref",
+          "profile_version"
+        ],
         "properties": {
-          "experience_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,95}$" },
-          "profile_ref": { "type": "string", "maxLength": 512 },
-          "profile_version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$" },
-          "default_experience": { "type": "boolean", "default": false }
+          "experience_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{2,95}$"
+          },
+          "profile_ref": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "profile_version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+          },
+          "default_experience": {
+            "type": "boolean",
+            "default": false
+          }
         }
       }
     },
@@ -57,55 +157,148 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["resource_id", "version", "manifest_ref"],
+        "required": [
+          "resource_id",
+          "version",
+          "manifest_ref"
+        ],
         "properties": {
-          "resource_id": { "type": "string", "maxLength": 128 },
-          "version": { "type": "string", "maxLength": 64 },
-          "manifest_ref": { "type": "string", "maxLength": 512 },
-          "usage_scope": { "enum": ["PROJECT", "WORLD", "EXPERIENCE", "SHARED_CORE"] }
+          "resource_id": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "manifest_ref": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "usage_scope": {
+            "enum": [
+              "PROJECT",
+              "WORLD",
+              "EXPERIENCE",
+              "SHARED_CORE"
+            ]
+          }
         }
       }
     },
-    "platform_targets": { "type": "array", "items": { "enum": ["WEB_DESKTOP", "WEB_MOBILE", "IOS_NATIVE", "ANDROID_NATIVE", "DESKTOP_NATIVE"] }, "uniqueItems": true },
+    "platform_targets": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "WEB_DESKTOP",
+          "WEB_MOBILE",
+          "IOS_NATIVE",
+          "ANDROID_NATIVE",
+          "DESKTOP_NATIVE"
+        ]
+      },
+      "uniqueItems": true
+    },
     "capability_profile": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "required_capabilities": { "type": "array", "items": { "type": "string", "maxLength": 128 }, "uniqueItems": true },
-        "optional_capabilities": { "type": "array", "items": { "type": "string", "maxLength": 128 }, "uniqueItems": true }
+        "required_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "uniqueItems": true
+        },
+        "optional_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "uniqueItems": true
+        }
       }
     },
     "local_first": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["core_workflows_offline", "local_source_of_truth"],
+      "required": [
+        "core_workflows_offline",
+        "local_source_of_truth"
+      ],
       "properties": {
-        "core_workflows_offline": { "const": true },
-        "local_source_of_truth": { "const": true },
-        "remote_sync": { "enum": ["DISABLED", "OPTIONAL_FUTURE", "APPROVED_ADAPTER"] },
-        "export_format_refs": { "type": "array", "items": { "type": "string", "maxLength": 256 } }
+        "core_workflows_offline": {
+          "const": true
+        },
+        "local_source_of_truth": {
+          "const": true
+        },
+        "remote_sync": {
+          "enum": [
+            "DISABLED",
+            "OPTIONAL_FUTURE",
+            "APPROVED_ADAPTER"
+          ]
+        },
+        "export_format_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          }
+        }
       }
     },
     "governance": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "external_resources_allowed": { "type": "boolean", "default": false },
-        "executable_extensions_allowed": { "const": false },
-        "public_distribution_allowed": { "type": "boolean", "default": false },
-        "monetization_allowed": { "type": "boolean", "default": false }
+        "external_resources_allowed": {
+          "type": "boolean",
+          "default": false
+        },
+        "executable_extensions_allowed": {
+          "const": false
+        },
+        "public_distribution_allowed": {
+          "type": "boolean",
+          "default": false
+        },
+        "monetization_allowed": {
+          "type": "boolean",
+          "default": false
+        }
       }
     },
     "provenance": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "source_repository": { "type": "string", "maxLength": 512 },
-        "source_commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
-        "created_by_tool": { "type": "string", "maxLength": 128 },
-        "evidence_refs": { "type": "array", "items": { "type": "string", "maxLength": 512 } }
+        "source_repository": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "created_by_tool": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 512
+          }
+        }
       }
     },
-    "extensions": { "type": "object" }
+    "extensions": {
+      "type": "object"
+    }
   }
 }
