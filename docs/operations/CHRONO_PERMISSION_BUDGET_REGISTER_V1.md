@@ -43,7 +43,7 @@ Delegation is task-scoped. Use the narrowest capability that can complete the ta
 - USD 0 is the default cap for incremental project spending.
 - Free quotas are not assumed. Confirm current account plan, usage, billing unit, quota, and overage before use.
 - Usage-based services require a numeric per-task and monthly cap approved by the user.
-- No self-funding mechanism may charge users, sell assets, collect donations, or enable revenue sharing until legal, tax, platform, moderation, rights, and fraud controls are reviewed and explicitly approved.
+- Evaluation and design of repository self-funding are authorized. GitHub Sponsors is the first candidate. No sponsor profile, `.github/FUNDING.yml`, donation link, paid tier, asset sale, payout, or revenue sharing is activated until rights, eligibility, tax, platform, moderation, and fraud controls are reviewed and the human owner explicitly approves. GitHub documents no fee for personal-account sponsorships and up to 6% for organization sponsorships; verify current terms before activation.
 - Revenue, if later approved, must be tracked separately from project operating budget and creator balances.
 
 ## 4. Permission-use audit entry template
