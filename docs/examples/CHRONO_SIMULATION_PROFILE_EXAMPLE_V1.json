@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "simulation.local.realtime.v1",
+  "version": "0.1.0",
+  "unit_system": "SI",
+  "fixed_step_hz": 60,
+  "tick_policy": "FIXED_PER_PROFILE",
+  "max_frame_delta_seconds": 0.25,
+  "max_substeps": 8,
+  "interpolation": true,
+  "determinism_claim": "NOT_CLAIMED",
+  "gravity_profile_ref": "profiles/gravity/world-default-v1",
+  "diagnostic_overload_policy": "RECORD_AND_LIMIT"
+}
