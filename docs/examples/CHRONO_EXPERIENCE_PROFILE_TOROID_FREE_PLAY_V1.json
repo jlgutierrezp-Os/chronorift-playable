@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "experience_id": "toroid_free_play",
+  "version": "0.1.0",
+  "name": "Toroid Free Play",
+  "description": "A non-coercive play-based experience for observing, moving through, and experimenting with a geometric world.",
+  "families": ["FREE_PLAY_TOY", "EXPLORATION_ADVENTURE"],
+  "mode": "FREE_PLAY",
+  "world_ref": "worlds/chrono_torus_001",
+  "objectives": {
+    "enabled": false,
+    "required_for_session_completion": false
+  },
+  "activities": ["OBSERVE", "EXPLORE", "MOVE", "CREATE"],
+  "capabilities": [
+    {
+      "capability_id": "geometry.core",
+      "version_range": "^0.1.0",
+      "required": true
+    },
+    {
+      "capability_id": "camera.core",
+      "version_range": "^0.1.0",
+      "required": true
+    },
+    {
+      "capability_id": "input.core",
+      "version_range": "^0.1.0",
+      "required": true
+    }
+  ],
+  "enemies": {
+    "enabled": false,
+    "aggression": "NONE"
+  },
+  "progression": {
+    "scope": "EXPERIENCE_LOCAL",
+    "dimensions": ["EXPLORATION", "KNOWLEDGE", "MASTERY"],
+    "expiry_policy": "NO_EXPIRY"
+  },
+  "camera": {
+    "default_perspective": "THIRD_PERSON",
+    "allowed_perspectives": ["THIRD_PERSON", "FREE_CAMERA", "TOP_DOWN"],
+    "camera_changes_simulation": false
+  },
+  "immersion": {
+    "environmental_narrative": true,
+    "rest_areas_enabled": true
+  },
+  "difficulty": {
+    "profile": "SELECTABLE"
+  },
+  "session": {
+    "resumable": true,
+    "offline_supported": true,
+    "session_completion": "PLAYER_EXIT"
+  },
+  "events": {
+    "subscribes_to": ["REGION_DISCOVERED", "PERSPECTIVE_CHANGED"],
+    "emits": ["REGION_DISCOVERED"]
+  },
+  "safety": {
+    "arbitrary_code": false,
+    "external_network_access": false,
+    "untrusted_extensions": false
+  }
+}
