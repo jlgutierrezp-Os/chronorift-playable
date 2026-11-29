@@ -12,6 +12,11 @@ Provide one entry point to the current architecture, contracts, methods, operati
 
 | Area | Artifact | Level | Status |
 |---|---|---|---|
+| Architecture | [Geometry, Topology & Portal Contract](architecture/CHRONO_GEOMETRY_TOPOLOGY_PORTAL_CONTRACT_V1.md) | Micro | Candidate |
+| Architecture | [Simulation Time & Physics Contract](architecture/CHRONO_SIMULATION_TIME_AND_PHYSICS_CONTRACT_V1.md) | Micro | Candidate |
+| Architecture | [Input, Camera & Accessibility Contract](architecture/CHRONO_INPUT_CAMERA_ACCESSIBILITY_CONTRACT_V1.md) | Micro | Candidate |
+| Architecture | [Player Identity & Progression Contract](architecture/CHRONO_PLAYER_IDENTITY_PROGRESSION_CONTRACT_V1.md) | Micro | Candidate |
+| Architecture | [Resource Compatibility & Validation Spec](architecture/CHRONO_RESOURCE_COMPATIBILITY_VALIDATION_SPEC_V1.md) | Micro | Candidate |
 | Architecture | [Project & Experience Factory Architecture](architecture/CHRONO_RIFT_PROJECT_EXPERIENCE_FACTORY_ARCHITECTURE_V1.md) | Macro | Candidate |
 | Architecture | [Subsystem Boundaries & Event Contract](architecture/CHRONO_SUBSYSTEM_BOUNDARIES_AND_EVENT_CONTRACT_V1.md) | Meso | Candidate |
 | Architecture | [Local-first Data & Recovery Contract](architecture/CHRONO_LOCAL_FIRST_DATA_AND_RECOVERY_CONTRACT_V1.md) | Meso/Micro | Candidate |
