@@ -1,0 +1,65 @@
+# CHRONO_RIFT_FACTORY_DOCUMENTATION_INDEX_V1
+
+- Status: initial documentation index
+- Version: 1.0.0-draft
+- Checkpoint: CHRONO_PROJECT_EXPERIENCE_FACTORY_CP01
+
+## Purpose
+
+Provide one entry point to the current architecture, contracts, methods, operations, evidence, and decision records for the Chrono Rift Project & Experience Factory.
+
+## Canonical documents in this work package
+
+| Area | Artifact | Level | Status |
+|---|---|---|---|
+| Architecture | [Project & Experience Factory Architecture](architecture/CHRONO_RIFT_PROJECT_EXPERIENCE_FACTORY_ARCHITECTURE_V1.md) | Macro | Candidate |
+| Architecture | [Subsystem Boundaries & Event Contract](architecture/CHRONO_SUBSYSTEM_BOUNDARIES_AND_EVENT_CONTRACT_V1.md) | Meso | Candidate |
+| Architecture | [Project Lifecycle State Machine](architecture/CHRONO_PROJECT_LIFECYCLE_STATE_MACHINE_V1.md) | Meso | Candidate |
+| Validation | [Cross-Experience Conformance Matrix](validation/CHRONO_CROSS_EXPERIENCE_CONFORMANCE_MATRIX_V1.md) | Meso/Micro | Candidate |
+| Contract | [Project Manifest Schema](contracts/CHRONO_PROJECT_MANIFEST_V1.schema.json) | Atomic | Draft |
+| Contract | [Experience Profile Schema](contracts/CHRONO_EXPERIENCE_PROFILE_V1.schema.json) | Atomic | Draft |
+| Contract | [Resource Manifest Schema](contracts/CHRONO_RESOURCE_MANIFEST_V1.schema.json) | Atomic | Draft |
+| Contract | [Domain Event Schema](contracts/CHRONO_DOMAIN_EVENT_V1.schema.json) | Atomic | Draft |
+| Method | [Specification Method](methods/CHRONO_RIFT_SPECIFICATION_METHOD_V1.md) | All | Candidate |
+| Operations | [Engineering Operations Manual](operations/CHRONO_RIFT_ENGINEERING_OPERATIONS_MANUAL_V1.md) | Operational | Candidate |
+| Research | [Research Evidence Register](research/CHRONO_RIFT_RESEARCH_EVIDENCE_REGISTER_V1.md) | Evidence | Living |
+| Decisions | [Decision Log](decisions/CHRONO_RIFT_DECISION_LOG_V1.md) | Governance | Living |
+
+## Examples
+
+- [Toroid portfolio project manifest](examples/CHRONO_PROJECT_EXAMPLE_TOROID_PORTFOLIO_V1.json)
+- [Toroid Free Play profile](examples/CHRONO_EXPERIENCE_PROFILE_TOROID_FREE_PLAY_V1.json)
+- [Toroid Survival profile](examples/CHRONO_EXPERIENCE_PROFILE_TOROID_SURVIVAL_V1.json)
+- [Toroid Puzzle Explorer profile](examples/CHRONO_EXPERIENCE_PROFILE_TOROID_PUZZLE_EXPLORER_V1.json)
+- [Geometric Backrooms profile](examples/CHRONO_EXPERIENCE_PROFILE_GEOMETRIC_BACKROOMS_V1.json)
+- [Vehicle Engineering Lab profile](examples/CHRONO_EXPERIENCE_PROFILE_VEHICLE_ENGINEERING_LAB_V1.json)
+- [Toroidal surface resource manifest](examples/CHRONO_RESOURCE_MANIFEST_TORUS_SURFACE_V1.json)
+- [Enemy destroyed domain event](examples/CHRONO_DOMAIN_EVENT_ENEMY_DESTROYED_V1.json)
+
+## Existing project sources preserved
+
+This work package supplements, rather than replaces:
+- `docs/CHRONORIFT_SERIOUS_DEVELOPMENT_PROGRAM_V1.md`
+- `docs/CHRONORIFT_STORY_BIBLE_UIX_VISUAL_MICROGAMES_V1.md`
+- `docs/CHRONORIFT_GAME_DESCRIPTION_CHAPTERS_STAGES_BADGES_V1.md`
+- `docs/CHRONORIFT_CUBICLE_CORE_SPEC_V1.md`
+- `docs/CHRONORIFT_WORKSPACE_20x20x20_CONTRACT_V1.md`
+- `docs/PHASE_1_LOCAL_ONLY_BUILD_PLAN_V1.md`
+- `ROADMAP_BATCHES.md`
+
+## Validation status
+
+- JSON syntax parsing: performed on schemas and examples.
+- Lightweight structural/constraint checks: performed on project, experience, and resource examples against the authored schema keywords.
+- Full JSON Schema Draft 2020-12 meta-schema validation: pending a local validator/toolchain decision.
+- Runtime, integration, browser, and iPhone tests: not performed by this documentation-only work package.
+- Human playability: not claimed.
+
+## Next specification increments
+
+1. Define world manifest and coordinate-frame contracts.
+2. Define capability-specific input/output schemas and event payload schemas.
+3. Define local save/snapshot and migration contracts.
+4. Define geometry/topology and simulation invariants with units and tolerances.
+5. Define target-device performance and UX acceptance profiles.
+6. Build a comparative runtime vertical slice only after architecture review.
