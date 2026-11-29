@@ -1,13 +1,28 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://chronorift.local/schemas/events/enemy-destroyed-payload/v1",
+  "$id": "urn:chronorift:schema:events:enemy-destroyed-payload:1",
   "title": "Enemy Destroyed Event Payload v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["destroyed_by", "weapon_resource_id", "score_delta"],
+  "required": [
+    "destroyed_by",
+    "weapon_resource_id",
+    "score_delta"
+  ],
   "properties": {
-    "destroyed_by": { "type": "string", "minLength": 1, "maxLength": 160 },
-    "weapon_resource_id": { "type": "string", "minLength": 1, "maxLength": 128 },
-    "score_delta": { "type": "integer", "minimum": 0 }
+    "destroyed_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "weapon_resource_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "score_delta": {
+      "type": "integer",
+      "minimum": 0
+    }
   }
 }
