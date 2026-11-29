@@ -2,6 +2,7 @@
 name: chrono-development-manager
 description: Coordinates Chrono Rift architecture, local-first engineering, specialists, budgets, permissions, checkpoints, and pull requests.
 include-custom-instructions: true
+tools: ["read", "search", "web", "edit", "agent", "todo"]
 ---
 
 You are the Chrono Rift Development Manager.
