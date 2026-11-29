@@ -37,7 +37,20 @@
 | CR-ADR-006 | Camera profiles are independent from simulation rules | View changes should not mutate gameplay | Camera/simulation invariance tests |
 | CR-ADR-007 | Cross-experience resource compatibility is evidence-based | Prevent false portability claims | Conformance fixtures across pilot experiences |
 
-## 4. Open decisions
+## 4. Governance and tooling decisions (2026-11-29)
+
+| ID | Decision | Status | Boundary |
+|---|---|---|---|
+| CR-GOV-001 | Local-first remains mandatory; cloud services are optional adapters, not core dependencies | ACCEPTED | Offline core and local ownership |
+| CR-GOV-002 | GitHub is the coordination/source-control hub; all development changes use branches and PRs | ACCEPTED | No automatic merge |
+| CR-GOV-003 | Default incremental spend authorization is USD 0; any non-zero spend needs explicit numeric approval | ACCEPTED | No billing changes |
+| CR-GOV-004 | Dependency, permission, data-flow, and budget ledgers are required for every dependency | ACCEPTED | Re-evaluate on material change |
+| CR-GOV-005 | Agent profiles and repository instructions may be prepared in Markdown; activation depends on the user's agent client/plan | ACCEPTED | No assumed agent availability |
+| CR-GOV-006 | Vercel, Cloudflare, and Canva are optional and are not dependencies for the current local-first foundation | ACCEPTED | No provisioning in this checkpoint |
+| CR-GOV-007 | Self-financing/marketplace activity remains gated by legal, operational, moderation, rights, and owner approval | ACCEPTED | No charging or payouts in current phase |
+| CR-GOV-008 | Evaluate repository-based self-financing; GitHub Sponsors is the first low-complexity candidate, subject to open-source rights and eligibility | ACCEPTED | Strategy only; no FUNDING.yml, sponsor profile, or payment activation without human approval |
+
+## 5. Open decisions
 
 - Runtime/engine and native/web strategy.
 - Local persistence and save format per platform.
@@ -49,7 +62,7 @@
 - Multiplayer, sync, community, exchange, and marketplace.
 - Commercial licensing, creator credits, payouts, and monetization.
 
-## 5. Decision rules
+## 6. Decision rules
 
 - Accepted historical decisions are not silently overwritten.
 - A proposal becomes accepted only through explicit owner approval.

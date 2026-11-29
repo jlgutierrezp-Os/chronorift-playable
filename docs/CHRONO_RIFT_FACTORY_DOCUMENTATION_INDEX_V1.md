@@ -22,6 +22,7 @@ Provide one entry point to the current architecture, contracts, methods, operati
 | Architecture | [Local-first Data & Recovery Contract](architecture/CHRONO_LOCAL_FIRST_DATA_AND_RECOVERY_CONTRACT_V1.md) | Meso/Micro | Candidate |
 | Architecture | [Project Lifecycle State Machine](architecture/CHRONO_PROJECT_LIFECYCLE_STATE_MACHINE_V1.md) | Meso | Candidate |
 | Validation | [Cross-Experience Conformance Matrix](validation/CHRONO_CROSS_EXPERIENCE_CONFORMANCE_MATRIX_V1.md) | Meso/Micro | Candidate |
+| Contract | [Dependency Contract Schema](contracts/CHRONO_DEPENDENCY_CONTRACT_V1.schema.json) | Atomic | Draft |
 | Contract | [Torus Surface Schema](contracts/CHRONO_TORUS_SURFACE_V1.schema.json) | Atomic | Draft |
 | Contract | [Portal Pair Schema](contracts/CHRONO_PORTAL_PAIR_V1.schema.json) | Atomic | Draft |
 | Contract | [Simulation Profile Schema](contracts/CHRONO_SIMULATION_PROFILE_V1.schema.json) | Atomic | Draft |
@@ -35,6 +36,12 @@ Provide one entry point to the current architecture, contracts, methods, operati
 | Contract | [Domain Event Schema](contracts/CHRONO_DOMAIN_EVENT_V1.schema.json) | Atomic | Draft |
 | Method | [Specification Method](methods/CHRONO_RIFT_SPECIFICATION_METHOD_V1.md) | All | Candidate |
 | Operations | [Engineering Operations Manual](operations/CHRONO_RIFT_ENGINEERING_OPERATIONS_MANUAL_V1.md) | Operational | Candidate |
+| Operations | [Dependency Contract](operations/CHRONO_DEPENDENCY_CONTRACT_V1.md) | Governance | Draft |
+| Operations | [Permission & Budget Register](operations/CHRONO_PERMISSION_BUDGET_REGISTER_V1.md) | Governance | Draft |
+| Operations | [Local-first Toolchain](operations/CHRONO_LOCAL_FIRST_TOOLCHAIN_V1.md) | Operational | Candidate |
+| Operations | [Agent Operating Protocol](operations/CHRONO_AGENT_OPERATING_PROTOCOL_V1.md) | Operational | Candidate |
+| Operations | [Agent Task Catalog](operations/CHRONO_AGENT_TASK_CATALOG_V1.md) | Operational | Candidate |
+| Operations | [Self-financing Path](operations/CHRONO_SELF_FINANCING_PATH_V1.md) | Governance | Candidate |
 | Research | [Research Evidence Register](research/CHRONO_RIFT_RESEARCH_EVIDENCE_REGISTER_V1.md) | Evidence | Living |
 | Decisions | [Decision Log](decisions/CHRONO_RIFT_DECISION_LOG_V1.md) | Governance | Living |
 
@@ -54,6 +61,18 @@ Provide one entry point to the current architecture, contracts, methods, operati
 - [Camera profile example](examples/CHRONO_CAMERA_PROFILE_EXAMPLE_V1.json)
 - [Input profile example](examples/CHRONO_INPUT_PROFILE_EXAMPLE_V1.json)
 - [Progression profile example](examples/CHRONO_PROGRESSION_PROFILE_EXAMPLE_V1.json)
+- [Dependency register example](examples/CHRONO_DEPENDENCY_REGISTER_EXAMPLE_V1.json)
+
+## Agent configuration
+
+- Repository baseline: [AGENTS.md](../AGENTS.md)
+- [Copilot repository instructions](../.github/copilot-instructions.md)
+- [Development Manager agent](../.github/agents/chrono-development-manager.agent.md)
+- [Architecture agent](../.github/agents/chrono-architecture.agent.md)
+- [Local-first agent](../.github/agents/chrono-local-first.agent.md)
+- [Contract QA agent](../.github/agents/chrono-contract-qa.agent.md)
+- [Security & Cost agent](../.github/agents/chrono-security-cost.agent.md)
+- Reusable task prompts: [plan work](../.github/prompts/plan-work-package.prompt.md), [review dependency](../.github/prompts/review-dependency.prompt.md), [review PR](../.github/prompts/review-pull-request.prompt.md)
 
 ## Existing project sources preserved
 

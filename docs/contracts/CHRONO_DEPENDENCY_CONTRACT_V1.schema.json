@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronorift.dev/contracts/dependency-contract/v1",
+  "title": "Chrono Rift Dependency Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dependency_id",
+    "name",
+    "category",
+    "purpose",
+    "lifecycle",
+    "scope",
+    "permissions",
+    "data_access",
+    "data_egress",
+    "secret_requirement",
+    "network_requirement",
+    "cost",
+    "budget_cap_usd",
+    "alternative",
+    "removal_plan",
+    "approval_state"
+  ],
+  "properties": {
+    "dependency_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._-]{2,80}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "runtime",
+        "build",
+        "test",
+        "documentation",
+        "agent",
+        "hosting",
+        "storage",
+        "identity",
+        "ai",
+        "analytics",
+        "media",
+        "source_control",
+        "research",
+        "funding"
+      ]
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 10
+    },
+    "lifecycle": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "evaluated",
+        "approved",
+        "active",
+        "deprecated",
+        "removed"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "local",
+        "development",
+        "test",
+        "preview",
+        "production",
+        "documentation"
+      ]
+    },
+    "version_policy": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_access": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_egress": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "secret_requirement": {
+      "type": "string",
+      "enum": [
+        "none",
+        "human_managed_secret",
+        "secret_names_only",
+        "unknown"
+      ]
+    },
+    "network_requirement": {
+      "type": "string",
+      "enum": [
+        "offline",
+        "optional",
+        "required"
+      ]
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "model",
+        "estimated_monthly_usd",
+        "free_quota_verified",
+        "overage_behavior"
+      ],
+      "properties": {
+        "currency": {
+          "const": "USD"
+        },
+        "model": {
+          "type": "string"
+        },
+        "estimated_monthly_usd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "free_quota_verified": {
+          "type": "boolean"
+        },
+        "overage_behavior": {
+          "type": "string"
+        }
+      }
+    },
+    "budget_cap_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "alternative": {
+      "type": "string"
+    },
+    "removal_plan": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "owner_role": {
+      "type": "string"
+    },
+    "approval_state": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "human_approved",
+        "rejected",
+        "not_required_existing_tool"
+      ]
+    },
+    "review_trigger": {
+      "type": "string"
+    }
+  }
+}

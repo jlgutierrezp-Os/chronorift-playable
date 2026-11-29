@@ -155,7 +155,19 @@ Stop and escalate when:
 - test evidence is unavailable or misleading;
 - the next action changes engine, product identity, core architecture, or publication state.
 
-## 12. Current gate
+## 12. Dependency, budget, and agent governance
+
+Use the following companion documents as normative operational references:
+- `CHRONO_DEPENDENCY_CONTRACT_V1.md` — dependency admission, review, removal, and local-first criteria.
+- `CHRONO_PERMISSION_BUDGET_REGISTER_V1.md` — permission envelope, actual use, and spend approvals.
+- `CHRONO_LOCAL_FIRST_TOOLCHAIN_V1.md` — preferred local toolchain and optional provider roles.
+- `CHRONO_AGENT_OPERATING_PROTOCOL_V1.md` — task decomposition, delegation, stop conditions, and reporting.
+- `CHRONO_AGENT_TASK_CATALOG_V1.md` — specialist roles and expected artifacts.
+- `CHRONO_SELF_FINANCING_PATH_V1.md` — gated repository-based self-funding strategy.
+
+The default incremental spend cap is USD 0. No provider account, paid feature, secret, role, or production environment may be activated without a separate human approval.
+
+## 13. Current gate
 
 This manual and associated architecture/contracts are documentation candidates. No runtime replacement, engine install, backend, external exchange, public automation, marketplace, monetization, or deployment is activated by this PR.
 
