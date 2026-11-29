@@ -1,0 +1,159 @@
+{
+  "dependencies": [
+    {
+      "dependency_id": "TOOL-GITHUB-01",
+      "name": "GitHub repository and pull request workflow",
+      "provider": "GitHub",
+      "category": "source_control",
+      "purpose": "Version controlled specifications, branches, task tracking, review, and auditable delivery for Chrono Rift.",
+      "lifecycle": "active",
+      "scope": "documentation",
+      "version_policy": "GitHub-hosted service; review current plan/limits before adding automation.",
+      "license": "Service terms; repository contents retain their applicable rights.",
+      "permissions": [
+        "Read repository and PR metadata",
+        "Create task branch and commit scoped documentation",
+        "Open/update draft PR and comments"
+      ],
+      "data_access": [
+        "Public repository documentation, contracts, issue/PR metadata"
+      ],
+      "data_egress": [
+        "Committed project documentation and contracts to the selected repository"
+      ],
+      "secret_requirement": "none",
+      "network_requirement": "required",
+      "cost": {
+        "currency": "USD",
+        "model": "Existing connected GitHub account; no new paid feature assumed.",
+        "estimated_monthly_usd": 0,
+        "free_quota_verified": false,
+        "overage_behavior": "No automation or paid add-on enabled; check account plan before relying on additional features."
+      },
+      "budget_cap_usd": 0,
+      "alternative": "Local Git and Markdown files; PR workflow unavailable offline until connectivity returns.",
+      "removal_plan": "Keep local Git history and export repository; revoke connector access through account settings if no longer needed.",
+      "evidence": [
+        "https://docs.github.com/en/copilot/reference/customization-cheat-sheet"
+      ],
+      "owner_role": "Development Manager",
+      "approval_state": "not_required_existing_tool",
+      "review_trigger": "Before enabling Actions, Copilot cloud agents, paid seats, or additional repository permissions."
+    },
+    {
+      "dependency_id": "TOOL-VERCEL-01",
+      "name": "Vercel",
+      "provider": "Vercel",
+      "category": "hosting",
+      "purpose": "Optional preview/deployment platform only if a later frontend requirement cannot be met by the existing static hosting path.",
+      "lifecycle": "proposed",
+      "scope": "preview",
+      "version_policy": "Re-evaluate product and plan before adoption.",
+      "license": "Commercial service terms.",
+      "permissions": [
+        "None used in this checkpoint"
+      ],
+      "data_access": [
+        "Would access source/build artifacts only after explicit project linking."
+      ],
+      "data_egress": [
+        "Would upload build source/artifacts to Vercel when explicitly authorized."
+      ],
+      "secret_requirement": "human_managed_secret",
+      "network_requirement": "required",
+      "cost": {
+        "currency": "USD",
+        "model": "Plan and usage dependent; not verified for this project.",
+        "estimated_monthly_usd": null,
+        "free_quota_verified": false,
+        "overage_behavior": "Must be checked before linking/building; no overage accepted."
+      },
+      "budget_cap_usd": 0,
+      "alternative": "Existing static runtime and GitHub Pages; local preview.",
+      "removal_plan": "Disconnect project, remove integration/env bindings, retain source and local build path.",
+      "evidence": [
+        "https://vercel.com/docs/agent-resources"
+      ],
+      "owner_role": "Development Manager",
+      "approval_state": "pending",
+      "review_trigger": "Only when a measurable preview/hosting need exists; human approval before account linking or deployment."
+    },
+    {
+      "dependency_id": "TOOL-CLOUDFLARE-01",
+      "name": "Cloudflare Workers/R2 platform",
+      "provider": "Cloudflare",
+      "category": "hosting",
+      "purpose": "Optional future static distribution or narrow service adapter; not part of core local-first runtime.",
+      "lifecycle": "proposed",
+      "scope": "preview",
+      "version_policy": "Re-evaluate current products and account plan before adoption.",
+      "license": "Commercial service terms.",
+      "permissions": [
+        "None used in this checkpoint"
+      ],
+      "data_access": [
+        "None currently"
+      ],
+      "data_egress": [
+        "None currently"
+      ],
+      "secret_requirement": "human_managed_secret",
+      "network_requirement": "required",
+      "cost": {
+        "currency": "USD",
+        "model": "Product/plan/usage dependent; not verified for this project.",
+        "estimated_monthly_usd": null,
+        "free_quota_verified": false,
+        "overage_behavior": "Must be verified; spending limits and data egress reviewed before provisioning."
+      },
+      "budget_cap_usd": 0,
+      "alternative": "Local runtime and existing static hosting.",
+      "removal_plan": "Remove bindings/configuration and export stored data before resource deletion.",
+      "evidence": [
+        "https://developers.cloudflare.com/workers/local-development/",
+        "https://developers.cloudflare.com/workers/platform/limits/"
+      ],
+      "owner_role": "Development Manager",
+      "approval_state": "pending",
+      "review_trigger": "Only after a specific network/service requirement and local simulation/security review."
+    },
+    {
+      "dependency_id": "TOOL-CANVA-01",
+      "name": "Canva",
+      "provider": "Canva",
+      "category": "media",
+      "purpose": "Optional production of diagrams, onboarding visuals, or pitch materials when a visual artifact materially improves communication.",
+      "lifecycle": "proposed",
+      "scope": "documentation",
+      "version_policy": "Use existing account capability; no paid assets/credits assumed.",
+      "license": "Service and asset-specific licensing terms.",
+      "permissions": [
+        "None used in this checkpoint"
+      ],
+      "data_access": [
+        "Only user-approved design brief and explicitly selected assets."
+      ],
+      "data_egress": [
+        "Design brief and selected assets may be processed by Canva."
+      ],
+      "secret_requirement": "none",
+      "network_requirement": "required",
+      "cost": {
+        "currency": "USD",
+        "model": "Account plan and AI-credit dependent; not verified.",
+        "estimated_monthly_usd": null,
+        "free_quota_verified": false,
+        "overage_behavior": "Do not create paid assets or consume paid credits without human approval."
+      },
+      "budget_cap_usd": 0,
+      "alternative": "Markdown, Mermaid, SVG diagrams stored in Git.",
+      "removal_plan": "Export editable/source artifacts where available; retain source specs in repository.",
+      "evidence": [
+        "https://www.canva.com/"
+      ],
+      "owner_role": "Documentation Manager",
+      "approval_state": "pending",
+      "review_trigger": "Only when a visual deliverable is requested or materially useful."
+    }
+  ]
+}
