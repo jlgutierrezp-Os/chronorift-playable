@@ -41,6 +41,7 @@ Provide one entry point to the current architecture, contracts, methods, operati
 | Operations | [Local-first Toolchain](operations/CHRONO_LOCAL_FIRST_TOOLCHAIN_V1.md) | Operational | Candidate |
 | Operations | [Agent Operating Protocol](operations/CHRONO_AGENT_OPERATING_PROTOCOL_V1.md) | Operational | Candidate |
 | Operations | [Agent Task Catalog](operations/CHRONO_AGENT_TASK_CATALOG_V1.md) | Operational | Candidate |
+| Operations | [Self-financing Path](operations/CHRONO_SELF_FINANCING_PATH_V1.md) | Governance | Candidate |
 | Research | [Research Evidence Register](research/CHRONO_RIFT_RESEARCH_EVIDENCE_REGISTER_V1.md) | Evidence | Living |
 | Decisions | [Decision Log](decisions/CHRONO_RIFT_DECISION_LOG_V1.md) | Governance | Living |
 
