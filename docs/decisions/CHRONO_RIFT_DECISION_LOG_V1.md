@@ -47,7 +47,8 @@
 | CR-GOV-004 | Dependency, permission, data-flow, and budget ledgers are required for every dependency | ACCEPTED | Re-evaluate on material change |
 | CR-GOV-005 | Agent profiles and repository instructions may be prepared in Markdown; activation depends on the user's agent client/plan | ACCEPTED | No assumed agent availability |
 | CR-GOV-006 | Vercel, Cloudflare, and Canva are optional and are not dependencies for the current local-first foundation | ACCEPTED | No provisioning in this checkpoint |
-| CR-GOV-007 | Self-financing/marketplace activity remains deferred until separate legal, operational, moderation, and owner approval | ACCEPTED | No charging or payouts |
+| CR-GOV-007 | Self-financing/marketplace activity remains gated by legal, operational, moderation, rights, and owner approval | ACCEPTED | No charging or payouts in current phase |
+| CR-GOV-008 | Evaluate repository-based self-financing; GitHub Sponsors is the first low-complexity candidate, subject to open-source rights and eligibility | ACCEPTED | Strategy only; no FUNDING.yml, sponsor profile, or payment activation without human approval |
 
 ## 5. Open decisions
 
