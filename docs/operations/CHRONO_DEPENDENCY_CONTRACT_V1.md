@@ -15,7 +15,7 @@ A dependency is admitted only when a documented requirement cannot be met adequa
 |---|---|
 | dependency_id | Stable unique ID |
 | name/provider | Exact package, service, or tool |
-| category | runtime, build, test, docs, agent, hosting, storage, identity, AI, analytics, media |
+| category | runtime, build, test, docs, agent, hosting, storage, identity, AI, analytics, media, funding |
 | purpose | Specific requirement and measurable benefit |
 | lifecycle | proposed, evaluated, approved, active, deprecated, removed |
 | scope | local, dev-only, test-only, preview, production |
