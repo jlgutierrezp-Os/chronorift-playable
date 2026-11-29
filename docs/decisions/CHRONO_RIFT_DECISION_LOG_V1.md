@@ -14,7 +14,7 @@
 | CR-DIR-004 | Local-first is the default operating and product architecture | ACCEPTED | Network features optional and separately gated |
 | CR-DIR-005 | Macro/Meso/Micro/Atomic specifications, operations manuals, and methods are required before broad implementation | ACCEPTED | Incremental, domain-by-domain depth |
 | CR-DIR-006 | Work may use relevant connected repositories/tools and produce reviewable PRs | ACCEPTED | Branch/PR; no silent merge |
-| CR-DIR-007 | Global identity and achievements with experience-local progress/resources is the recommended hybrid model | PROPOSED_ACCEPTED_FOR_DESIGN | Final data-sharing contract requires validation |
+| CR-DIR-007 | Global identity and achievements with experience-local progress/resources is the recommended hybrid model | PROPOSED | Final data-sharing contract requires validation |
 
 ## 2. Existing project constraints to preserve
 
