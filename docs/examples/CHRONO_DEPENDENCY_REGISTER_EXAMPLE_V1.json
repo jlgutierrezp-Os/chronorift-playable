@@ -154,6 +154,48 @@
       "owner_role": "Documentation Manager",
       "approval_state": "pending",
       "review_trigger": "Only when a visual deliverable is requested or materially useful."
+    },
+    {
+      "dependency_id": "TOOL-GITHUB-SPONSORS-01",
+      "name": "GitHub Sponsors",
+      "provider": "GitHub",
+      "category": "media",
+      "purpose": "Optional repository-based voluntary funding for Chrono Rift after open-source rights, eligibility, tax, banking, and governance checks are completed.",
+      "lifecycle": "proposed",
+      "scope": "documentation",
+      "version_policy": "Hosted GitHub feature; verify current terms before activation.",
+      "license": "GitHub Sponsors additional terms and applicable tax/payment terms.",
+      "permissions": [
+        "No account changes used in this checkpoint",
+        "Human-managed sponsor profile and bank/tax setup only if eligible"
+      ],
+      "data_access": [
+        "Public sponsor profile and repository funding metadata",
+        "Bank/tax/identity data processed by provider only during human-led onboarding"
+      ],
+      "data_egress": [
+        "No project/player data; human may submit personal financial/tax data directly to GitHub during onboarding"
+      ],
+      "secret_requirement": "human_managed_secret",
+      "network_requirement": "required",
+      "cost": {
+        "currency": "USD",
+        "model": "Personal-account sponsorships currently have no GitHub fee; organization sponsorships may incur up to 6%. This is a fee on incoming sponsorships, not an authorized spend cap.",
+        "estimated_monthly_usd": null,
+        "free_quota_verified": false,
+        "overage_behavior": "No recurring service quota; payment and tax terms must be reviewed. Do not activate or publish funding links before eligibility and owner approval."
+      },
+      "budget_cap_usd": 0,
+      "alternative": "Voluntary in-kind contributions and grants after eligibility/terms review; no payment processing inside Chrono Rift.",
+      "removal_plan": "Remove .github/FUNDING.yml and disable sponsor tier/profile links if no longer approved; preserve transparent records of funds received and spent.",
+      "evidence": [
+        "https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors",
+        "https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account",
+        "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository"
+      ],
+      "owner_role": "Development Manager + Human Owner",
+      "approval_state": "pending",
+      "review_trigger": "Before setting up sponsor profile, publishing FUNDING.yml, offering tiers/benefits, or accepting funds."
     }
   ]
 }
