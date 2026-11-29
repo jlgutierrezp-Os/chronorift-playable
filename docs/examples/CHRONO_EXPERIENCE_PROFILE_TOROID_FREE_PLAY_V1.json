@@ -4,14 +4,22 @@
   "version": "0.1.0",
   "name": "Toroid Free Play",
   "description": "A non-coercive play-based experience for observing, moving through, and experimenting with a geometric world.",
-  "families": ["FREE_PLAY_TOY", "EXPLORATION_ADVENTURE"],
+  "families": [
+    "FREE_PLAY_TOY",
+    "EXPLORATION_ADVENTURE"
+  ],
   "mode": "FREE_PLAY",
   "world_ref": "worlds/chrono_torus_001",
   "objectives": {
     "enabled": false,
     "required_for_session_completion": false
   },
-  "activities": ["OBSERVE", "EXPLORE", "MOVE", "CREATE"],
+  "activities": [
+    "OBSERVE",
+    "EXPLORE",
+    "MOVE",
+    "CREATE"
+  ],
   "capabilities": [
     {
       "capability_id": "geometry.core",
@@ -35,13 +43,22 @@
   },
   "progression": {
     "scope": "EXPERIENCE_LOCAL",
-    "dimensions": ["EXPLORATION", "KNOWLEDGE", "MASTERY"],
+    "dimensions": [
+      "EXPLORATION",
+      "KNOWLEDGE",
+      "MASTERY"
+    ],
     "expiry_policy": "NO_EXPIRY"
   },
   "camera": {
     "default_perspective": "THIRD_PERSON",
-    "allowed_perspectives": ["THIRD_PERSON", "FREE_CAMERA", "TOP_DOWN"],
-    "camera_changes_simulation": false
+    "allowed_perspectives": [
+      "THIRD_PERSON",
+      "FREE_CAMERA",
+      "TOP_DOWN"
+    ],
+    "camera_changes_simulation": false,
+    "camera_profile_ref": "docs/examples/CHRONO_CAMERA_PROFILE_EXAMPLE_V1.json"
   },
   "immersion": {
     "environmental_narrative": true,
@@ -56,12 +73,19 @@
     "session_completion": "PLAYER_EXIT"
   },
   "events": {
-    "subscribes_to": ["REGION_DISCOVERED", "PERSPECTIVE_CHANGED"],
-    "emits": ["REGION_DISCOVERED"]
+    "subscribes_to": [
+      "REGION_DISCOVERED",
+      "PERSPECTIVE_CHANGED"
+    ],
+    "emits": [
+      "REGION_DISCOVERED"
+    ]
   },
   "safety": {
     "arbitrary_code": false,
     "external_network_access": false,
     "untrusted_extensions": false
-  }
+  },
+  "input_profile_ref": "docs/examples/CHRONO_INPUT_PROFILE_EXAMPLE_V1.json",
+  "simulation_profile_ref": "docs/examples/CHRONO_SIMULATION_PROFILE_EXAMPLE_V1.json"
 }
