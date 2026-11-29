@@ -364,6 +364,14 @@
           "const": false
         }
       }
+    },
+    "input_profile_ref": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "simulation_profile_ref": {
+      "type": "string",
+      "maxLength": 512
     }
   }
 }
