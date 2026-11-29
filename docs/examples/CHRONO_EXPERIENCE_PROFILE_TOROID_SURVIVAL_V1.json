@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "experience_id": "toroid_survival",
+  "version": "0.1.0",
+  "name": "Toroid Survival",
+  "description": "Declarative pilot profile for Toroid Survival.",
+  "families": [
+    "ENDLESS_SURVIVAL",
+    "COMBAT_TACTICS",
+    "EXPLORATION_ADVENTURE"
+  ],
+  "mode": "SURVIVAL",
+  "world_ref": "worlds/chrono_torus_001",
+  "objectives": {
+    "enabled": true,
+    "required_for_session_completion": false
+  },
+  "activities": [
+    "MOVE",
+    "DRIVE",
+    "FIGHT",
+    "DEFEND",
+    "EXPLORE"
+  ],
+  "capabilities": [
+    {
+      "capability_id": "geometry.core",
+      "version_range": "^0.1.0",
+      "required": true
+    },
+    {
+      "capability_id": "camera.core",
+      "version_range": "^0.1.0",
+      "required": true
+    },
+    {
+      "capability_id": "input.core",
+      "version_range": "^0.1.0",
+      "required": true
+    }
+  ],
+  "enemies": {
+    "enabled": true,
+    "aggression": "HIGH"
+  },
+  "progression": {
+    "scope": "EXPERIENCE_LOCAL",
+    "dimensions": [
+      "SKILL",
+      "EQUIPMENT",
+      "MASTERY"
+    ],
+    "expiry_policy": "NO_EXPIRY"
+  },
+  "camera": {
+    "default_perspective": "THIRD_PERSON",
+    "allowed_perspectives": [
+      "THIRD_PERSON",
+      "TOP_DOWN"
+    ],
+    "camera_changes_simulation": false
+  },
+  "immersion": {
+    "environmental_narrative": false,
+    "rest_areas_enabled": true
+  },
+  "difficulty": {
+    "profile": "ADAPTIVE"
+  },
+  "session": {
+    "resumable": true,
+    "offline_supported": true,
+    "session_completion": "FAILURE_STATE"
+  },
+  "events": {
+    "subscribes_to": [
+      "REGION_DISCOVERED"
+    ],
+    "emits": [
+      "REGION_DISCOVERED"
+    ]
+  },
+  "safety": {
+    "arbitrary_code": false,
+    "external_network_access": false,
+    "untrusted_extensions": false
+  }
+}
