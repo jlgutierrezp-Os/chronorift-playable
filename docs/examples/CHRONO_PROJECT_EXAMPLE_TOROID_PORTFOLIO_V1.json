@@ -8,9 +8,21 @@
   "created_at": "2026-11-29T00:00:00Z",
   "intent": {
     "product_goal": "Validate shared world and cross-experience composition without selecting a permanent engine.",
-    "target_audience": ["single-player prototype users", "experience designers"],
-    "quality_goals": ["offline-capable", "reusable", "responsive", "recoverable"],
-    "constraints": ["No external runtime code", "No backend dependency", "No monetization"]
+    "target_audience": [
+      "single-player prototype users",
+      "experience designers"
+    ],
+    "quality_goals": [
+      "offline-capable",
+      "reusable",
+      "responsive",
+      "recoverable"
+    ],
+    "constraints": [
+      "No external runtime code",
+      "No backend dependency",
+      "No monetization"
+    ]
   },
   "world": {
     "world_id": "chrono_torus_001",
@@ -20,34 +32,67 @@
   "experiences": [
     {
       "experience_id": "toroid_free_play",
-      "profile_ref": "profiles/toroid-free-play.json",
+      "profile_ref": "docs/examples/CHRONO_EXPERIENCE_PROFILE_TOROID_FREE_PLAY_V1.json",
       "profile_version": "0.1.0",
       "default_experience": true
     },
     {
       "experience_id": "toroid_survival",
-      "profile_ref": "profiles/toroid-survival.json",
+      "profile_ref": "docs/examples/CHRONO_EXPERIENCE_PROFILE_TOROID_SURVIVAL_V1.json",
       "profile_version": "0.1.0",
       "default_experience": false
     },
     {
       "experience_id": "toroid_puzzle_explorer",
-      "profile_ref": "profiles/toroid-puzzle-explorer.json",
+      "profile_ref": "docs/examples/CHRONO_EXPERIENCE_PROFILE_TOROID_PUZZLE_EXPLORER_V1.json",
+      "profile_version": "0.1.0",
+      "default_experience": false
+    },
+    {
+      "experience_id": "geometric_backrooms",
+      "profile_ref": "docs/examples/CHRONO_EXPERIENCE_PROFILE_GEOMETRIC_BACKROOMS_V1.json",
+      "profile_version": "0.1.0",
+      "default_experience": false
+    },
+    {
+      "experience_id": "vehicle_engineering_lab",
+      "profile_ref": "docs/examples/CHRONO_EXPERIENCE_PROFILE_VEHICLE_ENGINEERING_LAB_V1.json",
       "profile_version": "0.1.0",
       "default_experience": false
     }
   ],
-  "resources": [],
-  "platform_targets": ["WEB_MOBILE", "WEB_DESKTOP"],
+  "resources": [
+    {
+      "resource_id": "geometry.torus.surface",
+      "version": "0.1.0",
+      "manifest_ref": "docs/examples/CHRONO_RESOURCE_MANIFEST_TORUS_SURFACE_V1.json",
+      "usage_scope": "WORLD"
+    }
+  ],
+  "platform_targets": [
+    "WEB_MOBILE",
+    "WEB_DESKTOP"
+  ],
   "capability_profile": {
-    "required_capabilities": ["geometry.core", "input.core", "camera.core", "session.local"],
-    "optional_capabilities": ["topology.portal", "simulation.vehicle", "progression.events"]
+    "required_capabilities": [
+      "geometry.core",
+      "input.core",
+      "camera.core",
+      "session.local"
+    ],
+    "optional_capabilities": [
+      "topology.portal",
+      "simulation.vehicle",
+      "progression.events"
+    ]
   },
   "local_first": {
     "core_workflows_offline": true,
     "local_source_of_truth": true,
     "remote_sync": "DISABLED",
-    "export_format_refs": ["json-manifest-v1"]
+    "export_format_refs": [
+      "json-manifest-v1"
+    ]
   },
   "governance": {
     "external_resources_allowed": false,
