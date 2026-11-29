@@ -1,8 +1,3 @@
----
-name: review-pull-request
-description: Review a Chrono Rift pull request for architecture, reuse, correctness, security, budget, and rollback.
----
-
 Review the current Chrono Rift pull request against:
 - Product scope: project/experience factory, not a single game mode.
 - CP01-R1 geometry/world and CP01-R2 experience foundations.
