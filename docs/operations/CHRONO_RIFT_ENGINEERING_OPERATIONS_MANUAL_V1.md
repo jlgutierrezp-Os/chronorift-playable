@@ -163,6 +163,7 @@ Use the following companion documents as normative operational references:
 - `CHRONO_LOCAL_FIRST_TOOLCHAIN_V1.md` — preferred local toolchain and optional provider roles.
 - `CHRONO_AGENT_OPERATING_PROTOCOL_V1.md` — task decomposition, delegation, stop conditions, and reporting.
 - `CHRONO_AGENT_TASK_CATALOG_V1.md` — specialist roles and expected artifacts.
+- `CHRONO_SELF_FINANCING_PATH_V1.md` — gated repository-based self-funding strategy.
 
 The default incremental spend cap is USD 0. No provider account, paid feature, secret, role, or production environment may be activated without a separate human approval.
 
