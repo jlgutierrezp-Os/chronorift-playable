@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "experience_id": "geometric_backrooms",
+  "version": "0.1.0",
+  "name": "Geometric Backrooms",
+  "description": "Declarative pilot profile for Geometric Backrooms.",
+  "families": [
+    "EXPLORATION_ADVENTURE",
+    "NARRATIVE_ROLE_IDENTITY"
+  ],
+  "mode": "EXPLORATION",
+  "world_ref": "worlds/chrono_torus_001",
+  "objectives": {
+    "enabled": true,
+    "required_for_session_completion": false
+  },
+  "activities": [
+    "OBSERVE",
+    "EXPLORE",
+    "MOVE"
+  ],
+  "capabilities": [
+    {
+      "capability_id": "geometry.core",
+      "version_range": "^0.1.0",
+      "required": true
+    },
+    {
+      "capability_id": "camera.core",
+      "version_range": "^0.1.0",
+      "required": true
+    },
+    {
+      "capability_id": "input.core",
+      "version_range": "^0.1.0",
+      "required": true
+    }
+  ],
+  "enemies": {
+    "enabled": true,
+    "aggression": "LOW"
+  },
+  "progression": {
+    "scope": "EXPERIENCE_LOCAL",
+    "dimensions": [
+      "EXPLORATION",
+      "NARRATIVE",
+      "IDENTITY"
+    ],
+    "expiry_policy": "NO_EXPIRY"
+  },
+  "camera": {
+    "default_perspective": "FIRST_PERSON",
+    "allowed_perspectives": [
+      "FIRST_PERSON",
+      "FREE_CAMERA"
+    ],
+    "camera_changes_simulation": false
+  },
+  "immersion": {
+    "environmental_narrative": true,
+    "rest_areas_enabled": true
+  },
+  "difficulty": {
+    "profile": "SELECTABLE"
+  },
+  "session": {
+    "resumable": true,
+    "offline_supported": true,
+    "session_completion": "OBJECTIVE"
+  },
+  "events": {
+    "subscribes_to": [
+      "REGION_DISCOVERED"
+    ],
+    "emits": [
+      "REGION_DISCOVERED"
+    ]
+  },
+  "safety": {
+    "arbitrary_code": false,
+    "external_network_access": false,
+    "untrusted_extensions": false
+  }
+}
