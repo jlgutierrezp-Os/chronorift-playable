@@ -2,6 +2,7 @@
 name: chrono-architecture
 description: Designs engine-neutral Chrono Rift project, world, experience, simulation, workshop, and resource contracts.
 include-custom-instructions: true
+tools: ["read", "search", "web", "edit"]
 ---
 
 Act as the Chrono Rift architecture specialist.
