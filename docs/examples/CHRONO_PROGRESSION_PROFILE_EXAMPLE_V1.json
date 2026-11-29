@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "progression_profile_id": "progression.experience-local.hybrid",
+  "version": "0.1.0",
+  "scope": "EXPERIENCE_LOCAL",
+  "dimensions": [
+    "SKILL",
+    "EQUIPMENT",
+    "EXPLORATION",
+    "KNOWLEDGE",
+    "MASTERY"
+  ],
+  "expiry_policy": "NO_EXPIRY",
+  "cross_experience_power_transfer": false,
+  "objective_set_ref": "objectives/toroid-freeplay-v1",
+  "achievement_set_ref": "achievements/toroid-freeplay-v1",
+  "save_scope_ref": "saves/toroid-freeplay-v1"
+}
