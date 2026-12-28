@@ -99,3 +99,10 @@
 - Added JSON numeric-list loading from numbers, values, or numeric_lists arrays.
 - Moved search-engine selection into Settings; References now focuses on source links and query execution.
 - No change to the Tier-3 or 30-root search gates.
+
+
+## [0.1.5] - 2026-12-28 — tool registry and numeric import
+
+- Added typed tool lifecycle registry and domain folders for geometry, mathematics, algorithms, visualization, data and Wolfram.
+- Hardened numeric-only TXT/CSV parsing and retained JSON numeric array import.
+- Bumped the Research module asset version for cache-safe loading.
