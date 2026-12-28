@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "project": "CP-MOD360-RESEARCH-01",
+  "status": "CONTRACT_READY_DATA_PENDING",
+  "expected_root_count": 30,
+  "max_document_tier": 3,
+  "corpus_threshold": {
+    "minimum_admission": 11,
+    "initial_target": 13,
+    "scope": "project_corpus_not_per_root"
+  },
+  "root_nodes": [],
+  "documents": [],
+  "edges": [],
+  "numeric_lists": [],
+  "invariants": [
+    "No inventar raíces",
+    "Solo DOCUMENT_LINK con evidencia verificable",
+    "No buscar fuera de dominios autorizados",
+    "Deduplicar por URL, identificador y hash",
+    "Strong attractor requiere contenido revisado e identidad verificada"
+  ]
+}
