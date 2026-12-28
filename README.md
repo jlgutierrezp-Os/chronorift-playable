@@ -55,6 +55,11 @@ La rueda 360 elimina candidatos divisibles por 2, 3 o 5. Las 96 clases coprimas 
 - [Contrato de investigación CP-MOD360](research/CP-MOD360-RESEARCH-01.md)
 - [Plan del motor escalable de primos (propuesto; no implementado)](research/SCALABLE_PRIME_ENGINE_PLAN.md)
 
+## Índices de navegación
+
+- [Índice estructural de proyectos](projects/README.md)
+- [Índice de visualizaciones numéricas](projects/numeric-visualizations/README.md)
+
 ## Gobernanza
 
 Mantener separados los objetivos, archivos canónicos, documentación, datos y versiones. Compartir repositorio no autoriza a mezclar runtimes. Los cambios al juego y los cambios al visualizador deben revisarse y validarse de forma independiente.
