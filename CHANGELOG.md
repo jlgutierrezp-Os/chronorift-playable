@@ -61,3 +61,11 @@
 - SelfDebug panel included with close/return flow.
 - Report packet generation included.
 - No workflows, dependencies, secrets, or cross-repo access.
+
+## [0.1.0] - 2026-12-28 — CP-MOD360-RESEARCH-01
+
+- Added isolated Research overlay with Explore, Data, References, and Settings.
+- Added SVG graph, sortable/filterable documents, pivot summaries, attractor metrics, numeric list loader, and GitHub public file import.
+- Added versioned research contract, empty manifest, JSON schema, and separate logs/reviews/user-comments/versions/tool registries.
+- Preserved game canvas and app.js. No external dependencies, secrets, paid APIs, or Actions workflows added.
+- Tier-3 search remains gated pending authorized 30-root manifest and domains.
