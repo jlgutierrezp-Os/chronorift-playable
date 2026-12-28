@@ -1,73 +1,75 @@
-# Rueda de cribado MOD360 en espiral 3D — v1.0
+# MOD360 · Navegador topológico documental — v1.1
 
-**Proyecto independiente de visualización matemática y gráfica.** No es ChronoRift ni forma parte del runtime del juego.
+**Proyecto principal de visualización numérica y exploración documental.** Es independiente de ChronoRift y no forma parte del runtime del juego.
 
 ## Accesos oficiales
 
-- **Ejecutar:** [GitHub Pages — MOD360 3D v1.0](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
-- **Editar/revisar:** [HTML fuente en GitHub](Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
-- **RAW:** [Descargar o consumir el HTML sin formato](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
+- **Ejecutar:** [GitHub Pages — MOD360 documental v1.1](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html)
+- **Editar/revisar:** [HTML fuente v1.1](Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html)
+- **RAW:** [HTML RAW v1.1](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html)
+- **Versión gráfica preservada:** [MOD360 espiral 3D v1.0](Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
 
-El enlace **Ejecutar** abre la aplicación publicada. El enlace **Editar/revisar** abre el archivo versionado. El enlace **RAW** entrega el texto fuente, no una vista ejecutable.
+El enlace **Ejecutar** abre GitHub Pages; **Editar/revisar** abre el fuente versionado; **RAW** entrega el HTML fuente.
 
-## Instrucciones de uso
+## Funciones v1.1
 
-1. Abre **Ejecutar** en un navegador moderno. No necesitas clonar el repositorio.
-2. Mantén conexión a Internet: Three.js 0.128.0, OrbitControls y JSZip se cargan desde CDN.
-3. Arrastra sobre la escena para rotar; usa la rueda del ratón o el gesto de pellizco para acercar/alejar.
-4. Usa **Superior**, **Lateral** o **Isométrica** para cambiar la cámara.
-5. En **Controles**, selecciona **Espiral 3D** o **Matriz XYZ**; ajusta cantidad visible, ángulo, radio, altura y codificación de color.
-6. Usa **Resaltar una familia r (mod 360)** para destacar una clase. **Guías de las 96 familias** muestra las direcciones de las clases reducidas.
-7. Activa **Marcar primos gemelos** o **Rotación automática** para comparar la geometría.
-8. En **Selector**, escribe un primo o selecciona un punto. Puedes seguir relaciones (gemelos, separados por 4 o 6, misma familia +360k, primo consecutivo y relaciones de Cunningham/Sophie Germain), trazar varios saltos y crear grupos.
-9. En **Matriz**, explora N = 360k + r, cambia entre orígenes CP16 y las 96 familias, y ajusta el número de vueltas.
-10. En **Análisis**, revisa los recuentos y gráficos de la muestra cargada. En **Validación CP16**, consulta las afirmaciones incluidas en esta versión.
-11. Pulsa **H** u **Ocultar todo** para ocultar/mostrar paneles. En móvil, los paneles se adaptan; toca los controles para abrirlos.
+1. **Navegación:** proyecciones 1D, 2D, 3D y 4D proyectada, además de una vista topológica. La vista 3D/4D es una proyección 2D calculada en Canvas; no utiliza WebGL.
+2. **Universo raíz:** integra como Tier 0 las 30 referencias del catálogo `research/references/prime_number_theory_references.csv`. Sus IDs, títulos y URLs se mantienen como registros raíz; el CSV original no se modifica.
+3. **Búsqueda de catálogo:** valida que cada token exista en el catálogo, deriva los dominios de los registros coincidentes y genera una consulta booleana AND/OR.
+4. **Búsqueda web alternativa:** abre Google o Bing con consulta restringida o exploratoria. No scrapea, descarga ni verifica resultados automáticamente.
+5. **Nodos y nexos:** cada documento ingresado registra URL, título, especialización, keywords, tipo, Tier, estado y padre. Las aristas documentales requieren evidencia explícita. Nexos conceptuales por coincidencia de keywords no se convierten en `DOCUMENT_LINK`.
+6. **Calidad e ingesta:** estados `UNVERIFIED`, `LINK_VERIFIED`, `CONTENT_RETRIEVED`, `CONTENT_REVIEWED` y `BLOCKED`. La interfaz impide registrar un enlace verificado sin URL de evidencia.
+7. **Atractores:** presenta frecuencia de enlaces entrantes, candidatos a atractor, picos y valles. Las métricas documentales usan solo aristas explícitas verificadas.
+8. **Persistencia:** exporta e importa un manifiesto JSON local. No hay backend ni almacenamiento remoto automático.
 
-## Importar una lista propia
+## Modelo documental
 
-El selector de archivo del panel **Controles** acepta .zip, .txt, .csv, .lst y .dat. En ZIP se leen los archivos TXT/CSV/LST/DAT encontrados dentro.
+- Tier 0: 30 raíces preexistentes del catálogo.
+- Tier 1–3: documentos derivados de un padre explícito; no se permite superar profundidad 3.
+- `DOCUMENT_LINK`: arista documental respaldada por URL de evidencia.
+- Nexos conceptuales: relaciones exploratorias separadas; no acreditan citas ni hipervínculos.
+- `A_roots`: raíces distintas con ruta documental verificada al documento.
+- `A_docs`: documentos independientes con enlaces documentales verificados al destino.
+- Un nodo solo es candidato a atractor con convergencia suficiente; la clasificación fuerte requiere revisión del contenido y evidencia.
 
-Límites observados en el HTML v1.0:
+La implementación inicial usa un grafo dirigido de relaciones explícitas y una proyección geométrica determinista. No afirma extraer enlaces automáticamente ni calcular centralidad científica a partir de snippets.
 
-- Extrae secuencias de dígitos, elimina duplicados y ordena los valores.
-- El lector intenta detener cada archivo de texto al alcanzar 2,000,000 de valores únicos; en ZIP el corte no está implementado como un límite global estricto para todos sus miembros. No lo trates como una garantía de memoria.
-- Requiere al menos 100 valores.
-- **La comprobación de primalidad es por muestreo disperso (aproximadamente hasta 300 posiciones), no exhaustiva.** Un compuesto situado entre las posiciones examinadas podría pasar. No uses esta carga como certificación de que todos los valores son primos.
-- La lista se mantiene en memoria del navegador. El renderizado interactivo limita el número de puntos mostrados a 100,000.
-- No implementa lectura streaming, segmentación incremental ni procesamiento validado de 100 millones de valores.
+## Operación recomendada
 
-Para resultados de investigación, valida los archivos completos con un método independiente (por ejemplo, Wolfram PrimeQ, un certificado de primalidad adecuado o una implementación de cribado validada) antes de incorporarlos al corpus.
+1. Selecciona una raíz del catálogo.
+2. Ejecuta búsqueda de catálogo para términos autorizados o búsqueda web alternativa.
+3. Inspecciona manualmente el resultado y registra su URL canónica, título y especialización.
+4. Introduce la URL de evidencia donde se observó el hipervínculo.
+5. Avanza el estado solo cuando la inspección correspondiente esté completada.
+6. Ingresa el documento y comprueba el nuevo nodo/arista en el grafo.
+7. Revisa atractores, picos, valles y gaps; exporta el manifiesto JSON como checkpoint.
+8. Reimporta el manifiesto para continuar la sesión.
 
-## Qué significa MOD360
+## Contratos de investigación
 
-N = 360k + r, con 0 ≤ r < 360.
+- [Contrato documental CP-MOD360](../../../research/CP-MOD360-RESEARCH-01.md)
+- [Estrategia booleana derivada del catálogo](../../../research/BOOLEAN_QUERY_STRATEGY.md)
+- [Catálogo original de 30 referencias](../../../research/references/prime_number_theory_references.csv)
+- [Auditoría Wolfram de rueda MOD360](../../../research/tools/wolfram/CP_MOD360_WHEEL_AUDIT.wl)
 
-Como 360 = 2³ × 3² × 5, todo primo mayor que 5 debe satisfacer gcd(r,360)=1. Hay exactamente **96 residuos reducidos** módulo 360.
+## Limitaciones conocidas de v1.1
 
-Esto es una condición necesaria, no suficiente: muchas posiciones 360k+r son compuestas. Por ejemplo, que r=49 sea coprimo con 360 no convierte 360k+49 en primo. El residuo r=1 tampoco implica que 1 sea primo.
+- La búsqueda externa depende del navegador y de inspección humana; no certifica páginas ni descarga documentos.
+- Los documentos nuevos se añaden manualmente; no hay crawler.
+- Los nexos por keywords son exploratorios, no prueba documental.
+- La vista 4D codifica una dimensión adicional en la proyección; no representa un espacio 4D literal.
+- El almacenamiento es mediante exportación/importación JSON. Descarga un checkpoint después de cada lote validado.
+- Los recuentos de atractores se limitan a aristas verificadas registradas en el manifiesto. No se infieren citas no observadas.
 
-### Auditoría finita reproducible
+## Historial de versiones
 
-- [Script Wolfram: auditoría de rueda MOD360](../../../research/tools/wolfram/CP_MOD360_WHEEL_AUDIT.wl)
-- [Contrato de búsqueda booleana derivada del catálogo](../../../research/BOOLEAN_QUERY_STRATEGY.md)
-- [Catálogo de 30 referencias](../../../research/references/prime_number_theory_references.csv)
-
-La auditoría Wolfram para k=0,...,1000 cuenta exactamente 30,782 primos mayores que 5 en las 96 clases y contrasta el total con PrimePi. Es una comprobación de un intervalo finito; no demuestra patrones infinitos ni sesgos permanentes por clase.
-
-## Dependencias y alcance
-
-- Three.js 0.128.0 y OrbitControls: renderizado y cámara 3D.
-- JSZip 3.10.1: lectura de archivos ZIP.
-- Las dependencias se cargan desde CDN; no hay copia local en este HTML.
-- El HTML es un visualizador exploratorio. Sus gráficos y agrupaciones no sustituyen pruebas matemáticas, certificados de primalidad ni análisis estadístico.
-
-## Modificar el proyecto
-
-El archivo canónico que debe editarse es **Rueda de cribado mod 360 en espiral 3D v 1.0.html**, en este directorio. No modificar los archivos del juego para cambiar la rueda. Antes de aceptar cambios, conserva la versión anterior en el historial Git y verifica carga, controles, cámara, importación y paneles.
+| Versión | Estado | Cambios |
+|---|---|---|
+| v1.1 | Nueva versión activa | Navegador documental topológico, proyecciones 1D–4D, búsqueda booleana, inspección/ingesta, manifiesto JSON, análisis de convergencia y gaps. |
+| v1.0 | Preservada | Rueda MOD360 en espiral 3D, matriz, selector de primos, grupos y validación CP16. |
 
 ## Separación de proyectos
 
 - [Juego ChronoRift](../../../games/chronorift/README.md)
-- [Índice de proyectos](../../README.md)
+- [Índice de visualizaciones](../README.md)
 - [Índice principal del repositorio](../../../README.md)
