@@ -1,3 +1,11 @@
+## 2026-12-28 — CP-MOD360 Research 0.1.8
+
+- Added reference-catalog nodes to the topology and clickable source links.
+- Distinguished dotted keyword-match candidates from verified documentary edges.
+- Added reference-derived Boolean search with every query token grounded in catalogue metadata.
+- Corrected and finalized all 30 reference records; unique IDs and metadata status validated.
+- Added explicit local-folder import and interoperable log schema v1.0.0.
+
 ## 2026-12-28 — CP-MOD360 Research 0.1.7
 
 - Added 30-record prime-number theory reference CSV and searchable reference browser.
