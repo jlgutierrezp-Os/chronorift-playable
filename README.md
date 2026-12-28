@@ -1,67 +1,37 @@
-# ChronoRift Playable
+# Repositorio ChronoRift Playable — índice de proyectos
 
-Public static GitHub Pages runtime for ChronoRift playable builds.
+Este repositorio contiene **dos proyectos independientes**. El enlace del juego y el de visualización numérica llevan a aplicaciones distintas; no deben confundirse.
 
-## Security boundary
+## 1. ChronoRift Playable — juego
 
-This repository is a disposable public layer for iPhone testing and safe game iteration.
-
-- Static HTML/CSS/JS only.
-- No secrets.
-- No dependencies.
-- No package manager.
-- No GitHub Actions in the initial runtime path.
-- No cross-repo access.
-- No modification of ancestor/private repositories.
-
-## Play test
-
-After GitHub Pages is enabled from `main` / root, open:
-
-```text
+**Abrir y jugar:**  
 https://jlgutierrezp-os.github.io/chronorift-playable/
-```
 
-Current status terms:
+- [Documentación del proyecto de juego](games/chronorift/README.md)
+- [Código fuente y runtime en GitHub](https://github.com/jlgutierrezp-Os/chronorift-playable/tree/main)
 
-```yaml
-code_complete: true
-public_repo: true
-runnable_by_user: pending_human_test
-playable_confirmed: false
-```
+El runtime se mantiene en la raíz del repositorio para conservar la configuración vigente de GitHub Pages. La carpeta `games/chronorift/` funciona como entrada documental independiente. No mover los archivos de runtime sin migrar y validar Pages.
 
-## Controls
+## 2. Visualizaciones gráficas numéricas — rueda MOD360
 
-- Joystick: move.
-- Touch map: aim/select.
-- Rift A/B: place linked rifts.
-- Time: create a future echo.
-- Lens: show temporal trace.
-- Field: attract block.
-- Clear: remove one echo.
-- ⚠: SelfDebug report list.
+**Abrir la aplicación HTML (visualización interactiva):**  
+[ Rueda de cribado MOD360 en espiral 3D — v1.0 ](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
 
-## CP-MOD360 Research interface
+- [Ver y modificar el HTML en GitHub](projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
+- [HTML RAW](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
+- [Instrucciones de uso, controles y límites](projects/numeric-visualizations/mod360-spiral-3d/README.md)
 
-Open the Research control in the playable UI for the isolated document/data module.
+Esta visualización es un proyecto gráfico-numérico separado del juego. Su HTML canónico vive exclusivamente en `projects/numeric-visualizations/mod360-spiral-3d/`. Para modificarla, edita ese archivo, no el runtime de ChronoRift.
 
-- SVG node/document graph, filterable and sortable document table, pivot-style grouped summaries, attractor metrics.
-- Load numeric lists and manifests from local JSON/CSV/TXT or public GitHub raw/blob URLs.
-- Explore, References, and Settings sections; constrained boolean-search query builder.
-- Contract, manifest, schema, logs, reviews, user comments, versions, and tool registries live under research/.
+## Mapa del repositorio
 
-The manifest intentionally starts empty: no root nodes or documents are fabricated. Import the authorized 30-root universe and allowed domains before Tier-3 web search. The 11-document minimum and 13-document target apply to the initial project corpus, not per root. The browser query builder opens Google/Bing; it does not scrape or certify results.
+- `games/chronorift/`: documentación de ChronoRift.
+- `projects/numeric-visualizations/mod360-spiral-3d/`: visualizador MOD360 v1.0 y documentación.
+- `research/`: catálogo bibliográfico, listas numéricas, contratos, esquemas y bitácoras del trabajo de investigación numérica.
+- Archivos de la raíz (`index.html`, `app.js`, `style.css`): runtime actual de ChronoRift y su interfaz de publicación; se conservan en su ubicación para no romper GitHub Pages.
 
-Public site: https://jlgutierrezp-os.github.io/chronorift-playable/
+## Regla de gobernanza
 
+Mantener separados los objetivos, interfaces, código fuente, datos, documentación y versiones de ambos proyectos. Compartir el repositorio no significa compartir runtime ni ciclo de cambios.
 
-## CP-MOD360 Research resources
-
-- [Searchable prime-number theory reference catalogue (30 records)](research/references/prime_number_theory_references.csv)
-- [Reference catalogue contract](research/references/README.md)
-- [Numeric lists directory](research/lists/README.md)
-- [Interoperable event-log schema v1](research/logs/LOG_SCHEMA_v1.json)
-- [Research log history](research/logs/)
-
-The Research panel reads the CSV catalogue as linked reference nodes, supports title/topic search and reference-derived Boolean web queries, and permits explicit local file/folder selection or public GitHub URL import. Dotted graph edges are keyword-match candidates, not verified documentary evidence. Solid edges remain restricted to reviewed `DOCUMENT_LINK` records.
+Para el índice de carpetas y proyectos, consulta [projects/README.md](projects/README.md).
