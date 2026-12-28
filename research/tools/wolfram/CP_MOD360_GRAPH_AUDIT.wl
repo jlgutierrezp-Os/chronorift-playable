@@ -85,7 +85,7 @@ CPMOD360Audit[manifest_Association, OptionsPattern[]] := Module[
       True, Flatten[walk[#, depth + 1, Append[seen, #]] & /@
         Select[Lookup[adjacency, u, {}], !MemberQ[seen, #] &]]
     ];
-    pathDepths = Flatten[walk[#, 0, {#}] & /@ rootIDs];
+    pathDepths = Select[Flatten[walk[#, 0, {#}] & /@ rootIDs], IntegerQ[#] && 0 <= # <= 3 &];
     incomingDocIDs = DeleteDuplicates @ Cases[
       verifiedEdges,
       e_Association /; Lookup[e, "to", ""] === target &&
