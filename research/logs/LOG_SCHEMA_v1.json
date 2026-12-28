@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CP-MOD360 interoperable event log",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "schema_version",
+    "event_id",
+    "timestamp_utc",
+    "project_id",
+    "run_id",
+    "event_type",
+    "status",
+    "actor",
+    "payload"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cp-mod360.log"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "started",
+        "completed",
+        "failed",
+        "skipped",
+        "reviewed"
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "human",
+            "agent",
+            "tool",
+            "system"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "software": {
+      "type": "object",
+      "properties": {
+        "app_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commit_sha": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tool": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tool_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "dataset": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "dataset_id": {
+          "type": "string"
+        },
+        "uri": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "record_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "domain": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "payload": {
+      "type": "object"
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "min_reader_version": {
+          "type": "string"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
