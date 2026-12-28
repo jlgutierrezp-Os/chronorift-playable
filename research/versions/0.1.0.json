@@ -1,0 +1,16 @@
+{
+  "module": "CP-MOD360-RESEARCH-01",
+  "version": "0.1.0",
+  "schema_version": "1.0.0",
+  "status": "COMMITTED_UNVERIFIED_RUNTIME",
+  "commit_scope": [
+    "index.html",
+    "research.css",
+    "research.js",
+    "research/data/research_manifest.json",
+    "research/schemas/research_manifest.schema.json"
+  ],
+  "compatibility": "Static HTML/CSS/JS; no dependencies",
+  "rollback": "Restore the prior index.html and remove research.css, research.js, and research/ module files from the same commit range.",
+  "validation": "Pending browser smoke test and GitHub Pages publication check."
+}
