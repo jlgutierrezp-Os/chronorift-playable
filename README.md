@@ -54,3 +54,14 @@ Open the Research control in the playable UI for the isolated document/data modu
 The manifest intentionally starts empty: no root nodes or documents are fabricated. Import the authorized 30-root universe and allowed domains before Tier-3 web search. The 11-document minimum and 13-document target apply to the initial project corpus, not per root. The browser query builder opens Google/Bing; it does not scrape or certify results.
 
 Public site: https://jlgutierrezp-os.github.io/chronorift-playable/
+
+
+## CP-MOD360 Research resources
+
+- [Searchable prime-number theory reference catalogue (30 records)](research/references/prime_number_theory_references.csv)
+- [Reference catalogue contract](research/references/README.md)
+- [Numeric lists directory](research/lists/README.md)
+- [Interoperable event-log schema v1](research/logs/LOG_SCHEMA_v1.json)
+- [Research log history](research/logs/)
+
+The Research panel reads the CSV catalogue as linked reference nodes, supports title/topic search and reference-derived Boolean web queries, and permits explicit local file/folder selection or public GitHub URL import. Dotted graph edges are keyword-match candidates, not verified documentary evidence. Solid edges remain restricted to reviewed `DOCUMENT_LINK` records.
