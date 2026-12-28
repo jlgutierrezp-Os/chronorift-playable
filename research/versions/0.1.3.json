@@ -9,5 +9,14 @@
     "Keep A_docs based on distinct incoming document identity"
   ],
   "compatibility": "Static HTML/CSS/JS; no dependencies",
-  "validation": "Wolfram synthetic fixture passed; real corpus and browser smoke test pending."
+  "validation": "Wolfram synthetic fixture passed; real corpus and browser smoke test pending.",
+  "source_commit_sha": "0d9676bd58546d39ee0533b2320806ae98782f19",
+  "verification": {
+    "wolfram_synthetic_fixture": "PASS",
+    "tier3_depth_fixture": "PASS_A_DEPTH_3",
+    "root_count_gate": "PASS_EXPECTS_30",
+    "browser_smoke_test": "PENDING",
+    "github_pages_live_status": "UNVERIFIED",
+    "real_documentary_search": "NOT_RUN_ROOT_MANIFEST_MISSING"
+  }
 }
