@@ -17,7 +17,7 @@
 5. Ajusta la cantidad de primos y la representación: espiral 3D o matriz XYZ; modifica ángulo, radio, altura y color.
 6. Selecciona una familia (r\) módulo 360 para resaltarla. Activa las guías, los primos gemelos o la rotación automática cuando lo necesites.
 7. Abre **Selector** para consultar un primo, explorar relaciones y trazar patrones de varios saltos. Puedes crear grupos, asignarles colores y examinar sus familias, profundidad o ramificaciones.
-8. Abre **Matriz** para explorar (N=360k+r), cambiar los orígenes y el número de vueltas, colorear por menor factor primo o marcar gemelos.
+8. Abre **Matriz** para explorar la relación N = 360k + r, cambiar los orígenes y el número de vueltas, colorear por menor factor primo o marcar gemelos.
 9. Abre **Análisis** y **Validación CP16** para revisar los resúmenes y las comprobaciones incluidas en esta versión.
 10. Para cargar una lista propia, usa el selector de archivo del panel **Controles**. La versión actual admite archivos ZIP/TXT/CSV/LST/DAT; la carga está limitada por la memoria del navegador y la validación descrita por el propio HTML.
 
