@@ -10,3 +10,6 @@ The Wolfram Language script in this folder validates and audits an already retri
 - Output: A_roots, A_docs, A_depth and provisional attractor class.
 
 Synthetic tests may set CPMOD360RequireThirtyRoots -> False. This option is for unit fixtures only, never for production corpus acceptance.
+
+
+Script versioned: `CP_MOD360_GRAPH_AUDIT.wl`. A_depth is the maximum simple verified path length bounded to three edges; A_roots is distinct-root reachability within the same bound. A synthetic fixture has been evaluated; no real corpus was loaded.
