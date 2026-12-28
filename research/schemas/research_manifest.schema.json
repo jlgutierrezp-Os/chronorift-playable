@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cp-mod360:research-manifest:1.0.0",
+  "title": "CP-MOD360 Research Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "expected_root_count",
+    "max_document_tier",
+    "root_nodes",
+    "documents",
+    "edges"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "project": {
+      "const": "CP-MOD360-RESEARCH-01"
+    },
+    "expected_root_count": {
+      "const": 30
+    },
+    "max_document_tier": {
+      "const": 3
+    },
+    "root_nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tier": {
+            "const": 0
+          },
+          "allowed_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "tier",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "type": {
+            "const": "document"
+          },
+          "url": {
+            "type": "string"
+          },
+          "verification_status": {
+            "enum": [
+              "UNVERIFIED",
+              "LINK_VERIFIED",
+              "CONTENT_RETRIEVED",
+              "CONTENT_REVIEWED"
+            ]
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "relation_type",
+          "evidence_url",
+          "verified"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "relation_type": {
+            "const": "DOCUMENT_LINK"
+          },
+          "evidence_url": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}
