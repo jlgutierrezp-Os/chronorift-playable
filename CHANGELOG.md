@@ -77,3 +77,11 @@
 - Validate tier/type boundaries and render only verified documentary edges.
 - Support comma-separated numeric-only lists without treating values as CSV headers.
 - Browser runtime and Pages smoke test remain pending.
+
+
+## [0.1.2] - 2026-12-28 — data and visualization hardening
+
+- Added two-dimensional pivot/crosstab aggregation and numeric histogram.
+- Attractor document convergence now uses content hash or canonical URL identity when available.
+- Documentary web search requires all 30 authorized roots and registered terms/domains.
+- Expanded typed manifest schema; runtime browser smoke test pending.
