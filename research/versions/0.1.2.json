@@ -1,0 +1,16 @@
+{
+  "module": "CP-MOD360-RESEARCH-01",
+  "version": "0.1.2",
+  "schema_version": "1.0.0",
+  "status": "COMMITTED_UNVERIFIED_RUNTIME",
+  "compatibility": "Static HTML/CSS/JS; no dependencies",
+  "changes": [
+    "Two-dimensional pivot/crosstab tables",
+    "Numeric histogram visualization",
+    "Deduplicate independent incoming documents by content hash or canonical URL",
+    "Require exactly 30 roots and fully authorized terms/domains before web search",
+    "Verify node/document tier types and render only verified edges"
+  ],
+  "rollback": "Restore index.html and research.js from the 0.1.0 baseline; preserve append-only logs.",
+  "validation": "Static source inspection only; browser and Pages smoke test pending."
+}
