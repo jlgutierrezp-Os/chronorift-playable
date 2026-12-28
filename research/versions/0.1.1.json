@@ -1,0 +1,14 @@
+{
+  "module": "CP-MOD360-RESEARCH-01",
+  "version": "0.1.1",
+  "schema_version": "1.0.0",
+  "status": "COMMITTED_UNVERIFIED_RUNTIME",
+  "changes": [
+    "Require exact 30-root set for Tier-3 query execution",
+    "Validate root and document tier/type",
+    "Render only verified documentary edges",
+    "Add canonical identity-aware attractor counting",
+    "Support CSV numeric columns and two-dimensional pivot tables"
+  ],
+  "validation": "Static source inspection; browser smoke test pending."
+}
