@@ -10,11 +10,11 @@
   "actor": {
     "kind": "agent",
     "name": "@agent-LUU",
-    "version": "research-ui-0.1.6"
+    "version": "0.1.7"
   },
   "software": {
-    "app_version": "ChronoRift Playable research module 0.1.6",
-    "commit_sha": "pending-final-commit",
+    "app_version": "ChronoRift Playable research module 0.1.7",
+    "commit_sha": null,
     "tool": "GitHub API",
     "tool_version": "GitHub REST API"
   },
@@ -44,7 +44,10 @@
       "html_ui_patched": true,
       "js_ui_patched": true,
       "css_ui_patched": true,
-      "log_schema_added": true
+      "log_schema_added": true,
+      "reference_graph_nodes": true,
+      "reference_derived_boolean_search": true,
+      "local_directory_import": true
     },
     "limitations": [
       "GitHub Pages deployment state not yet confirmed",
@@ -61,7 +64,7 @@
     "repository": "jlgutierrezp-Os/chronorift-playable"
   },
   "compatibility": {
-    "min_reader_version": "0.1.6",
+    "min_reader_version": "0.1.7",
     "extensions": {
       "reference_catalog_schema": "csv-v1",
       "event_log_schema": "1.0.0"
