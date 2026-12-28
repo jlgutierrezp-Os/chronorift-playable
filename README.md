@@ -53,6 +53,7 @@ La rueda 360 elimina candidatos divisibles por 2, 3 o 5. Las 96 clases coprimas 
 - [Auditoría finita reproducible en Wolfram](research/tools/wolfram/CP_MOD360_WHEEL_AUDIT.wl)
 - [Estrategia de búsqueda booleana derivada del catálogo](research/BOOLEAN_QUERY_STRATEGY.md)
 - [Contrato de investigación CP-MOD360](research/CP-MOD360-RESEARCH-01.md)
+- [Plan del motor escalable de primos (propuesto; no implementado)](research/SCALABLE_PRIME_ENGINE_PLAN.md)
 
 ## Gobernanza
 
