@@ -1,37 +1,59 @@
-# Repositorio ChronoRift Playable — índice de proyectos
+# Índice principal de proyectos
 
-Este repositorio contiene **dos proyectos independientes**. El enlace del juego y el de visualización numérica llevan a aplicaciones distintas; no deben confundirse.
+Este repositorio público aloja **dos proyectos independientes**. Comparten repositorio e infraestructura estática, pero no comparten producto, interfaz ni ciclo de modificación.
 
-## 1. ChronoRift Playable — juego
+> **Importante:** el enlace del juego abre ChronoRift. El enlace de la rueda abre una visualización matemática 3D distinta.
 
-**Abrir y jugar:**  
-https://jlgutierrezp-os.github.io/chronorift-playable/
+## Proyecto A — ChronoRift Playable (juego)
 
-- [Documentación del proyecto de juego](games/chronorift/README.md)
-- [Código fuente y runtime en GitHub](https://github.com/jlgutierrezp-Os/chronorift-playable/tree/main)
+**[ABRIR Y JUGAR CHRONORIFT](https://jlgutierrezp-os.github.io/chronorift-playable/)**
 
-El runtime se mantiene en la raíz del repositorio para conservar la configuración vigente de GitHub Pages. La carpeta `games/chronorift/` funciona como entrada documental independiente. No mover los archivos de runtime sin migrar y validar Pages.
+- [Documentación del juego](games/chronorift/README.md)
+- [Archivos y runtime en GitHub](https://github.com/jlgutierrezp-Os/chronorift-playable/tree/main)
 
-## 2. Visualizaciones gráficas numéricas — rueda MOD360
+El runtime publicado permanece en la raíz para conservar la configuración actual de GitHub Pages. No moverlo como parte de los cambios del visualizador.
 
-**Abrir la aplicación HTML (visualización interactiva):**  
-[ Rueda de cribado MOD360 en espiral 3D — v1.0 ](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
+## Proyecto B — Visualizaciones gráficas numéricas
 
-- [Ver y modificar el HTML en GitHub](projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
-- [HTML RAW](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
-- [Instrucciones de uso, controles y límites](projects/numeric-visualizations/mod360-spiral-3d/README.md)
+### Rueda de cribado MOD360 en espiral 3D — v1.0
 
-Esta visualización es un proyecto gráfico-numérico separado del juego. Su HTML canónico vive exclusivamente en `projects/numeric-visualizations/mod360-spiral-3d/`. Para modificarla, edita ese archivo, no el runtime de ChronoRift.
+**[ABRIR VISUALIZADOR MOD360 3D](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)**
 
-## Mapa del repositorio
+| Acción | Enlace |
+|---|---|
+| Ejecutar la aplicación publicada | [GitHub Pages — MOD360 3D v1.0](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html) |
+| Revisar o editar el HTML fuente | [Archivo HTML en GitHub](projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html) |
+| Descargar/consumir el código sin formato | [HTML RAW](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html) |
+| Consultar controles, uso y límites | [Manual del visualizador](projects/numeric-visualizations/mod360-spiral-3d/README.md) |
 
-- `games/chronorift/`: documentación de ChronoRift.
-- `projects/numeric-visualizations/mod360-spiral-3d/`: visualizador MOD360 v1.0 y documentación.
-- `research/`: catálogo bibliográfico, listas numéricas, contratos, esquemas y bitácoras del trabajo de investigación numérica.
-- Archivos de la raíz (`index.html`, `app.js`, `style.css`): runtime actual de ChronoRift y su interfaz de publicación; se conservan en su ubicación para no romper GitHub Pages.
+**Este es el HTML canónico que debe modificarse para evolucionar la rueda MOD360.** No modificar los archivos de runtime de ChronoRift para cambiar esta visualización.
 
-## Regla de gobernanza
+### Qué contiene
 
-Mantener separados los objetivos, interfaces, código fuente, datos, documentación y versiones de ambos proyectos. Compartir el repositorio no significa compartir runtime ni ciclo de cambios.
+- Espiral 3D y matriz N = 360k + r.
+- Las 96 clases reducidas módulo 360.
+- Selector de primos, relaciones y agrupaciones.
+- Análisis gráfico y panel de validación CP16.
+- Importación manual de listas locales seleccionadas por el usuario.
 
-Para el índice de carpetas y proyectos, consulta [projects/README.md](projects/README.md).
+La interfaz requiere conexión a Internet para cargar Three.js y JSZip desde CDN. La importación actual no es un motor streaming ni una solución validada para 100 millones de valores. El manual documenta sus límites reales.
+
+## Estructura y límites entre proyectos
+
+- games/chronorift/: documentación y entrada del proyecto de juego.
+- projects/numeric-visualizations/mod360-spiral-3d/: HTML canónico y manual del visualizador MOD360.
+- research/: catálogo de referencias, listas numéricas, contratos, estrategia de búsqueda, auditorías Wolfram y bitácoras.
+- index.html, app.js, style.css: runtime de ChronoRift; conservar en la raíz mientras Pages dependa de esa ruta.
+- research.js, research.css: módulo de investigación; no son el runtime del juego ni el HTML de la rueda.
+
+## Uso responsable de resultados matemáticos
+
+La rueda 360 elimina candidatos divisibles por 2, 3 o 5. Las 96 clases coprimas con 360 contienen todos los primos mayores que 5, pero también contienen compuestos. La pertenencia a una clase no demuestra primalidad ni una regularidad infinita.
+
+- [Auditoría finita reproducible en Wolfram](research/tools/wolfram/CP_MOD360_WHEEL_AUDIT.wl)
+- [Estrategia de búsqueda booleana derivada del catálogo](research/BOOLEAN_QUERY_STRATEGY.md)
+- [Contrato de investigación CP-MOD360](research/CP-MOD360-RESEARCH-01.md)
+
+## Gobernanza
+
+Mantener separados los objetivos, archivos canónicos, documentación, datos y versiones. Compartir repositorio no autoriza a mezclar runtimes. Los cambios al juego y los cambios al visualizador deben revisarse y validarse de forma independiente.
