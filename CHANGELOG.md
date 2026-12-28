@@ -69,3 +69,11 @@
 - Added versioned research contract, empty manifest, JSON schema, and separate logs/reviews/user-comments/versions/tool registries.
 - Preserved game canvas and app.js. No external dependencies, secrets, paid APIs, or Actions workflows added.
 - Tier-3 search remains gated pending authorized 30-root manifest and domains.
+
+
+## [0.1.1] - 2026-12-28 — CP-MOD360 integrity hardening
+
+- Require exactly 30 authorized roots and terms/domains grounded in the loaded graph before opening documentary web searches.
+- Validate tier/type boundaries and render only verified documentary edges.
+- Support comma-separated numeric-only lists without treating values as CSV headers.
+- Browser runtime and Pages smoke test remain pending.
