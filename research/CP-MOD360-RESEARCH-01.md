@@ -50,7 +50,7 @@ La interfaz genera una consulta y abre Google/Bing. No scrapea ni certifica resu
 ## Búsqueda booleana alternativa derivada del catálogo
 La interfaz References tiene un segundo generador de consultas que usa el CSV de 30 referencias. Divide los términos introducidos por espacios, comas o punto y coma; exige que cada token aparezca en al menos un registro; selecciona los registros que coinciden con uno o más tokens; extrae sus dominios; y genera una consulta con dominios unidos por OR, términos unidos por AND y una cláusula de términos generales de teoría de números.
 
-Contrato detallado: [BOOLEAN_QUERY_STRATEGY.md](BOOLEAN_QUERY_STRATEGY.md).
+Contrato detallado: [BOOLEAN_QUERY_STRATEGY.md](BOOLEAN_QUERY_STRATEGY.md). El siguiente diseño de procesamiento a escala está separado y marcado como propuesta: [SCALABLE_PRIME_ENGINE_PLAN.md](SCALABLE_PRIME_ENGINE_PLAN.md).
 
 Este flujo es exploratorio. La presencia de un término en el catálogo no verifica el resultado externo. Recuperación, identidad, contenido y enlaces documentales siguen requiriendo validación separada.
 
