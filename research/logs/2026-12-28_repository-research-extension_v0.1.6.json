@@ -1,0 +1,70 @@
+{
+  "schema_id": "cp-mod360.log",
+  "schema_version": "1.0.0",
+  "event_id": "evt-20261228-refcatalog-001",
+  "timestamp_utc": "2026-12-28T00:00:00Z",
+  "project_id": "CP-MOD360-RESEARCH-01",
+  "run_id": "run-20261228-repo-extension-001",
+  "event_type": "repository_update",
+  "status": "completed",
+  "actor": {
+    "kind": "agent",
+    "name": "@agent-LUU",
+    "version": "research-ui-0.1.6"
+  },
+  "software": {
+    "app_version": "ChronoRift Playable research module 0.1.6",
+    "commit_sha": "pending-final-commit",
+    "tool": "GitHub API",
+    "tool_version": "GitHub REST API"
+  },
+  "dataset": {
+    "dataset_id": "prime-number-theory-references-v1",
+    "uri": "research/references/prime_number_theory_references.csv",
+    "sha256": null,
+    "record_count": 30,
+    "domain": {
+      "format": "CSV UTF-8",
+      "bounds": "30 initial records"
+    }
+  },
+  "payload": {
+    "changes": [
+      "Added searchable 30-record prime number theory bibliography CSV",
+      "Added numeric-lists folder contract and MOD360 sample list",
+      "Added stable cross-version log schema v1.0.0",
+      "Added explicit local-directory selection and import to research data UI",
+      "Added searchable reference list backed by CSV",
+      "Corrected bibliographic metadata for Maynard, Polymath8b, Atkin-Bernstein, Morain/ECPP and prime constellations"
+    ],
+    "validation": {
+      "repo_visibility": "public",
+      "main_branch": "main",
+      "reference_records": 30,
+      "html_ui_patched": true,
+      "js_ui_patched": true,
+      "css_ui_patched": true,
+      "log_schema_added": true
+    },
+    "limitations": [
+      "GitHub Pages deployment state not yet confirmed",
+      "Reference records are bibliographically identified; source-by-source full-text review remains pending",
+      "Browser directory import requires explicit user selection and browser support"
+    ]
+  },
+  "metrics": {
+    "files_added": 5,
+    "files_updated": 4
+  },
+  "provenance": {
+    "base_branch": "main",
+    "repository": "jlgutierrezp-Os/chronorift-playable"
+  },
+  "compatibility": {
+    "min_reader_version": "0.1.6",
+    "extensions": {
+      "reference_catalog_schema": "csv-v1",
+      "event_log_schema": "1.0.0"
+    }
+  }
+}
