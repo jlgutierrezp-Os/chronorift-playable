@@ -1,0 +1,34 @@
+schema_version: "1.0.0"
+registry_id: "CP-MOD360-TOOL-REGISTRY"
+status: "DOCUMENTARY_REGISTRY"
+domains:
+  - geometry
+  - mathematics
+  - algorithms
+  - visualization
+  - data
+  - wolfram
+required_tool_record:
+  - tool_id
+  - domain
+  - version
+  - input_schema
+  - output_schema
+  - preconditions
+  - postconditions
+  - invariants
+  - determinism
+  - complexity
+  - failure_modes
+  - provenance
+  - tests
+  - approval_gate
+  - rollback
+lifecycle:
+  - PROPOSED
+  - TYPED
+  - TESTED
+  - REVIEWED
+  - APPROVED
+  - RELEASED
+activation_default: false
