@@ -7,6 +7,7 @@
 - Corrected the ChronoRift documentation link to the visualization project.
 - Added a formal catalogue-derived Boolean search contract.
 - Added a Wolfram Language audit of the 96 reduced residue classes modulo 360 and a PrimePi cross-check (30,782 primes > 5 for k=0..1000).
+- Added a typed, resumable segmented-prime-engine proposal for future 100M-scale work; explicitly marked as not implemented.
 - Preserved the game runtime and avoided new workflows, credentials, paid APIs, or cross-repository permissions.
 
 ## 2026-12-28 — CP-MOD360 Research 0.1.8
