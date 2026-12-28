@@ -85,3 +85,10 @@
 - Attractor document convergence now uses content hash or canonical URL identity when available.
 - Documentary web search requires all 30 authorized roots and registered terms/domains.
 - Expanded typed manifest schema; runtime browser smoke test pending.
+
+
+## [0.1.3] - 2026-12-28 — attractor depth semantics
+
+- Corrected A_depth to the maximum simple verified path length bounded at three documentary edges, while A_roots remains unique-root reachability.
+- Wolfram and browser implementations now share the same depth definition.
+- Synthetic Wolfram fixture validation passed; real corpus and browser smoke test remain pending.
