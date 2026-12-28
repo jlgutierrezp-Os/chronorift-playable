@@ -33,7 +33,7 @@ Estado: contrato versionado; corpus y resultados documentales pendientes. Versi�
 ## Métricas de atractores
 - A_roots(S): número de raíces distintas con ruta verificada a S.
 - A_docs(S): documentos independientes que enlazan directamente a S.
-- A_depth(S): máxima profundidad verificada desde una raíz.
+- A_depth(S): longitud máxima de una ruta simple verificada desde una raíz, acotada a tres aristas; no es el máximo de las distancias mínimas.
 
 | Clase | Criterio |
 |---|---|
