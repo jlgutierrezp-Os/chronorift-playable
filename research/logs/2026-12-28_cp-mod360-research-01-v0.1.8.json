@@ -1,0 +1,93 @@
+{
+  "schema_id": "cp-mod360.log",
+  "schema_version": "1.0.0",
+  "event_id": "evt-20261228-cpmod360-018",
+  "timestamp_utc": "2026-12-28T00:00:00Z",
+  "project_id": "CP-MOD360-RESEARCH-01",
+  "run_id": "run-20261228-public-repo-018",
+  "event_type": "research_module_release",
+  "status": "completed",
+  "actor": {
+    "kind": "agent",
+    "name": "@agent-LUU",
+    "version": "0.1.8"
+  },
+  "software": {
+    "app_version": "ChronoRift Playable Research 0.1.8",
+    "commit_sha": "5cc40725ab281ee191704fc943dc2d9b858708da",
+    "tool": "GitHub connector",
+    "tool_version": "GitHub REST API"
+  },
+  "dataset": {
+    "dataset_id": "prime-number-theory-references-v1",
+    "uri": "research/references/prime_number_theory_references.csv",
+    "sha256": null,
+    "git_blob_sha": "b542af00cdedef9ae3382955de4f832aab64f57d",
+    "record_count": 30,
+    "domain": {
+      "resource_types": [
+        "sequence",
+        "reference",
+        "encyclopedia",
+        "primary_paper",
+        "research_preprint",
+        "lecture_notes",
+        "technical_reference",
+        "software_documentation"
+      ],
+      "verification": "metadata verified; full-text claim review remains per-document"
+    }
+  },
+  "payload": {
+    "changes": [
+      "30-row CSV bibliography loaded by the HTML research interface",
+      "Reference records rendered as clickable outer-ring graph nodes",
+      "Candidate topic-match edges shown dotted and explicitly unverified",
+      "Verified DOCUMENT_LINK edges remain separate and require evidence_url plus verification",
+      "Searchable reference panel and reference-derived Boolean web search added",
+      "Every query token in reference-derived search must match catalogue metadata",
+      "Explicit user-selected local directory import added for CSV/JSON/TXT numeric files",
+      "Dedicated research/lists folder and dataset conventions added",
+      "Stable cross-version cp-mod360.log schema v1.0.0 added",
+      "No changes to app.js game runtime; no Actions workflow or dependencies added"
+    ],
+    "validation": {
+      "reference_rows": 30,
+      "unique_reference_ids": 30,
+      "all_reference_statuses": "METADATA_VERIFIED",
+      "schema_json_parse": true,
+      "log_json_parse": true,
+      "repository_visibility": "public",
+      "github_pages_enabled_metadata": true,
+      "asset_cache_version": "0.1.8",
+      "folder_picker_present": true,
+      "reference_search_present": true,
+      "reference_graph_nodes_present": true
+    },
+    "limitations": [
+      "Public Pages response was not independently smoke-tested from a browser in this run",
+      "Metadata verification does not certify every full-text mathematical claim",
+      "Local directory access is user-selected and browser-dependent; no silent device-wide access",
+      "Large number datasets should be chunked or stored as release artifacts, not committed as huge CSV files"
+    ]
+  },
+  "metrics": {
+    "reference_count": 30,
+    "reference_node_count": 30,
+    "added_dataset_directory": true,
+    "log_schema_major": 1
+  },
+  "provenance": {
+    "repository": "jlgutierrezp-Os/chronorift-playable",
+    "branch": "main",
+    "reference_csv_blob_sha": "b542af00cdedef9ae3382955de4f832aab64f57d"
+  },
+  "compatibility": {
+    "min_reader_version": "0.1.8",
+    "extensions": {
+      "reference_catalog": "prime_number_theory_references.csv",
+      "log_schema": "cp-mod360.log@1.0.0",
+      "candidate_edge_semantics": "keyword-overlap-only; unverified"
+    }
+  }
+}
