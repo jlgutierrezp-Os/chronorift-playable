@@ -31,7 +31,7 @@ El selector de archivo del panel **Controles** acepta .zip, .txt, .csv, .lst y .
 Límites observados en el HTML v1.0:
 
 - Extrae secuencias de dígitos, elimina duplicados y ordena los valores.
-- Acepta hasta 2,000,000 de valores únicos dentro del flujo de lectura.
+- El lector intenta detener cada archivo de texto al alcanzar 2,000,000 de valores únicos; en ZIP el corte no está implementado como un límite global estricto para todos sus miembros. No lo trates como una garantía de memoria.
 - Requiere al menos 100 valores.
 - **La comprobación de primalidad es por muestreo disperso (aproximadamente hasta 300 posiciones), no exhaustiva.** Un compuesto situado entre las posiciones examinadas podría pasar. No uses esta carga como certificación de que todos los valores son primos.
 - La lista se mantiene en memoria del navegador. El renderizado interactivo limita el número de puntos mostrados a 100,000.
