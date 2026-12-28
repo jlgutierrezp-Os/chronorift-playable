@@ -42,5 +42,5 @@ La visualización usa bibliotecas externas cargadas desde CDN. Se requiere conex
 
 ## Separación de proyectos
 
-- **Juego ChronoRift:** [entrada del proyecto](../../games/chronorift/README.md).
+- **Juego ChronoRift:** [entrada del proyecto](../../../games/chronorift/README.md).
 - **Visualizaciones numéricas:** este directorio.
