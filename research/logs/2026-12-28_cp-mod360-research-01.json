@@ -1,0 +1,20 @@
+{
+  "log_id": "CP-MOD360-RESEARCH-01-LOG-001",
+  "timestamp_utc": "2026-12-28",
+  "module_version": "0.1.0",
+  "actor_role": "assistant_operator",
+  "operation": "Add isolated static research interface and documentary contract",
+  "changed_paths": [
+    "index.html",
+    "README.md",
+    "CHANGELOG.md",
+    "research.css",
+    "research.js",
+    "research/data/research_manifest.json",
+    "research/schemas/research_manifest.schema.json",
+    "research/"
+  ],
+  "validation_state": "PENDING_BROWSER_AND_PAGES_CHECK",
+  "checkpoint_id": "CP-MOD360-RESEARCH-01",
+  "notes": "Root nodes, documents, and verified documentary edges intentionally empty. No Tier-3 search performed."
+}
