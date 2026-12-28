@@ -27,3 +27,5 @@
 #researchShell .rs-graph line{stroke:#64748b;stroke-width:1;opacity:.6}
 #researchShell .rs-hidden{display:none!important}#researchShell a{color:#7dd3fc}
 @media(max-width:600px){#researchFab{top:calc(env(safe-area-inset-top) + 214px)}}
+
+.rs-reference-list{display:grid;gap:8px;margin-top:10px}.rs-ref{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px;background:rgba(255,255,255,.035)}.rs-ref b{display:block;color:#e2e8f0}.rs-ref p{margin:7px 0;color:#cbd5e1;line-height:1.4}.rs-ref a{color:#7dd3fc;text-decoration:underline;overflow-wrap:anywhere}.rs-ref .rs-muted{margin-top:4px}
