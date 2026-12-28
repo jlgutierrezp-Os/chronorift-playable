@@ -19,7 +19,7 @@ research/
     ├── mathematics/
     ├── algorithms/
     ├── visualization/
-    └── data/
+    ├── data/\n    └── wolfram/
 ```
 
 Los índices de carpeta definen los contratos de registro; no son evidencia de ejecución.
