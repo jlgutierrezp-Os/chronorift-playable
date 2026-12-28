@@ -1,0 +1,13 @@
+{
+  "module": "CP-MOD360-RESEARCH-01",
+  "version": "0.1.3",
+  "schema_version": "1.0.0",
+  "status": "COMMITTED_UNVERIFIED_RUNTIME",
+  "changes": [
+    "Compute A_depth as maximum verified simple-path depth up to three edges, not maximum shortest-path distance",
+    "Keep A_roots based on unique roots reaching the source within three edges",
+    "Keep A_docs based on distinct incoming document identity"
+  ],
+  "compatibility": "Static HTML/CSS/JS; no dependencies",
+  "validation": "Wolfram synthetic fixture passed; real corpus and browser smoke test pending."
+}
