@@ -12,6 +12,6 @@ Este proyecto contiene el juego ChronoRift y su runtime web. No es el visualizad
 
 ## Límite entre proyectos
 
-La rueda de cribado MOD360 en espiral 3D es un proyecto gráfico-numérico independiente. Su código, instrucciones y enlace ejecutable están en [Visualización MOD360](../../numeric-visualizations/mod360-spiral-3d/README.md).
+La rueda de cribado MOD360 en espiral 3D es un proyecto gráfico-numérico independiente. Su código, instrucciones y enlace ejecutable están en [Visualización MOD360](../../projects/numeric-visualizations/mod360-spiral-3d/README.md).
 
 No mover el runtime de la raíz sin migrar y validar primero la configuración de GitHub Pages.
