@@ -1,46 +1,73 @@
 # Rueda de cribado MOD360 en espiral 3D — v1.0
 
-**Proyecto independiente de visualización gráfica y exploración numérica.** No es ChronoRift ni forma parte de su runtime de juego.
+**Proyecto independiente de visualización matemática y gráfica.** No es ChronoRift ni forma parte del runtime del juego.
 
-## Abrir la visualización
+## Accesos oficiales
 
-- **Ejecutar en navegador (GitHub Pages):** [Rueda MOD360 3D v1.0](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
-- **Ver código HTML en GitHub:** [Rueda de cribado mod 360 en espiral 3D v 1.0.html](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
-- **Obtener el HTML sin formato (RAW):** [raw.githubusercontent.com](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
+- **Ejecutar:** [GitHub Pages — MOD360 3D v1.0](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
+- **Editar/revisar:** [HTML fuente en GitHub](Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
+- **RAW:** [Descargar o consumir el HTML sin formato](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
 
-## Uso
+El enlace **Ejecutar** abre la aplicación publicada. El enlace **Editar/revisar** abre el archivo versionado. El enlace **RAW** entrega el texto fuente, no una vista ejecutable.
 
-1. Abre el enlace **Ejecutar en navegador** en un navegador moderno. Para usar la versión publicada, no necesitas clonar el repositorio.
-2. Espera a que se cargue la escena 3D y sus bibliotecas externas.
-3. Arrastra sobre la escena para rotar la vista; usa la rueda del ratón o el gesto de pellizco para acercar o alejar.
+## Instrucciones de uso
+
+1. Abre **Ejecutar** en un navegador moderno. No necesitas clonar el repositorio.
+2. Mantén conexión a Internet: Three.js 0.128.0, OrbitControls y JSZip se cargan desde CDN.
+3. Arrastra sobre la escena para rotar; usa la rueda del ratón o el gesto de pellizco para acercar/alejar.
 4. Usa **Superior**, **Lateral** o **Isométrica** para cambiar la cámara.
-5. Ajusta la cantidad de primos y la representación: espiral 3D o matriz XYZ; modifica ángulo, radio, altura y color.
-6. Selecciona una familia (r\) módulo 360 para resaltarla. Activa las guías, los primos gemelos o la rotación automática cuando lo necesites.
-7. Abre **Selector** para consultar un primo, explorar relaciones y trazar patrones de varios saltos. Puedes crear grupos, asignarles colores y examinar sus familias, profundidad o ramificaciones.
-8. Abre **Matriz** para explorar la relación N = 360k + r, cambiar los orígenes y el número de vueltas, colorear por menor factor primo o marcar gemelos.
-9. Abre **Análisis** y **Validación CP16** para revisar los resúmenes y las comprobaciones incluidas en esta versión.
-10. Para cargar una lista propia, usa el selector de archivo del panel **Controles**. La versión actual admite archivos ZIP/TXT/CSV/LST/DAT; la carga está limitada por la memoria del navegador y la validación descrita por el propio HTML.
+5. En **Controles**, selecciona **Espiral 3D** o **Matriz XYZ**; ajusta cantidad visible, ángulo, radio, altura y codificación de color.
+6. Usa **Resaltar una familia r (mod 360)** para destacar una clase. **Guías de las 96 familias** muestra las direcciones de las clases reducidas.
+7. Activa **Marcar primos gemelos** o **Rotación automática** para comparar la geometría.
+8. En **Selector**, escribe un primo o selecciona un punto. Puedes seguir relaciones (gemelos, separados por 4 o 6, misma familia +360k, primo consecutivo y relaciones de Cunningham/Sophie Germain), trazar varios saltos y crear grupos.
+9. En **Matriz**, explora N = 360k + r, cambia entre orígenes CP16 y las 96 familias, y ajusta el número de vueltas.
+10. En **Análisis**, revisa los recuentos y gráficos de la muestra cargada. En **Validación CP16**, consulta las afirmaciones incluidas en esta versión.
+11. Pulsa **H** u **Ocultar todo** para ocultar/mostrar paneles. En móvil, los paneles se adaptan; toca los controles para abrirlos.
 
-## Teclas y gestos
+## Importar una lista propia
 
-- **Arrastrar:** rotar la escena.
-- **Rueda / pellizco:** zoom.
-- **H:** ocultar o volver a mostrar los paneles.
-- **Toque o clic en un punto:** seleccionar y mostrar relaciones.
+El selector de archivo del panel **Controles** acepta .zip, .txt, .csv, .lst y .dat. En ZIP se leen los archivos TXT/CSV/LST/DAT encontrados dentro.
+
+Límites observados en el HTML v1.0:
+
+- Extrae secuencias de dígitos, elimina duplicados y ordena los valores.
+- Acepta hasta 2,000,000 de valores únicos dentro del flujo de lectura.
+- Requiere al menos 100 valores.
+- **La comprobación de primalidad es por muestreo disperso (aproximadamente hasta 300 posiciones), no exhaustiva.** Un compuesto situado entre las posiciones examinadas podría pasar. No uses esta carga como certificación de que todos los valores son primos.
+- La lista se mantiene en memoria del navegador. El renderizado interactivo limita el número de puntos mostrados a 100,000.
+- No implementa lectura streaming, segmentación incremental ni procesamiento validado de 100 millones de valores.
+
+Para resultados de investigación, valida los archivos completos con un método independiente (por ejemplo, Wolfram PrimeQ, un certificado de primalidad adecuado o una implementación de cribado validada) antes de incorporarlos al corpus.
+
+## Qué significa MOD360
+
+N = 360k + r, con 0 ≤ r < 360.
+
+Como 360 = 2³ × 3² × 5, todo primo mayor que 5 debe satisfacer gcd(r,360)=1. Hay exactamente **96 residuos reducidos** módulo 360.
+
+Esto es una condición necesaria, no suficiente: muchas posiciones 360k+r son compuestas. Por ejemplo, que r=49 sea coprimo con 360 no convierte 360k+49 en primo. El residuo r=1 tampoco implica que 1 sea primo.
+
+### Auditoría finita reproducible
+
+- [Script Wolfram: auditoría de rueda MOD360](../../../research/tools/wolfram/CP_MOD360_WHEEL_AUDIT.wl)
+- [Contrato de búsqueda booleana derivada del catálogo](../../../research/BOOLEAN_QUERY_STRATEGY.md)
+- [Catálogo de 30 referencias](../../../research/references/prime_number_theory_references.csv)
+
+La auditoría Wolfram para k=0,...,1000 cuenta exactamente 30,782 primos mayores que 5 en las 96 clases y contrasta el total con PrimePi. Es una comprobación de un intervalo finito; no demuestra patrones infinitos ni sesgos permanentes por clase.
+
+## Dependencias y alcance
+
+- Three.js 0.128.0 y OrbitControls: renderizado y cámara 3D.
+- JSZip 3.10.1: lectura de archivos ZIP.
+- Las dependencias se cargan desde CDN; no hay copia local en este HTML.
+- El HTML es un visualizador exploratorio. Sus gráficos y agrupaciones no sustituyen pruebas matemáticas, certificados de primalidad ni análisis estadístico.
 
 ## Modificar el proyecto
 
-Edita el HTML canónico en esta carpeta. El enlace RAW permite descargarlo o consumirlo como texto plano; el enlace GitHub permite revisar el historial y proponer cambios.
-
-La visualización usa bibliotecas externas cargadas desde CDN. Se requiere conexión a Internet para obtenerlas. El HTML es autocontenido en estructura, estilos y lógica, pero no incluye una copia local de esas bibliotecas.
-
-## Alcance y límites de la versión
-
-- La interfaz representa primos por clases módulo 360, con espiral 3D y matriz origen × vuelta.
-- La importación de listas no equivale a un motor de cálculo escalable para 100 millones de valores; no debe interpretarse como procesamiento streaming.
-- Los indicadores y afirmaciones visibles son resultados de la implementación de esta versión; deben verificarse con conjuntos y métodos independientes antes de usarse como conclusiones matemáticas.
+El archivo canónico que debe editarse es **Rueda de cribado mod 360 en espiral 3D v 1.0.html**, en este directorio. No modificar los archivos del juego para cambiar la rueda. Antes de aceptar cambios, conserva la versión anterior en el historial Git y verifica carga, controles, cámara, importación y paneles.
 
 ## Separación de proyectos
 
-- **Juego ChronoRift:** [entrada del proyecto](../../../games/chronorift/README.md).
-- **Visualizaciones numéricas:** este directorio.
+- [Juego ChronoRift](../../../games/chronorift/README.md)
+- [Índice de proyectos](../../README.md)
+- [Índice principal del repositorio](../../../README.md)
