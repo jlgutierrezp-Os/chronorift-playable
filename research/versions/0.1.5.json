@@ -1,0 +1,20 @@
+{
+  "module": "CP-MOD360-RESEARCH-01",
+  "version": "0.1.5",
+  "schema_version": "1.0.0",
+  "status": "COMMITTED_UNVERIFIED_RUNTIME",
+  "changes": [
+    "Typed tool registry and lifecycle",
+    "Geometry, mathematics, algorithms, visualization, data and Wolfram tool folders",
+    "Numeric-only CSV/TXT and JSON numeric-list import",
+    "Cache-busted Research module script"
+  ],
+  "validation": {
+    "json_manifest_schema": "PASS_PARSE",
+    "javascript_delimiter_scan": "PASS_BALANCED_DELIMITERS_ONLY",
+    "wolfram_synthetic_fixture": "PASS",
+    "browser_smoke_test": "PENDING",
+    "github_pages_live_status": "UNVERIFIED",
+    "real_documentary_search": "NOT_RUN_ROOT_MANIFEST_MISSING"
+  }
+}
