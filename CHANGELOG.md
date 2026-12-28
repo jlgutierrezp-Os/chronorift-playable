@@ -1,3 +1,13 @@
+## 2026-12-28 — CP-MOD360 Research 0.1.7
+
+- Added 30-record prime-number theory reference CSV and searchable reference browser.
+- Promoted CSV references to outer-ring graph nodes; links to source resources open directly.
+- Added dotted, explicitly unverified topic-match edges between loaded documents and reference nodes; verified documentary edges remain separately gated.
+- Added reference-derived Boolean web search alongside the existing authorized-universe search.
+- Added explicit local-directory selection for importing compatible CSV/JSON/TXT number lists.
+- Added `research/lists/` dataset conventions and stable `cp-mod360.log` schema v1.0.0.
+- Preserved the existing game runtime and public static/no-dependency architecture.
+
 # Changelog
 
 ## v1.4.1
