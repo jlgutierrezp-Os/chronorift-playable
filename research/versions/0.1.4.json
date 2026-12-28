@@ -1,0 +1,14 @@
+{
+  "module": "CP-MOD360-RESEARCH-01",
+  "version": "0.1.4",
+  "schema_version": "1.0.0",
+  "status": "COMMITTED_UNVERIFIED_RUNTIME",
+  "changes": [
+    "Load numeric lists from JSON numbers/values/numeric_lists arrays",
+    "Place search-engine selection in Settings",
+    "Preserve exact 30-root and registered-term/domain search gates",
+    "Retain two-dimensional pivot, SVG graph and numeric histogram"
+  ],
+  "compatibility": "Static HTML/CSS/JS; no dependencies",
+  "validation": "Wolfram synthetic fixtures passed; browser smoke test and Pages live status pending."
+}
