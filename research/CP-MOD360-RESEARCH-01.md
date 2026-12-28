@@ -47,8 +47,18 @@ Consultas booleanas subordinadas a términos y dominios obtenidos del universo r
 
 La interfaz genera una consulta y abre Google/Bing. No scrapea ni certifica resultados automáticamente. El operador registra URL, extracto, hash, estado de recuperación y revisión. Sin dominios autorizados la búsqueda queda bloqueada.
 
+## Búsqueda booleana alternativa derivada del catálogo
+La interfaz References tiene un segundo generador de consultas que usa el CSV de 30 referencias. Divide los términos introducidos por espacios, comas o punto y coma; exige que cada token aparezca en al menos un registro; selecciona los registros que coinciden con uno o más tokens; extrae sus dominios; y genera una consulta con dominios unidos por OR, términos unidos por AND y una cláusula de términos generales de teoría de números.
+
+Contrato detallado: [BOOLEAN_QUERY_STRATEGY.md](BOOLEAN_QUERY_STRATEGY.md).
+
+Este flujo es exploratorio. La presencia de un término en el catálogo no verifica el resultado externo. Recuperación, identidad, contenido y enlaces documentales siguen requiriendo validación separada.
+
 ## Interfaz y presupuesto
 Explore: SVG de nodos/aristas, tabla filtrable/ordenable, tabla dinámica y atractores. Data: importación JSON/CSV/TXT y listas numéricas GitHub. References: fuentes técnicas y contrato. Settings: límites y motor. Sin paquetes externos, API pagada, secretos, backend, Actions ni acceso cross-repo. Wolfram es capa externa de auditoría, no runtime del navegador.
+
+## Auditoría matemática MOD360
+El script [CP_MOD360_WHEEL_AUDIT.wl](tools/wolfram/CP_MOD360_WHEEL_AUDIT.wl) enumera las 96 clases reducidas módulo 360, cuenta primos en un intervalo finito y contrasta el total con PrimePi. Para k=0,...,1000, la comprobación da 30,782 primos mayores que 5 y coincide con PrimePi. No demuestra patrones infinitos ni primalidad de todos los elementos de una clase.
 
 ## Estados
 PENDING → IN_PROGRESS → FOUND | NO_RESULT | BLOCKED
