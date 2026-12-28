@@ -20,7 +20,7 @@ CPMOD360Audit[manifest_Association, OptionsPattern[]] := Module[
   {roots, docs, edges, rootIDs, docIDs, allIDs, edgePairs, verifiedEdges,
    graph, distance, reachability, docByID, metrics, rootDistances,
    reachedRoots, depths, incomingDocIDs, independentDocs, aRoots, aDocs,
-   aDepth, classification, status},
+   aDepth, classification, status, adjacency, walk, pathDepths},
 
   roots = Lookup[manifest, "root_nodes", {}];
   docs = Lookup[manifest, "documents", {}];
@@ -67,6 +67,7 @@ CPMOD360Audit[manifest_Association, OptionsPattern[]] := Module[
   ];
 
   graph = Graph[allIDs, DirectedEdge @@@ edgePairs];
+  adjacency = Association @ Table[r -> DeleteDuplicates[Lookup[Select[verifiedEdges, Lookup[#, \"from\", \"\"] === r &], \"to\"]], {r, allIDs}];
   distance[r_, d_] := Quiet @ Check[GraphDistance[graph, r, d], Infinity];
   docByID = AssociationThread[docIDs, docs];
 
@@ -79,6 +80,12 @@ CPMOD360Audit[manifest_Association, OptionsPattern[]] := Module[
     rootDistances = distance[#, target] & /@ rootIDs;
     reachedRoots = Pick[rootIDs, (# <= 3 &) /@ rootDistances];
     depths = Select[rootDistances, # <= 3 &];
+    walk[u_, depth_, seen_] := Which[
+      u === target, {depth}, depth >= 3, {},
+      True, Flatten[walk[#, depth + 1, Append[seen, #]] & /@
+        Select[Lookup[adjacency, u, {}], !MemberQ[seen, #] &]]
+    ];
+    pathDepths = Flatten[walk[#, 0, {#}] & /@ rootIDs];
     incomingDocIDs = DeleteDuplicates @ Cases[
       verifiedEdges,
       e_Association /; Lookup[e, "to", ""] === target &&
@@ -87,7 +94,7 @@ CPMOD360Audit[manifest_Association, OptionsPattern[]] := Module[
     independentDocs = DeleteDuplicates[CPMOD360DocumentIdentity[docByID[#]] & /@ incomingDocIDs];
     aRoots = Length[reachedRoots];
     aDocs = Length[independentDocs];
-    aDepth = If[depths === {}, 0, Max[depths]];
+    aDepth = If[pathDepths === {}, 0, Max[pathDepths]];
     status = Lookup[docByID[target], "verification_status", "UNVERIFIED"];
     classification = Which[
       aRoots >= 3 && aDocs >= 2 &&
