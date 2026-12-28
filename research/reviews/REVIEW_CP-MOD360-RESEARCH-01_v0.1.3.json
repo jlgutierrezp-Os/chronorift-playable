@@ -1,0 +1,52 @@
+{
+  "review_id": "REVIEW-CP-MOD360-RESEARCH-01-001",
+  "target_version": "0.1.3",
+  "target_commit_sha": "0d9676bd58546d39ee0533b2320806ae98782f19",
+  "review_state": "PARTIAL_STATIC_AND_WOLFRAM_REVIEW",
+  "findings": [
+    {
+      "id": "F001",
+      "severity": "INFO",
+      "status": "PASS",
+      "detail": "Research UI is integrated as a separate static module; existing app.js and game canvas were not replaced."
+    },
+    {
+      "id": "F002",
+      "severity": "INFO",
+      "status": "PASS_SYNTHETIC",
+      "detail": "Wolfram audit returned expected A_roots=3, A_docs=2, A_depth=2 and candidate classification on a synthetic fixture."
+    },
+    {
+      "id": "F003",
+      "severity": "INFO",
+      "status": "PASS_SYNTHETIC",
+      "detail": "Wolfram audit returned A_depth=3 on a fixture containing verified simple paths of length 2 and 3."
+    },
+    {
+      "id": "F004",
+      "severity": "WARNING",
+      "status": "PENDING",
+      "detail": "Browser runtime smoke test was not available in this session."
+    },
+    {
+      "id": "F005",
+      "severity": "WARNING",
+      "status": "UNVERIFIED",
+      "detail": "GitHub Pages live deployment status could not be queried through the available GitHub actions; expected URL is recorded in README."
+    },
+    {
+      "id": "F006",
+      "severity": "BLOCKER",
+      "status": "PENDING_INPUT",
+      "detail": "The 30 authorized root IDs and allowed domains are absent from the current explicit message; Tier-3 web research remains gated."
+    }
+  ],
+  "approval_state": "NOT_APPROVED_BY_REVIEW",
+  "rollback_anchor": "Restore index.html and research.js to the prior verified commit and revert only CP-MOD360 module additions if required.",
+  "scope_exclusions": [
+    "No real corpus claim",
+    "No live Pages activation claim",
+    "No modification to any other repository",
+    "No GitHub Actions workflow created"
+  ]
+}
