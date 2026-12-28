@@ -25,12 +25,27 @@
     "max_document_tier": {
       "const": 3
     },
+    "corpus_threshold": {
+      "type": "object",
+      "properties": {
+        "minimum_admission": {
+          "const": 11
+        },
+        "initial_target": {
+          "const": 13
+        },
+        "scope": {
+          "const": "project_corpus_not_per_root"
+        }
+      }
+    },
     "root_nodes": {
       "type": "array",
       "items": {
         "type": "object",
         "required": [
-          "id"
+          "id",
+          "tier"
         ],
         "properties": {
           "id": {
@@ -39,7 +54,19 @@
           "tier": {
             "const": 0
           },
+          "label": {
+            "type": "string"
+          },
           "allowed_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "specialization_id": {
+            "type": "string"
+          },
+          "specialization_terms": {
             "type": "array",
             "items": {
               "type": "string"
@@ -69,8 +96,93 @@
           "type": {
             "const": "document"
           },
+          "title": {
+            "type": "string"
+          },
           "url": {
             "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "content_hash": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "root_id": {
+            "type": "string"
+          },
+          "specialization_id": {
+            "type": "string"
+          },
+          "specialization_label": {
+            "type": "string"
+          },
+          "specialization_terms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "specialization_scope": {
+            "type": "string"
+          },
+          "nexus_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "nexuses_json": {
+            "type": "array"
+          },
+          "nexus_evidence_json": {
+            "type": "array"
+          },
+          "common_attractor_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attractor_in_degree": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "attractor_root_coverage": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "document_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "retrievable_document_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "document_formats": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "max_verified_tier": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "boolean_query_trace": {
+            "type": "array"
+          },
+          "search_status": {
+            "enum": [
+              "PENDING",
+              "IN_PROGRESS",
+              "FOUND",
+              "NO_RESULT",
+              "BLOCKED"
+            ]
           },
           "verification_status": {
             "enum": [
@@ -79,6 +191,27 @@
               "CONTENT_RETRIEVED",
               "CONTENT_REVIEWED"
             ]
+          },
+          "content_status": {
+            "type": "string"
+          },
+          "identity_verified": {
+            "type": "boolean"
+          },
+          "evidence_reviewed": {
+            "type": "boolean"
+          },
+          "verified_link_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       }
@@ -107,8 +240,16 @@
           "evidence_url": {
             "type": "string"
           },
+          "evidence_excerpt": {
+            "type": "string"
+          },
           "verified": {
             "type": "boolean"
+          },
+          "tier": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
           }
         }
       }
