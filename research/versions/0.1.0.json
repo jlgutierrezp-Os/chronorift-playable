@@ -1,16 +1,16 @@
 {
   "module": "CP-MOD360-RESEARCH-01",
-  "version": "0.1.1",
+  "version": "0.1.0",
   "schema_version": "1.0.0",
   "status": "COMMITTED_UNVERIFIED_RUNTIME",
-  "compatibility": "Static HTML/CSS/JS; no dependencies",
-  "changes": [
-    "Require exactly 30 authorized root nodes before web search",
-    "Validate root tier and document tier/type",
-    "Render only verified documentary edges",
-    "Accept comma-separated numeric-only CSV/TXT lists",
-    "Restrict query terms to registered keywords, titles or IDs"
+  "commit_scope": [
+    "index.html",
+    "research.css",
+    "research.js",
+    "research/data/research_manifest.json",
+    "research/schemas/research_manifest.schema.json"
   ],
-  "rollback": "Restore index.html and research.js from version 0.1.0 commit; preserve append-only logs.",
-  "validation": "Static source review only; browser and Pages smoke test pending."
+  "compatibility": "Static HTML/CSS/JS; no dependencies",
+  "rollback": "Restore the prior index.html and remove research.css, research.js, and research/ module files from the same commit range.",
+  "validation": "Pending browser smoke test and GitHub Pages publication check."
 }
