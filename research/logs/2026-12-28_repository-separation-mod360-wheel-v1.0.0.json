@@ -1,0 +1,79 @@
+{
+  "schema_id": "cp-mod360.log",
+  "schema_version": "1.0.0",
+  "event_id": "evt-20261228-repo-separation-wheel-001",
+  "timestamp_utc": "2026-12-28T22:09:39.594Z",
+  "project_id": "CP-MOD360-RESEARCH-01",
+  "run_id": "run-20261228-project-separation-001",
+  "event_type": "project_separation_and_wheel_audit",
+  "status": "completed",
+  "actor": {
+    "kind": "agent",
+    "name": "@agent-LUU",
+    "version": "1.0.0"
+  },
+  "software": {
+    "app_version": "CP-MOD360 Research 1.0.0",
+    "commit_sha": null,
+    "tool": "GitHub connector and Wolfram Language",
+    "tool_version": "GitHub REST API; Wolfram Language kernel"
+  },
+  "dataset": {
+    "dataset_id": "mod360-reduced-residue-wheel",
+    "uri": "research/tools/wolfram/CP_MOD360_WHEEL_AUDIT.wl",
+    "sha256": null,
+    "record_count": 96,
+    "domain": {
+      "modulus": 360,
+      "residue_count": 96,
+      "k_range": [0, 1000],
+      "verification": "Wolfram PrimeQ enumeration cross-checked against PrimePi"
+    }
+  },
+  "payload": {
+    "changes": [
+      "Clarified repository entry points for ChronoRift game versus numerical visualizations",
+      "Made the MOD360 spiral HTML the canonical visualization source under projects/numeric-visualizations/mod360-spiral-3d",
+      "Documented GitHub source, GitHub Pages execution, and RAW access separately",
+      "Added catalogue-derived Boolean search contract",
+      "Added reproducible Wolfram finite wheel audit"
+    ],
+    "validation": {
+      "modulus": 360,
+      "reduced_residue_count": 96,
+      "k_min": 0,
+      "k_max_inclusive": 1000,
+      "prime_total_over_wheel": 30782,
+      "PrimePi_crosscheck_primes_gt_5": 30782,
+      "crosscheck_passed": true,
+      "html_source_blob": "599ef514cf33b50919ea282a2c52320355169371",
+      "html_source_bytes": 52143
+    },
+    "limitations": [
+      "Finite interval counts do not prove infinite distribution claims",
+      "The HTML list importer uses sparse sample primality checks rather than exhaustive validation",
+      "The current HTML import/render path is not a streaming engine for 100 million values",
+      "GitHub Pages publication metadata is available; a browser end-to-end smoke test was not performed in this run"
+    ]
+  },
+  "metrics": {
+    "reduced_residue_count": 96,
+    "finite_prime_count": 30782,
+    "boolean_query_contract_added": true,
+    "wolfram_audit_script_added": true
+  },
+  "provenance": {
+    "repository": "jlgutierrezp-Os/chronorift-playable",
+    "branch": "main",
+    "html_path": "projects/numeric-visualizations/mod360-spiral-3d/Rueda de cribado mod 360 en espiral 3D v 1.0.html",
+    "html_blob_sha": "599ef514cf33b50919ea282a2c52320355169371"
+  },
+  "compatibility": {
+    "min_reader_version": "1.0.0",
+    "extensions": {
+      "project_boundary": "games/ versus projects/numeric-visualizations/",
+      "boolean_query_strategy": "research/BOOLEAN_QUERY_STRATEGY.md",
+      "wolfram_audit": "research/tools/wolfram/CP_MOD360_WHEEL_AUDIT.wl"
+    }
+  }
+}
