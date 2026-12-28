@@ -67,7 +67,7 @@ CPMOD360Audit[manifest_Association, OptionsPattern[]] := Module[
   ];
 
   graph = Graph[allIDs, DirectedEdge @@@ edgePairs];
-  adjacency = Association @ Table[r -> DeleteDuplicates[Lookup[Select[verifiedEdges, Lookup[#, \"from\", \"\"] === r &], \"to\"]], {r, allIDs}];
+  adjacency = Association @ Table[r -> DeleteDuplicates[Lookup[Select[verifiedEdges, Lookup[#, "from", ""] === r &], "to"]], {r, allIDs}];
   distance[r_, d_] := Quiet @ Check[GraphDistance[graph, r, d], Infinity];
   docByID = AssociationThread[docIDs, docs];
 
