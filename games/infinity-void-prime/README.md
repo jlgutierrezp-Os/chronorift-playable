@@ -2,7 +2,7 @@
 
 **Versión candidata:** v0.7.1 (slider cilíndrico continuo; control y cámara en validación; no publicada) · **Histórica estable:** v0.6.1 · **Estado:** hotfix del arsenal sobre arcade WebGL 3D de combate y pilotaje sobre superficie curva.
 
-**[▶ CANDIDATA v0.7.1 — SLIDER 360°, CÁMARAS Y CAMPAÑA (requiere smoke test)](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/infinity-void-prime-v0.7-campaign-controls/games/infinity-void-prime/Infinity-Void-Prime-v0.7.html)**
+**[▶ CANDIDATA v0.7.1 — SLIDER 360°, CÁMARAS Y CAMPAÑA (requiere smoke test)](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/infinity-void-prime-v0.7-campaign-controls/games/infinity-void-prime/Infinity-Void-Prime-v0.7.1.html)**
 
 [▶ JUGAR VERSIÓN PUBLICADA v0.6.1 — SURFACE DRIFT COMBAT](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.1.html)
 
