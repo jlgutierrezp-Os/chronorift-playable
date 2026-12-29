@@ -1,6 +1,6 @@
 # Infinity Void Prime
 
-**Versión actual:** v0.6.1 · **Estado:** hotfix del arsenal sobre arcade WebGL 3D de combate y pilotaje sobre superficie curva.
+**Versión actual:** v0.7 (prototipo de campaña y control; validación de dispositivo pendiente) · **Histórica estable:** v0.6.1 · **Estado:** hotfix del arsenal sobre arcade WebGL 3D de combate y pilotaje sobre superficie curva.
 
 **[▶ JUGAR INFINITY VOID PRIME v0.6.1 — SURFACE DRIFT COMBAT](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.1.html)**
 
