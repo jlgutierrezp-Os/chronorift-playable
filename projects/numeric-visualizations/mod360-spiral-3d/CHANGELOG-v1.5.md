@@ -5,8 +5,8 @@
 - **Fecha de build:** 2026-12-29
 - **Rama:** `feature/mod360-v1.5-references-help-feedback`
 - **Archivo:** `Rueda de cribado MOD360 estudio de primos y referencias v 1.5.html`
-- **Commit del artefacto HTML:** `530718e1398fd215b30be8dc5d30aba1a020bd57`
-- **Blob SHA del HTML:** `ea4a35b4370b7e04977d1cc175f306fdec326a32`
+- **Commit del artefacto HTML:** `8dab2868f2ad8868a3f7efcb4e7280038a0ae794`
+- **Blob SHA del HTML:** `e84339ddd37e653b3626e7ba55e7f64cf4f57cf2`
 
 ## Diagnóstico y corrección principal
 
@@ -21,6 +21,8 @@ En v1.5 se reemplazó ese separador por un salto de línea real. Se verificó el
 3. **Ver versión:** versión/build visible, registro de cambios y enlaces directos a v1.4, v1.3, v1.2, v1.1 y v1.0.
 4. **Feedback visual:** captura de pantalla o carga de imagen, selección rectangular con marcador numerado, coordenadas normalizadas, contexto de versión/viewport y reporte prellenado para GitHub.
 5. **Seguridad:** no se incrustan tokens ni credenciales. El usuario revisa el Issue, adjunta el PNG descargado y confirma su publicación en GitHub.
+6. **Descubrimiento documental:** benchmark comparativo y roadmap de SearchRun reproducible, deduplicación, citation chaining bidireccional, extracción estructurada y procedencia.
+7. **Versionado documental:** generador idempotente y workflow que sincroniza los tres README al incorporar un HTML versionado; el workflow de esta PR terminó en SUCCESS.
 
 ## Validación
 
@@ -29,12 +31,15 @@ En v1.5 se reemplazó ese separador por un salto de línea real. Se verificó el
 | Parseo sintáctico de scripts inline | **4/4 PASS** |
 | Presencia de controles Ayuda / Versión / Feedback | **PASS** |
 | Diagnóstico de error de inicialización | **PASS** |
+| Parseo de scripts inline | **4/4 PASS** |
+| IDs HTML duplicados | **0** |
+| Sincronización automática de README (GitHub Actions) | **PASS** |
 | Smoke test interactivo en navegador real | **PENDIENTE** |
 | Smoke test de GitHub Pages | **PENDIENTE** |
 | Verificación del adaptador Worker desde el navegador | **PENDIENTE** |
 | Promoción a `main` | **NO REALIZADA** |
 
-No se declara v1.5 publicada ni jugable hasta completar los smoke tests y la promoción correspondiente.
+No se declara v1.5 publicada ni jugable hasta completar los smoke tests y la promoción correspondiente. El benchmark está documentado en [RESEARCH_DISCOVERY_BENCHMARK.md](RESEARCH_DISCOVERY_BENCHMARK.md).
 
 ## Criterios de aceptación para promoción
 
