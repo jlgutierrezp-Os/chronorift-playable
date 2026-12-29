@@ -1,68 +1,89 @@
-# MOD360 — Sistema de estudio de primos y referencias v1.2
+# MOD360 — Sistema de estudio de primos y referencias v1.3
 
-**Aplicación principal de la carpeta.** La interpretación correcta es una ampliación del HTML original: el estudio de primos permanece como modo principal y el navegador topológico documental se incorpora como modo alternativo dentro del submenú **Referencias**.
+**Aplicación principal.** v1.3 deriva del HTML original: conserva el estudio de primos MOD360 como función central y añade investigación documental activa dentro de Referencias.
 
-## Abrir
+## Estado y acceso
 
-- **Ejecutar:** [GitHub Pages — MOD360 v1.2](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html)
-- **Fuente editable:** [HTML v1.2](Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html)
-- **RAW:** [HTML RAW v1.2](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html)
+- **Estado:** candidato funcional en `feature/mod360-live-research-adapter-v1.3`; pendiente de revisión e integración.
+- **HTML v1.3:** [fuente en GitHub](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/mod360-live-research-adapter-v1.3/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html).
+- **Worker:** [health endpoint](https://mod360-live-research.jlgutierrezp.workers.dev/health).
+- **Contrato del adaptador:** [research-adapter/README](research-adapter/README.md).
 
 ## Arquitectura de interfaz
 
 ```
-MOD360
-├── Estudio de primos [modo principal, preservado]
+MOD360 v1.3
+├── Estudio de primos [preservado]
 │   ├── Rueda MOD360 / espiral 3D
 │   ├── Selector y relaciones de primos
 │   ├── Matriz
 │   ├── Análisis
 │   └── Validación CP16
-└── Referencias [submenú añadido]
-    ├── Catálogo de referencias del repositorio
-    ├── Grafo topológico documental seleccionable
-    ├── Búsqueda local de catálogo
-    ├── Búsqueda booleana restringida por dominios derivados
-    ├── Búsqueda web alternativa (Google/Bing)
-    ├── Inspección e ingesta manual
-    ├── Detección de concentraciones, picos y valles
+└── Referencias [ampliado]
+    ├── 30 raíces Tier 0 del catálogo original
+    ├── Grafo topológico documental
+    ├── Búsqueda local y booleana
+    ├── Búsqueda activa multi-proveedor
+    ├── Destilación de keywords y metadatos
+    ├── Ingesta explícita al grafo
+    ├── Expansión hasta Tier 3
     └── Exportación/importación JSON
 ```
 
-## Funciones del modo Referencias
+## Búsqueda activa y destilación
 
-- Los 30 registros del CSV original se integran como nodos raíz Tier 0. El CSV no se modifica.
-- Los nodos se seleccionan desde el mapa o desde el listado; el panel muestra título, fuente, tipo, resumen, keywords y URL canónica.
-- Las proyecciones disponibles son 1D, 2D, 3D proyectada, 4D proyectada y radial.
-- Los nexos visuales por keywords compartidas o fuente común son **relaciones exploratorias**, no citas ni hipervínculos certificados.
-- La búsqueda de catálogo aplica coincidencia local. La búsqueda booleana construye dominios desde los registros coincidentes y abre el buscador seleccionado. La búsqueda web alternativa abre Google o Bing con los términos del usuario.
-- La ingesta de documentos es manual. Los estados no se elevan automáticamente por aparecer en resultados de búsqueda.
-- El manifiesto JSON conserva nodos, aristas y metadatos de sesión. Exportar checkpoints regularmente.
+El HTML consulta un Worker de Cloudflare; no llama a proveedores con credenciales desde el navegador.
 
-## Límites epistemológicos y técnicos
+| Proveedor | Tipo de recurso | Credencial cliente |
+|---|---|---|
+| OpenAlex | Literatura académica | Ninguna |
+| Crossref | Metadatos bibliográficos / DOI | Ninguna |
+| arXiv | Preprints | Ninguna |
+| GitHub | Repositorios, herramientas y software | Ninguna |
+| Brave Search | Web general | Secreto opcional del Worker |
 
-- No hay crawler, scraping ni descarga automática.
-- Un enlace documental solo debe marcarse verificado tras inspección del enlace y evidencia correspondiente. La proximidad por keywords no es evidencia.
-- Las vistas 3D/4D son proyecciones geométricas 2D, no espacios físicos 3D/4D ni WebGL.
-- Los indicadores de atractores se basan en relaciones registradas; no equivalen a centralidad científica ni demuestran causalidad.
-- La búsqueda booleana es una estrategia de recuperación, no una garantía de relevancia.
-- La ingesta crea nodos derivados del nodo seleccionado, calcula Tier padre + 1 y bloquea profundidades superiores a Tier 3. Para declarar estados verificados exige una URL de evidencia inspeccionada. La validación profunda de contenido y deduplicación por hash quedan para una iteración posterior.
+Contrato HTTP:
+
+- `GET /health`
+- `GET /api/search?q={query}&mode={all|papers|software|web}&limit=13`
+
+Límites: consulta de 3–300 caracteres, máximo 13 resultados, timeout de 9 s por proveedor y caché de 5 minutos. Los fallos de un proveedor se reportan sin cancelar los demás.
+
+La destilación extrae keywords candidatas de título y resumen. Cada resultado se puede abrir o añadir manualmente al grafo. El nodo nuevo queda en estado `DISCOVERED`; su arista es `DISCOVERY_CANDIDATE`. El estado no implica revisión de contenido, validación bibliográfica ni aprobación canónica.
+
+La expansión requiere un nodo padre y calcula `tier(parent)+1`; se bloquea cualquier profundidad mayor que Tier 3. La ronda predeterminada permite 13 resultados y puede reducirse a 11 u 8.
+
+## Topología y criterios epistemológicos
+
+- Las relaciones por keywords compartidas o fuente común son exploratorias.
+- Coocurrencia, similitud textual y centralidad documental no demuestran causalidad ni relación matemática.
+- Una cita o vínculo verificado requiere inspección y evidencia explícita.
+- Los picos y atractores son indicadores del grafo registrado, no afirmaciones científicas.
+- Las vistas 3D/4D son proyecciones visuales, no espacios físicos 3D/4D.
+
+## Límites actuales
+
+- No se implementa crawler arbitrario ni proxy de URL abierto; se evita convertir el adaptador en un vector SSRF.
+- La búsqueda Brave general no queda habilitada hasta configurar su clave como secreto del Worker. El resto de proveedores se consulta sin credenciales en el cliente.
+- La extracción de contenido íntegro de documentos, OCR/PDF, embeddings semánticos y verificación formal de teoremas quedan fuera de esta entrega; los metadatos y abstracts disponibles se recuperan en tiempo real.
+- El manifiesto del grafo permanece local: exportar checkpoints JSON para preservar el trabajo.
 
 ## Artefactos preservados
 
-- [HTML original v1.0](Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html) — base gráfica original.
-- [Prototipo documental v1.1](Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html) — se conserva como artefacto documental, no como aplicación principal.
-- [Catálogo raíz CSV](../../../research/references/prime_number_theory_references.csv) — 30 referencias originales, sin modificación.
-- [Estrategia booleana documentada](../../../research/BOOLEAN_QUERY_STRATEGY.md).
+- [HTML original v1.0](Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html) — base gráfica.
+- [Prototipo documental v1.1](Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html) — historial del prototipo separado.
+- [Base anterior v1.2](Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html) — versión integrada anterior.
+- [Catálogo raíz CSV](../../../research/references/prime_number_theory_references.csv) — 30 registros, sin modificación.
 
 ## Historial
 
 | Versión | Estado | Alcance |
 |---|---|---|
-| v1.2 | Activa | HTML original ampliado; submenú Referencias; topología documental integrada. |
-| v1.1 | Prototipo documental | Visualizador documental separado; se conserva como registro del desvío de interpretación. |
+| v1.3 | Candidato en rama | Búsqueda activa multi-proveedor, destilación e ingesta Tier 3. |
+| v1.2 | Base anterior | HTML original ampliado; submenú Referencias y topología documental. |
+| v1.1 | Prototipo documental | Visualizador separado, preservado como historial. |
 | v1.0 | Base preservada | Sistema original de estudio de primos MOD360. |
 
 ## Regla de evolución
 
-Las futuras mejoras se aplican al HTML principal v1.2 o a una nueva versión derivada de él. No sustituir el modo de estudio de primos por el navegador documental. Actualizar este README con cada cambio funcional o estructural.
+Las futuras mejoras se aplican al HTML principal o a una nueva versión derivada. No sustituir el estudio de primos por el navegador documental. Actualizar este README con cada cambio funcional o estructural.

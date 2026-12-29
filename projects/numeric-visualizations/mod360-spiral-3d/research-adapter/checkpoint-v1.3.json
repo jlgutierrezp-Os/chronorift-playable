@@ -1,0 +1,87 @@
+{
+  "artifact": "MOD360_LIVE_RESEARCH_ADAPTER_CHECKPOINT",
+  "schema_version": "1.0.0",
+  "checkpoint_id": "MOD360_LIVE_RESEARCH_V1_3_CP001",
+  "status": "DEPLOYED_SOURCE_PENDING_HTTP_AND_BROWSER_SMOKE_TEST",
+  "repository": "jlgutierrezp-Os/chronorift-playable",
+  "branch": "feature/mod360-live-research-adapter-v1.3",
+  "pull_request": 23,
+  "base_sha": "1e5b129ee467d09b795152ed875f78f7a31916bc",
+  "files": {
+    "projects/numeric-visualizations/mod360-spiral-3d/Rueda de cribado MOD360 estudio de primos y referencias v 1.3.html": {
+      "blob_sha": "27bace05e7c449b8150c4df94f225e0f163d870e",
+      "bytes": 86205
+    },
+    "projects/numeric-visualizations/mod360-spiral-3d/research-adapter/worker.js": {
+      "blob_sha": "b6b7b8c29931332f3088c54aa2cf2f6dda9344f8",
+      "bytes": 7796
+    },
+    "projects/numeric-visualizations/mod360-spiral-3d/research-adapter/adapter.contract.json": {
+      "blob_sha": "1700dc36c2f38a813de223421ea9a2fa2eaee989",
+      "bytes": 1492
+    }
+  },
+  "cloudflare": {
+    "worker": "mod360-live-research",
+    "endpoint": "https://mod360-live-research.jlgutierrezp.workers.dev",
+    "workers_dev_enabled": true,
+    "deployment_id": "1d33e197-a923-4796-8b0c-1ba0ed99ac17",
+    "version_id": "f1379cda-1b63-443d-a5f3-a3437ca697b0",
+    "usage_model": "standard",
+    "observability": {
+      "enabled": true,
+      "logs_sampling": 0.1,
+      "traces_sampling": 0.1,
+      "persist": false,
+      "query_strings_redacted": true
+    }
+  },
+  "providers": {
+    "openalex": {
+      "implemented": true,
+      "credentials": "none"
+    },
+    "crossref": {
+      "implemented": true,
+      "credentials": "none"
+    },
+    "arxiv": {
+      "implemented": true,
+      "credentials": "none"
+    },
+    "github": {
+      "implemented": true,
+      "credentials": "none"
+    },
+    "brave": {
+      "implemented": true,
+      "enabled": false,
+      "reason": "BRAVE_SEARCH_API_KEY not configured"
+    }
+  },
+  "validation": {
+    "worker_upload": "PASS",
+    "workers_dev_enablement": "PASS",
+    "deployment_inspection": "PASS",
+    "settings_readback": "PASS",
+    "http_health_smoke": "NOT_RUN_TOOL_NETWORK_SCOPE",
+    "http_search_smoke": "NOT_RUN_TOOL_NETWORK_SCOPE",
+    "browser_e2e": "PENDING",
+    "cors_from_github_pages": "PENDING",
+    "syntax_runtime_test": "PENDING",
+    "optional_brave_provider_error_reporting": "PASS_SOURCE_UPDATED"
+  },
+  "graph_invariants": {
+    "max_tier": 3,
+    "round_result_limit": 13,
+    "imported_node_status": "DISCOVERED",
+    "imported_edge_type": "DISCOVERY_CANDIDATE",
+    "candidate_relation_is_not_proof": true,
+    "canonical_promotion_requires_human_review": true
+  },
+  "secrets_in_repository": false,
+  "secrets_in_browser": false,
+  "main_modified": false,
+  "merged": false,
+  "generated_at": "2026-12-28"
+}
