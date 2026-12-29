@@ -13,6 +13,8 @@ const cors = origin => ({
 const json = (body,status=200,origin=ORIGIN) => new Response(JSON.stringify(body),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store",...cors(origin)}});
 const cookie = (name,value,opts={}) => name+"="+encodeURIComponent(value)+"; Path=/; Secure; HttpOnly; SameSite="+(opts.sameSite||"None")+(opts.maxAge!==undefined?"; Max-Age="+opts.maxAge:"");
 function b64(bytes){let s="";for(const b of bytes)s+=String.fromCharCode(b);return btoa(s)}
+function modPow(a,e,m){let r=1n;a%=m;while(e>0n){if(e&1n)r=r*a%m;a=a*a%m;e>>=1n}return r}
+function exactPrime(n){if(!Number.isSafeInteger(n)||n<2)return {status:"invalid",factor:null};const x=BigInt(n);if(x===2n)return {status:"prime",factor:null};if(x%2n===0n)return {status:"composite",factor:2};let d=x-1n,s=0;while(d%2n===0n){d/=2n;s++}const bases=[2n,325n,9375n,28178n,450775n,9780504n,1795265022n];for(let a of bases){if(a%x===0n)continue;let z=modPow(a,d,x);if(z===1n||z===x-1n)continue;let witness=true;for(let r=1;r<s;r++){z=z*z%x;if(z===x-1n){witness=false;break}}if(witness)return {status:"composite",factor:null}}return {status:"prime",factor:null}}
 function csvCell(v){const s=String(v??"");return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 function parseCSVLine(line){const out=[];let s="",q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&q&&line[i+1]==='"'){s+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){out.push(s);s=""}else s+=c}out.push(s);return out}
 async function gh(path,env,init={}){const r=await fetch("https://api.github.com"+path,{...init,headers:{Authorization:"Bearer "+env.GITHUB_CONTENTS_TOKEN,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"Infinity-Void-Prime-Log-Receiver",...(init.headers||{})}});if(!r.ok)throw new Error("github_http_"+r.status);return r.status===204?null:r.json()}
@@ -30,13 +32,13 @@ export default {async fetch(request,env){
    if(!url.searchParams.get("code")||!state||decodeURIComponent(state)!==url.searchParams.get("state"))return new Response("OAuth state mismatch",{status:400});
    const tokenRes=await fetch("https://github.com/login/oauth/access_token",{method:"POST",headers:{Accept:"application/json","Content-Type":"application/json"},body:JSON.stringify({client_id:env.GITHUB_CLIENT_ID,client_secret:env.GITHUB_CLIENT_SECRET,code:url.searchParams.get("code"),state:url.searchParams.get("state")})});
    const token=await tokenRes.json();if(!token.access_token)return new Response("GitHub authorization failed",{status:401});
-   return new Response(null,{status:302,headers:{Location:env.FRONTEND_URL+"?github=connected","Set-Cookie":cookie(COOKIE,token.access_token,{maxAge:28800})+"; "+cookie(STATE,"",{sameSite:"Lax",maxAge:0})}});
+   const headers=new Headers({Location:env.FRONTEND_URL+"?github=connected"});headers.append("Set-Cookie",cookie(COOKIE,token.access_token,{maxAge:28800}));headers.append("Set-Cookie",cookie(STATE,"",{sameSite:"Lax",maxAge:0}));return new Response(null,{status:302,headers});
  }
  if(url.pathname==="/auth/logout"&&request.method==="POST")return new Response(JSON.stringify({ok:true}),{headers:{"Content-Type":"application/json","Set-Cookie":cookie(COOKIE,"",{maxAge:0}),...cors(origin)}});
  if(url.pathname==="/api/me"&&request.method==="GET"){const u=await userFromCookie(request,env);return json(u?{authenticated:true,login:u.login}:{authenticated:false},u?200:401,origin)}
  if(url.pathname==="/api/logs"&&request.method==="POST"){
    const user=await userFromCookie(request,env);if(!user)return json({error:"authentication_required"},401,origin);
-   const body=await request.json().catch(()=>null),events=body?.events;if(!Array.isArray(events)||events.length>1000)return json({error:"invalid_batch"},400,origin);
+   const body=await request.json().catch(()=>null),events=body?.events;if(!Array.isArray(events)||events.length>100)return json({error:"invalid_batch"},400,origin);
    const repo=env.GITHUB_REPOSITORY||"jlgutierrezp-Os/chronorift-playable",branch=env.GITHUB_BRANCH||"main";
    const endpoint="/repos/"+repo+"/contents/"+LOG_PATH;
    const current=await gh(endpoint+"?ref="+encodeURIComponent(branch),env);const decoded=atob(current.content.replace(/\n/g,""));const bytes=Uint8Array.from(decoded,c=>c.charCodeAt(0));const existing=new TextDecoder().decode(bytes);const lines=existing.trimEnd().split(/\r?\n/);const seen=new Set(lines.slice(1).map(parseCSVLine).map(x=>x[0]));let added=0;
