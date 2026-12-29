@@ -57,12 +57,12 @@ MOD360
 
 ## Historial y registro de cambios
 
-- [CHANGELOG completo](CHANGELOG.md)
+- [Registro de cambios v1.5](CHANGELOG-v1.5.md)
 
 
 | Versión | Estado | Abrir aplicación |
 |---|---|---|
-| v1.5 | Nueva versión independiente; Pages pendiente de smoke test | [Ejecutar v1.4]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html ) |
+| v1.5 | Nueva versión independiente; Pages pendiente de smoke test | [Ejecutar v1.5](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html) |
 | v1.3 | Preservada | [Ejecutar v1.3]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html ) |
 | v1.2 | Preservada | [Ejecutar v1.2]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html ) |
 | v1.1 | Preservada | [Ejecutar v1.1]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html ) |
