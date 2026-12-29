@@ -94,3 +94,15 @@
 - Added a procedural animated vortex backdrop only to the main navigation menu; it is absent from active gameplay.
 - Kept the build dependency-free with native WebGL.
 - Static validation: inline JavaScript syntax PASS. Browser/device playtest remains required before calling this release fully verified.
+
+
+## v0.7.1 — Continuous cylindrical slider (candidata)
+- Reutiliza el mismo motor para niveles y escenarios paramétricos; no hay diseño artesanal por nivel.
+- Navegación angular continua 0°–360° con control táctil dedicado, giro incremental y amortiguación.
+- Enemigos y pickups fluyen en una sola dirección por el túnel y se reciclan al fondo al salir del loop.
+- Coordenadas angulares/carriles axiales compartidas por nave, enemigos, disparos y colisiones.
+- Disparo básico infinito; power-ups de arma temporales de 5 s acumulables, con aumento gradual de daño y variantes de divergencia, ráfaga y rebote.
+- Cámaras seleccionables: tercera persona, primera persona y bird view.
+- Escalado paramétrico de velocidad, densidad y HP por campaña; recompensas por tiers de logro.
+- iPhone: botones en pantalla STEER, FIRE, ACCEL y SHIELD contextual; teclado para escritorio.
+- Pendiente: smoke test físico en Safari iOS y Mac, comprobación visual de colisiones y balance de dificultad.
