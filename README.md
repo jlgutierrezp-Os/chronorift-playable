@@ -15,7 +15,11 @@ El runtime publicado permanece en la raíz para conservar la configuración actu
 
 ## Proyecto B — Infinity Void Prime (juego arcade de primos)
 
-**[▶ JUGAR INFINITY VOID PRIME v0.2 — TÚNEL 3D REAL](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.2.html)**
+**[▶ JUGAR INFINITY VOID PRIME v0.3 — TÚNEL 3D ARCADE](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.3.html)**
+
+[Versión anterior v0.2](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.2.html)
+
+<!-- **[▶ JUGAR INFINITY VOID PRIME v0.2 — TÚNEL 3D REAL** -->
 
 - [Versión histórica v0.1.1](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.1.1.html)
 
