@@ -20,10 +20,11 @@ MOD360 es el sistema principal de visualización numérica. El estudio de primos
 **Abrir la aplicación (no el código fuente):**
 
 <!-- MOD360_AUTO_VERSIONS_START -->
-**Última versión: [Ejecutar MOD360 v1.5](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html)**
+**Última versión: [Ejecutar MOD360 v1.6](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.6.html)**
 
 | Versión | Abrir aplicación |
 |---|---|
+| v1.6 | [Ejecutar v1.6](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.6.html) |
 | v1.5 | [Ejecutar v1.5](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html) |
 | v1.4.1 | [Ejecutar v1.4.1](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.1.html) |
 | v1.4 | [Ejecutar v1.4](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html) |
