@@ -37,11 +37,11 @@ assert.ok(v02.includes("function shoot"),"v0.2 has projectile combat");
 console.log("Infinity Void Prime validation: PASS");
 
 const v03=fs.readFileSync(root+"Infinity-Void-Prime-v0.3.html","utf8");
-const v03Script=(v03.match(/<script>([\\s\\S]*?)<\\/script>/)||[])[1];
+const v03Script=(v03.match(/<script>([\s\S]*?)<\/script>/)||[])[1];
 assert.ok(v03Script,"v0.3 historical build remains");
 new Function(v03Script);
 const v04=fs.readFileSync(root+"Infinity-Void-Prime-v0.4.html","utf8");
-const v04Script=(v04.match(/<script>([\\s\\S]*?)<\\/script>/)||[])[1];
+const v04Script=(v04.match(/<script>([\s\S]*?)<\/script>/)||[])[1];
 assert.ok(v04Script,"v0.4 inline game script exists");
 new Function(v04Script);
 assert.ok(v04.includes("webgl"),"v0.4 renders with WebGL");
