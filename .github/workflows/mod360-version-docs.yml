@@ -6,6 +6,7 @@ on:
     paths:
       - "projects/numeric-visualizations/mod360-spiral-3d/*.html"
       - "scripts/update_mod360_readmes.py"
+      - "scripts/validate_mod360_html.py"
       - ".github/workflows/mod360-version-docs.yml"
 
 permissions:
@@ -22,6 +23,8 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.ref }}
           token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Validate MOD360 HTML and inline JavaScript
+        run: python scripts/validate_mod360_html.py
       - name: Regenerate version links
         run: python scripts/update_mod360_readmes.py
       - name: Commit generated README updates
