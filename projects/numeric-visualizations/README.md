@@ -2,7 +2,16 @@
 
 MOD360 es el proyecto principal de esta carpeta. Conserva el estudio de primos, clases residuales módulo 360, cribado y visualización geométrica. La investigación documental es un módulo adicional; no sustituye el estudio matemático original.
 
-## Versión vigente — MOD360 v1.3
+## Versión nueva propuesta — MOD360 v1.4
+
+**Implementación incremental en rama; pendiente de revisión e integración.**
+
+- **[ABRIR HTML v1.4 — inspector semántico]( https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/mod360-semantic-inspector-v1.4/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html )**
+- [HTML RAW v1.4](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/feature/mod360-semantic-inspector-v1.4/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html)
+
+Novedades: inspector de nodo con etiquetas editables, conversión de keywords a etiquetas, filtrado por etiquetas, nexos inferidos por etiquetas compartidas y persistencia local del grafo en el navegador. v1.3 permanece como versión estable anterior.
+
+## Versión anterior — MOD360 v1.3
 
 **Estado: integrada en `main` mediante PR #23.** El archivo fuente está confirmado en el repositorio. La disponibilidad de GitHub Pages queda pendiente de smoke test independiente.
 
@@ -31,7 +40,7 @@ MOD360 es el proyecto principal de esta carpeta. Conserva el estudio de primos, 
 
 ## Historial de versiones
 
-| Versión | Estado | Acceso |
+| Versión | Estado | Acceso |\n| v1.4 | Nueva; PR pendiente | [HTML v1.4](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/mod360-semantic-inspector-v1.4/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html) |
 |---|---|---|
 | v1.3 | Integrada en `main`; Pages pendiente de smoke test | [HTML v1.3](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html) |
 | v1.2 | Preservada | [HTML v1.2](mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html) |
