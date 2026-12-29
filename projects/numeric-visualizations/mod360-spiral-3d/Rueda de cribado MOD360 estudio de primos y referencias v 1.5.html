@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rueda de cribado mod 360 en espiral 3D</title>
+<meta name="claude:search" content="Visualizador 3D interactivo de primos por clase módulo 360 (96 familias), con espiral o matriz origen por vuelta. Widgets flotantes y ocultables: selector de primo con relaciones y familias, trazado de patrones de varios saltos, grupos de colores, matriz de vueltas y validación de afirmaciones. Parecido a una espiral de Ulam o rueda de cribado.">
+<style>
+:root{color-scheme:dark;--bg:#0b0f17;--panel:#111827;--line:#263244;--fg:#e5e7eb;--mute:#94a3b8;--acc:#38bdf8;--ok:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:13px/1.4 system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#view{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#101827,#05070b)}
+#view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.lb{position:absolute;left:0;top:0;font:11px ui-monospace,monospace;padding:0 5px;border-radius:9px;background:#020617d9;border:1px solid #64748b;color:#fff;white-space:nowrap;transform:translate(-50%,-130%)}
+.lb.main{font-size:13px;font-weight:700;border-color:#fff;z-index:2}
+#tb{position:fixed;top:8px;left:8px;z-index:50;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100vw - 16px)}
+#tb button{background:#111827e6;backdrop-filter:blur(6px)}
+#tb button.on{border-color:var(--acc);color:var(--acc)}
+#hud{position:fixed;left:10px;bottom:6px;font-size:11px;color:var(--mute);pointer-events:none;z-index:5}
+.wd{position:fixed;width:350px;max-height:74vh;display:flex;flex-direction:column;background:#111827ee;backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px #0009;z-index:20}
+.wd.hid{display:none}.wd.min .wb{display:none}.wd.min{max-height:none}
+.wh{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line);cursor:move;touch-action:none;user-select:none}
+.wd.min .wh{border-bottom:0}
+.wh b{flex:1;font-size:12px;letter-spacing:.03em;color:var(--acc)}
+.wh button{padding:0 7px}
+.wb{overflow:auto;padding:8px 10px 12px}
+@media(max-width:700px){.wd{width:min(94vw,370px);max-height:60vh}}
+h3{font-size:12px;margin:12px 0 4px;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
+.sub,.cap{color:var(--mute);font-size:11px;margin:2px 0}
+label{display:block;font-size:11px;color:var(--mute);margin:6px 0 2px}
+select,input[type=range],input[type=number]{width:100%}
+select,input[type=number]{background:#0b1220;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px;font-size:12px}
+input[type=color]{width:26px;height:22px;padding:0;border:1px solid var(--line);border-radius:5px;background:none;flex:none}
+button{background:#0b1220;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 9px;font-size:12px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.chk{display:flex;gap:6px;align-items:center;font-size:12px;margin:3px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+canvas.ch{width:100%;height:120px;display:block;background:#0b1220;border:1px solid var(--line);border-radius:6px}
+.h{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:6px 0;background:#0b1220;font-size:12px}
+.h b{display:inline}
+.tag{display:inline-block;font-size:10px;padding:0 6px;border-radius:10px;margin-left:6px}
+.t-ok{background:#052e16;color:var(--ok)}.t-bad{background:#450a0a;color:var(--bad)}.t-mid{background:#1e293b;color:var(--mute)}
+.rel{display:flex;gap:6px;align-items:center;margin:3px 0;font-size:12px}
+.rel i{width:10px;height:10px;border-radius:50%;flex:none}
+.rel button,.chip{padding:0 6px;font:11px ui-monospace,monospace}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:8px;margin:1px;cursor:pointer;background:#0b1220;color:var(--fg)}
+.chip:hover{border-color:var(--acc)}
+.gr{display:flex;gap:5px;align-items:center;margin:4px 0;padding:3px 5px;border:1px solid var(--line);border-radius:7px}
+.gr.act{border-color:var(--acc);background:#0b1b2e}
+.gr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.gr button{padding:0 6px}
+.tree{font:11px/1.5 ui-monospace,monospace;white-space:pre-wrap;max-height:200px;overflow:auto;background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:5px}
+#mx{width:100%;display:block;background:#0b1220;border:1px solid var(--line);border-radius:6px;touch-action:manipulation}
+.vr b{display:inline}
+code{font-family:ui-monospace,monospace;font-size:11px}
+a{color:var(--acc)}
+#err{position:fixed;top:60px;left:12px;color:var(--bad);display:none;z-index:60}
+
+#refnav{border-color:#38bdf8;color:#7dd3fc;font-weight:700}
+#refsys{position:fixed;inset:0;z-index:200;background:rgba(3,7,14,.97);color:#e5e7eb;display:none;font:13px/1.45 system-ui,sans-serif}
+#refsys.open{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#refhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#101a2a;border-bottom:1px solid #334155}
+#refhead strong{font-size:15px;color:#7dd3fc}#refhead .spacer{flex:1}
+#refbody{display:grid;grid-template-columns:minmax(0,1fr) 350px;min-height:0}
+#refgraph{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at center,#14243a,#060b13 75%)}
+#refcanvas{width:100%;height:100%;display:block;cursor:crosshair}
+#refside{overflow:auto;padding:12px;background:#0e1725;border-left:1px solid #334155}
+#refsys input,#refsys select,#refsys textarea{background:#08111e;color:#e5e7eb;border:1px solid #3b4c63;border-radius:5px;padding:7px;max-width:100%}
+#refsys input[type=text]{width:100%}#refsys button{background:#1d3048;color:#e5e7eb;border:1px solid #405570;border-radius:5px;padding:7px 9px;cursor:pointer}
+#refsys button.primary{background:#075985;border-color:#0ea5e9}#refsys button:disabled{opacity:.4}
+.refrow{padding:8px;margin:6px 0;border:1px solid #2c3d52;border-radius:6px;background:#111e30;overflow-wrap:anywhere}
+.refrow a{color:#7dd3fc}.refmuted{color:#9aabc1}.refgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#refsys h3{margin:13px 0 6px;font-size:13px;color:#bae6fd}
+#refsys .pill{display:inline-block;padding:2px 6px;border:1px solid #405570;border-radius:12px;margin:2px;color:#cbd5e1}
+#refsys .star{color:#facc15}#refsys .refsmall{font-size:11px;color:#9aabc1}
+@media(max-width:760px){#refbody{grid-template-columns:1fr;grid-template-rows:minmax(220px,42vh) minmax(0,1fr)}#refside{border-left:0;border-top:1px solid #334155}#refsys.open{grid-template-rows:auto minmax(0,1fr)}}
+
+
+/* v1.4 semantic research inspector */
+#refselected .tagchip{display:inline-flex;align-items:center;gap:4px;margin:3px;padding:3px 7px;border:1px solid #0e7490;border-radius:14px;background:#082f49;color:#bae6fd;font-size:11px}
+#refselected .tagchip button{padding:0 4px;border:0;background:transparent;color:#fda4af}
+#refselected .tagtools{display:grid;grid-template-columns:1fr auto;gap:5px;margin:6px 0}
+#refselected .tagtools input{min-width:0}
+#reftagfilter{margin-top:6px}
+.refbadge{display:inline-block;border:1px solid #475569;border-radius:10px;padding:1px 5px;margin:2px;font-size:10px;color:#bae6fd}
+@media(max-width:760px){#refselected .tagtools{grid-template-columns:1fr}}
+
+#mod360Help,#mod360Version{border-color:#0e7490;color:#bae6fd}
+.m360-modal{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:14px;background:#020617ef;color:#e5e7eb}.m360-modal.open{display:flex}
+.m360-card{width:min(850px,96vw);max-height:92vh;overflow:auto;background:#101b2b;border:1px solid #36506e;border-radius:12px;padding:16px;box-shadow:0 20px 70px #000b}
+.m360-card h2{margin:0 0 8px;color:#7dd3fc;font-size:18px}.m360-card a{color:#7dd3fc}.m360-card li,.m360-card p{line-height:1.5}
+.m360-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}.m360-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.m360-tile{padding:10px;border:1px solid #334a64;border-radius:8px;background:#0b1422}
+.m360-card input,.m360-card select,.m360-card textarea{width:100%;background:#08111e;color:#e5e7eb;border:1px solid #405570;border-radius:6px;padding:8px;margin:4px 0 8px}
+.m360-card textarea{min-height:90px}#m360Shot{display:block;width:100%;max-height:45vh;object-fit:contain;background:#050b13;border:1px dashed #56708c;touch-action:none;cursor:crosshair}
+.m360-note{font-size:12px;color:#a9bacd}.m360-close{float:right}@media(max-width:650px){.m360-card{padding:12px}.m360-actions button{flex:1}}
+
+</style>
+</head>
+<body>
+<div id="view"></div><div id="labels"></div><div id="err"></div>
+<div id="tb">
+  <button id="tbt" title="Mostrar u ocultar la barra">☰</button>
+  <button data-w="wc" class="on">Controles</button>
+  <button data-w="ws" class="on">Selector</button>
+  <button data-w="wm">Matriz</button>
+  <button data-w="wa">Análisis</button>
+  <button data-w="wv">Validación CP16</button>
+  <button id="refnav" title="Abrir catálogo y navegador topológico documental">Referencias ▾</button>
+  <button id="mod360Help">Ayuda</button><button id="mod360Version">Versión</button>
+  <button id="hideall" title="Atajo: tecla H">Ocultar todo</button>
+</div>
+<div id="hud">toca/clic un punto: etiqueta y relaciones · arrastra: rotar · rueda o pellizco: zoom · tecla H: ocultar paneles</div>
+
+<!-- ============ CONTROLES ============ -->
+<div class="wd" id="wc"><div class="wh"><b>Controles</b><button data-min>─</button><button data-x>✕</button></div><div class="wb">
+  <label>Disposición</label>
+  <select id="lay"><option value="spiral">Espiral 3D (ángulo = clase, altura = ln p)</option><option value="xyz">Matriz XYZ (X=r, Y=k, Z=N) del CP16</option></select>
+  <label>Cantidad de primos: <b id="nv">3000</b></label>
+  <input id="n" type="range" min="200" max="20000" step="100" value="3000">
+  <div class="g2">
+    <div><label>Ángulo (espiral)</label><select id="ang"><option value="real">Real: θ=2πr/360 (CP16)</option><option value="rank">Rango × 3.75° (texto 1)</option></select></div>
+    <div><label>Radio (espiral)</label><select id="rad"><option value="sqrt">√p</option><option value="log">ln p</option><option value="lin">p</option></select></div>
+    <div><label>Altura</label><select id="zm"><option value="ln">ln p</option><option value="idx">índice n-ésimo</option></select></div>
+    <div><label>Color base</label><select id="colm"><option value="class">Clase r</option><option value="mod4">p mod 4</option><option value="mod3">p mod 3</option><option value="mod5">p mod 5</option><option value="gap">Salto siguiente</option></select></div>
+  </div>
+  <label>Resaltar una familia r (mod 360)</label>
+  <select id="hi"></select><div id="hiinfo" class="cap"></div>
+  <div class="chk"><input type="checkbox" id="ax" checked><span>Eje central (2, 3, 5)</span></div>
+  <div class="chk"><input type="checkbox" id="rays"><span>Guías de las 96 familias</span></div>
+  <div class="chk"><input type="checkbox" id="twin"><span>Marcar primos gemelos</span></div>
+  <div class="chk"><input type="checkbox" id="dim"><span>Atenuar lo que no está en un grupo</span></div>
+  <div class="chk"><input type="checkbox" id="spin"><span>Rotación automática</span></div>
+  <div class="row"><button data-v="top">Superior</button><button data-v="side">Lateral</button><button data-v="iso">Isométrica</button></div>
+  <h3>Lista de primos propia</h3>
+  <p class="sub">Carga un .zip o .txt con primos. Se valida una muestra y se rechaza si hay compuestos.</p>
+  <input id="file" type="file" accept=".zip,.txt,.csv,.lst,.dat"><div id="fileinfo" class="cap"></div>
+</div></div>
+
+<!-- ============ SELECTOR ============ -->
+<div class="wd" id="ws"><div class="wh"><b>Selector de primos</b><button data-min>─</button><button data-x>✕</button></div><div class="wb">
+  <div class="row" style="margin-top:0"><input id="q" type="number" min="2" placeholder="primo, p. ej. 31" style="width:120px"><button id="qb">Ir</button><button id="qc">Quitar</button></div>
+  <div id="seli"><span class="cap">Toca un punto en la gráfica o escribe un primo.</span></div>
+
+  <h3>Seguir patrón (varios saltos)</h3>
+  <p class="sub">Parte del primo seleccionado y avanza por las relaciones marcadas, salto a salto.</p>
+  <div class="g2">
+    <div class="chk"><input type="checkbox" id="o_gem" checked><span>Gemelos ±2</span></div>
+    <div class="chk"><input type="checkbox" id="o_cou"><span>Cousin ±4</span></div>
+    <div class="chk"><input type="checkbox" id="o_sex"><span>Sexy ±6</span></div>
+    <div class="chk"><input type="checkbox" id="o_diag" checked><span>Misma familia +360k</span></div>
+    <div class="chk"><input type="checkbox" id="o_nxt" checked><span>Primo consecutivo</span></div>
+    <div class="chk"><input type="checkbox" id="o_sg"><span>Sophie Germain 2p+1</span></div>
+    <div class="chk"><input type="checkbox" id="o_cc"><span>Cunningham 2ª: 2p−1</span></div>
+    <div class="chk"><input type="checkbox" id="o_fwd" checked><span>Solo hacia adelante</span></div>
+  </div>
+  <div class="g2">
+    <div><label>Saltos máximos: <b id="hv">4</b></label><input id="hops" type="range" min="1" max="12" value="4"></div>
+    <div><label>Salto consecutivo ≤ <b id="gv">6</b></label><input id="gap" type="range" min="2" max="40" step="2" value="6"></div>
+  </div>
+  <div class="row"><button id="tr">Trazar desde el seleccionado</button><button id="addsel">＋ al grupo activo</button><button id="newg">Grupo vacío</button></div>
+
+  <h3>Grupos (un color por selección)</h3>
+  <div id="grl"><span class="cap">Aún no hay grupos.</span></div>
+  <div class="row"><label style="margin:0">Ver el grupo activo:</label><select id="gview" style="width:auto"><option value="fam">por familia</option><option value="prof">por profundidad</option><option value="ram">ramificaciones</option></select></div>
+  <div id="grd"></div>
+</div></div>
+
+<!-- ============ MATRIZ ============ -->
+<div class="wd" id="wm"><div class="wh"><b>Matriz origen × vuelta (N = 360k + r)</b><button data-min>─</button><button data-x>✕</button></div><div class="wb">
+  <div class="g2">
+    <div><label>Orígenes</label><select id="mcols"><option value="cp16">Primos 7–47 (CP16)</option><option value="all">Las 96 familias</option></select></div>
+    <div><label>Vueltas k: <b id="mkv">30</b></label><input id="mk" type="range" min="10" max="80" value="30"></div>
+  </div>
+  <div class="chk"><input type="checkbox" id="mspf" checked><span>Colorear compuestos por su menor factor primo</span></div>
+  <div class="chk"><input type="checkbox" id="mtw"><span>Marcar gemelos (N y N+2 primos)</span></div>
+  <canvas id="mx"></canvas><div id="mcap" class="cap">Toca una celda. Blanco = primo; el color de un grupo sustituye al blanco.</div>
+</div></div>
+
+<!-- ============ ANÁLISIS ============ -->
+<div class="wd" id="wa"><div class="wh"><b>Análisis gráfico</b><button data-min>─</button><button data-x>✕</button></div><div class="wb">
+  <b>Primos por familia (96 clases)</b><canvas id="c1" class="ch"></canvas><div class="cap">Línea punteada = media si el reparto fuera uniforme.</div>
+  <b style="display:block;margin-top:8px">Residuos pequeños (mod 4 | mod 3 | mod 5)</b><canvas id="c2" class="ch"></canvas>
+  <b style="display:block;margin-top:8px">Tres sectores de 120° (por rango)</b><canvas id="c3" class="ch" style="height:90px"></canvas>
+  <b style="display:block;margin-top:8px">Saltos entre primos consecutivos</b><canvas id="c4" class="ch"></canvas>
+  <h3>Hipótesis contrastadas con los datos</h3><div id="hyp"></div>
+</div></div>
+
+<!-- ============ VALIDACIÓN ============ -->
+<div class="wd" id="wv"><div class="wh"><b>Validación del texto CP16</b><button data-min>─</button><button data-x>✕</button></div><div class="wb">
+  <p class="sub">Cada afirmación se recalcula aquí con una prueba de primalidad independiente de la lista cargada.</p>
+  <div class="row"><button id="ldch">Cargar cadenas A–D como grupos</button><button id="ldcr">Cargar cruceta XYZ</button></div>
+  <div id="vl"></div>
+  <h3>Fuentes</h3>
+  <div class="cap">
+    <a href="https://arxiv.org/abs/1603.03720" target="_blank" rel="noopener">Lemke Oliver y Soundararajan, sesgos entre primos consecutivos (arXiv 1603.03720)</a><br>
+    <a href="https://en.wikipedia.org/wiki/Chebyshev_bias" target="_blank" rel="noopener">Sesgo de Chebyshev (Wikipedia)</a><br>
+    <a href="https://t5k.org/glossary/xpage/WheelFactorization.html" target="_blank" rel="noopener">Factorización por rueda (Prime Glossary)</a><br>
+    <a href="https://t5k.org/glossary/xpage/CunninghamChain.html" target="_blank" rel="noopener">Cadenas de Cunningham (Prime Glossary)</a>
+  </div>
+</div></div>
+
+<!-- ================= NÚCLEO (sin DOM, probado aparte) ================= -->
+<script id="core">
+const C=(function(){
+  const o={};
+  const NMAX=260000,sv=new Uint8Array(NMAX+1);let PR=[];
+  for(let i=2;i<=NMAX;i++){if(!sv[i]){PR.push(i);for(let j=i*i;j<=NMAX;j+=i)sv[j]=1;}}
+  let PS=new Set(PR);
+  o.get=()=>PR;o.set=a=>{PR=a;PS=new Set(a);};
+  o.isP=x=>PS.has(x);o.LIM=()=>PR[PR.length-1];
+  const gcd=(a,b)=>b?gcd(b,a%b):a;o.gcd=gcd;
+  o.RES=[];o.RANK=new Int16Array(360).fill(-1);
+  for(let r=0;r<360;r++)if(gcd(r,360)===1){o.RANK[r]=o.RES.length;o.RES.push(r);}
+  o.bs=p=>{let lo=0,hi=PR.length-1;while(lo<=hi){const m=(lo+hi)>>1;if(PR[m]<p)lo=m+1;else if(PR[m]>p)hi=m-1;else return m;}return -1;};
+  o.td=n=>{if(n<2||!Number.isInteger(n))return false;if(n<4)return true;if(n%2===0||n%3===0)return false;for(let d=5;d*d<=n;d+=6)if(n%d===0||n%(d+2)===0)return false;return true;};
+  o.spf=n=>{if(n%2===0)return 2;for(let d=3;d*d<=n;d+=2)if(n%d===0)return d;return n;};
+  o.fam=p=>({r:p%360,k:Math.floor(p/360)});
+  o.famNext=(p,m)=>{const out=[];for(let q=p+360;q<=o.LIM()&&out.length<m;q+=360)if(PS.has(q))out.push(q);return out;};
+  o.REL={gem:['Gemelo','#ffffff'],cou:['Cousin (±4)','#22d3ee'],sex:['Sexy (±6)','#f472b6'],diag:['Misma familia (±360k)','#a3e635'],nxt:['Primo consecutivo','#94a3b8'],sg:['Sophie Germain (2p+1)','#facc15'],cc:['Cunningham 2ª (2p−1)','#fb923c'],cad:['Cadena CP16','#c084fc'],cru:['Cruceta CP16','#c084fc']};
+  /* vecinos de p según las relaciones activas */
+  o.nbrs=(p,op)=>{
+    const out=[],fw=op.fwd,L=o.LIM();
+    const ds=(key,list)=>{for(const d of list){if(fw&&d<0)continue;const q=p+d;if(q>1&&PS.has(q))out.push([q,key]);}};
+    if(op.gem)ds('gem',[2,-2]);if(op.cou)ds('cou',[4,-4]);if(op.sex)ds('sex',[6,-6]);
+    if(op.diag){for(let q=p+360;q<=L;q+=360)if(PS.has(q)){out.push([q,'diag']);break;}
+      if(!fw)for(let q=p-360;q>1;q-=360)if(PS.has(q)){out.push([q,'diag']);break;}}
+    if(op.nxt){const i=o.bs(p);if(i>=0){if(i<PR.length-1&&PR[i+1]-p<=op.gap)out.push([PR[i+1],'nxt']);if(!fw&&i>0&&p-PR[i-1]<=op.gap)out.push([PR[i-1],'nxt']);}}
+    if(op.sg){if(PS.has(2*p+1))out.push([2*p+1,'sg']);if(!fw&&p>2&&PS.has((p-1)/2))out.push([(p-1)/2,'sg']);}
+    if(op.cc){if(p>2&&PS.has(2*p-1))out.push([2*p-1,'cc']);if(!fw&&p>2&&PS.has((p+1)/2))out.push([(p+1)/2,'cc']);}
+    return out;
+  };
+  /* recorrido por anchura: nodos con profundidad y aristas con su relación */
+  o.trace=(seed,op,hops,cap)=>{
+    const nodes=new Map([[seed,0]]),edges=[],seen=new Set();let fr=[seed];
+    for(let d=1;d<=hops&&fr.length;d++){const nx=[];
+      for(const p of fr)for(const [q,k] of o.nbrs(p,op)){
+        const key=Math.min(p,q)+'-'+Math.max(p,q)+k;
+        if(!seen.has(key)){seen.add(key);edges.push([p,q,k,d]);}
+        if(!nodes.has(q)&&nodes.size<cap){nodes.set(q,d);nx.push(q);}
+      }fr=nx;}
+    return {nodes,edges};
+  };
+  /* todas las relaciones de un primo (panel del selector) */
+  o.rels=p=>{
+    const out=[],add=(name,q,color)=>out.push({name,q,color});
+    for(const d of[-2,2])if(PS.has(p+d))add('Gemelo (p'+(d>0?'+':'−')+'2)',p+d,o.REL.gem[1]);
+    for(const d of[-4,4])if(PS.has(p+d))add('Cousin (p'+(d>0?'+':'−')+'4)',p+d,o.REL.cou[1]);
+    for(const d of[-6,6])if(PS.has(p+d))add('Sexy (p'+(d>0?'+':'−')+'6)',p+d,o.REL.sex[1]);
+    if(PS.has(2*p+1))add('Sophie Germain: 2p+1',2*p+1,o.REL.sg[1]);
+    if(p>2&&PS.has((p-1)/2))add('Primo seguro: (p−1)/2',(p-1)/2,o.REL.sg[1]);
+    if(p>2&&PS.has(2*p-1))add('Cunningham 2ª: 2p−1',2*p-1,o.REL.cc[1]);
+    if(p>2&&PS.has((p+1)/2))add('Cunningham 2ª: (p+1)/2',(p+1)/2,o.REL.cc[1]);
+    for(let q=p-360;q>1;q-=360)if(PS.has(q)){add('Anterior en su familia (−360k)',q,o.REL.diag[1]);break;}
+    const nx=o.famNext(p,1);if(nx.length)add('Siguiente en su familia (+360k)',nx[0],o.REL.diag[1]);
+    const i=o.bs(p);
+    if(i>0)add('Primo anterior (salto '+(p-PR[i-1])+')',PR[i-1],o.REL.nxt[1]);
+    if(i>=0&&i<PR.length-1)add('Primo siguiente (salto '+(PR[i+1]-p)+')',PR[i+1],o.REL.nxt[1]);
+    return out;
+  };
+  /* ---------- validación del texto CP16 (independiente de la lista cargada) ---------- */
+  const CLAIM={7:[1,2,3,4,8,10,11,12,15,20,22,23,24,25],11:[3,4,5,7,9,13,14,17,18,20,23,25,26,28],13:[1,2,3,4,9,10,15,17,20,21,22,23,25,27,28,29],17:[3,8,9,10,12,15,19,21,22,23,26,29],19:[1,2,4,6,7,9,12,14,15,16,20,27,28,29],23:[1,2,3,5,7,8,10,13,16,17,19,21,24,27,28,29],29:[1,3,7,8,11,12,19,20,21,22,24,25,27],31:[2,4,5,7,9,10,15,16,17,19,21,22,23,26,28,30],37:[1,2,3,7,8,10,12,14,15,20,23,24,26,29,30],41:[1,2,4,11,13,14,15,16,18,24,25],43:[3,4,6,10,11,12,13,15,17,19,20,21,22,25,26],47:[4,5,6,8,11,14,16,20,21,27,29,30]};
+  const CNT={7:14,11:14,13:16,17:12,19:14,23:16,29:13,31:16,37:15,41:11,43:15,47:12};
+  o.CHAINS={A:[11,17,19,23,29,47],B:[29,31,59],C:[29,31,37],D:[31,37,41,43]};
+  o.CRUZ=[['A',7,1,367],['B',19,1,379],['C',13,2,733],['D',11,3,1091],['E',13,3,1093]];
+  const GAPS=[2,2,4,2,4,2,4,6,2,6,4,2,4,6,6],GP=[5,7,11,13,17,19,23,29,31,37,41,43,47,53,59];
+  const CDIF={A:[6,2,4,6,18],B:[2,28],C:[2,6],D:[6,4,2]};
+  const inv=(a,m)=>{for(let x=1;x<m;x++)if((a*x)%m===1)return x;return null;};
+  o.validate=()=>{
+    const V=[],td=o.td,push=(id,title,ok,detail,fix)=>V.push({id,title,ok,detail,fix});
+    // 1 curva angular
+    let bad=[];GP.forEach((p,i)=>{let q=p-1;while(!td(q))q--;if(p-q!==GAPS[i])bad.push(p);});
+    push(1,'Tabla de saltos de 5 a 59 (15 filas)',bad.length===0,bad.length?'Difieren: '+bad.join(', '):'Las 15 diferencias coinciden. Hay saltos 2, 4 y 6.');
+    // 2 cadenas
+    bad=[];for(const k in o.CHAINS){const v=o.CHAINS[k],d=v.slice(1).map((x,i)=>x-v[i]);if(d.join()!==CDIF[k].join()||!v.every(td))bad.push(k);}
+    push(2,'Cadenas A–D: primos y diferencias',bad.length===0,bad.length?'Fallan: '+bad.join(', '):'Todos los elementos son primos y las diferencias coinciden. Nota: A salta de 29 a 47, así que las cadenas son subconjuntos elegidos, no tramos consecutivos.');
+    // 3 conectividad
+    const adj={};for(const k in o.CHAINS){const v=o.CHAINS[k];v.slice(1).forEach((b,i)=>{const a=v[i];(adj[a]=adj[a]||new Set()).add(b);(adj[b]=adj[b]||new Set()).add(a);});}
+    const deg=n=>adj[n]?adj[n].size:0,inCh=n=>Object.keys(o.CHAINS).filter(k=>o.CHAINS[k].includes(n)).length;
+    push(3,'"31 es el nodo de mayor conectividad; 29 es el segundo"',deg(31)>deg(29),'Grado en el grafo consolidado: 29→'+deg(29)+', 31→'+deg(31)+', 37→'+deg(37)+'. Cadenas: 29 en '+inCh(29)+', 31 en '+inCh(31)+', 37 en '+inCh(37)+'.','Corrección: 29 y 31 empatan (grado 3). Ninguno de los dos es "segundo".');
+    // 4 cruceta
+    bad=[];for(const [,r,k,N] of o.CRUZ)if(360*k+r!==N||!td(N))bad.push(N);
+    push(4,'Cruceta: N=360k+r y primalidad de 367, 379, 733, 1091, 1093',bad.length===0,bad.length?'Fallan: '+bad.join(', '):'Los cinco valores son primos y cumplen N=360k+r.');
+    push(5,'Relaciones: 379−367=12, 733−367=366, 733=2·367−1, 1093−1091=2',379-367===12&&733-367===366&&733===2*367-1&&1093-1091===2,'Todas se cumplen. Pero 2·367+1=735 es compuesto: 367 no es Sophie Germain; 367→733 es un par de Cunningham de 2ª especie (2p−1).','Corrección: nombrar la relación 2p−1 como cadena de Cunningham de 2ª especie. Añadida al selector.');
+    // 6 vueltas primas
+    let nb=0,det=[];for(const r in CLAIM){const real=[];for(let k=1;k<=30;k++)if(td(360*k+(+r)))real.push(k);if(real.join()!==CLAIM[r].join()){nb++;det.push(r);}}
+    push(6,'Vueltas primas k=1..30 de las 12 familias',nb===0,nb?'Difieren: '+det.join(', '):'Las 12 listas coinciden con el cálculo exacto.');
+    // 7 conteos
+    bad=[];for(const r in CNT){let c=0;for(let k=1;k<=30;k++)if(td(360*k+(+r)))c++;if(c!==CNT[r])bad.push(r);}
+    push(7,'Conteos: 13, 23 y 31 con 16; 41 con 11',bad.length===0,bad.length?'Difieren: '+bad.join(', '):'Los 12 conteos coinciden (14,14,16,12,14,16,13,16,15,11,15,12).');
+    // 8 exclusión modular
+    let tot=0,fail=0;const ps=[7,11,13,17,19,23,29,31,37,41,43,47];
+    for(const r of ps)for(const q of[7,11,13,17,19,23,29,31,37,41,43,47]){if(q===r)continue;const k0=((-r*inv(360%q,q))%q+q)%q;
+      for(let k=1;k<=30;k++){tot++;const pred=(k%q)===k0,real=(360*k+r)%q===0;if(pred!==real)fail++;}}
+    push(8,'Exclusión modular: k ≡ −r·360⁻¹ (mod q)',fail===0,'Probada en '+tot+' casos (12 orígenes × 11 divisores × 30 vueltas): '+fail+' fallos. Ejemplo r=11, q=7: k ≡ '+(((-11*inv(360%7,7))%7)+7)%7+' (mod 7) excluye k=1, 8, 15, 22, 29 (5 interrupciones).');
+    // 9 gemelos 11–13
+    const tw=[];for(let k=0;k<=60;k++)if(td(360*k+11)&&td(360*k+13))tw.push(k);
+    push(9,'Prioridad 1: gemelos sincronizados en las familias 11–13 (k ≤ 60)',null,'k = '+tw.join(', ')+' → '+tw.map(k=>(360*k+11)+'–'+(360*k+13)).join(', ')+'. Incluye 1091–1093 (k=3).');
+    // 10 representación
+    push(10,'Representación X=r, Y=k, Z=360k+r',null,'Z depende de Y y X: Z=360·Y+X. Los tres ejes no son independientes; el volumen XYZ es una superficie plana inclinada. Es una convención válida, no una tercera variable.','Sugerencia: para una tercera dimensión informativa usar menor factor primo, salto al siguiente primo o profundidad en el grafo.');
+    push(11,'Vocabulario: "diagonal"',null,'En CP16, "familia" es r+360k y "diagonal" es una cadena de primos. En el primer texto y en la versión anterior de este visor, "diagonal" era la clase r. Aquí se usa "familia" para r y "cadena" para las conexiones.');
+    push(12,'"Ley geométrica general"',null,'Sigue sin demostrar, como indica el propio texto. Las clases r coprimas con 360 comparten densidad asintótica (Dirichlet); los sesgos conocidos son pequeños y de segundo orden.');
+    return V;
+  };
+  return o;
+})();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+if(!window.THREE||!THREE.OrbitControls){const e=$('err');e.style.display='block';e.textContent='No se pudo cargar three.js desde el CDN.';return;}
+let PR=C.get();
+const RES=C.RES,RANK=C.RANK,isP=C.isP;
+const fmt=(x,d)=>Number(x).toFixed(d===undefined?1:d);
+const S={n:3000,lay:'spiral',ang:'real',rad:'sqrt',z:'ln',col:'class',hi:-1,ax:true,rays:false,twin:false,dim:false};
+const R=10,H=12;
+let SELP=0,IDX=[],POS=new Map(),mainPts=null,LAB=[];
+const GR=[];let ACT=0,GID=0;
+const PAL=['#f59e0b','#22d3ee','#f472b6','#a3e635','#c084fc','#fb7185','#34d399','#60a5fa','#fbbf24','#e879f9'];
+
+/* ---------- escena ---------- */
+const view=$('view');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+view.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(50,1,0.1,500);cam.position.set(22,18,22);
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);
+ctl.enableDamping=true;ctl.target.set(0,5,0);ctl.autoRotateSpeed=1.2;
+const ray=new THREE.Raycaster();
+let G=new THREE.Group();scene.add(G);
+const OV=new THREE.Group();scene.add(OV);
+function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(view);resize();
+(function loop(){requestAnimationFrame(loop);ctl.update();renderer.render(scene,cam);updLabels();})();
+function dispose(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});}
+function clearG(){dispose(G);scene.remove(G);G=new THREE.Group();scene.add(G);}
+function pts(pos,col,size,opacity){
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  const m=new THREE.PointsMaterial({size,sizeAttenuation:true,transparent:true,opacity:opacity||1,depthWrite:false});
+  if(col){g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));m.vertexColors=true;}else m.color=new THREE.Color(0xffffff);
+  return new THREE.Points(g,m);
+}
+function segs(v,col,vc){
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
+  if(vc){g.setAttribute('color',new THREE.Float32BufferAttribute(vc,3));return new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true}));}
+  return new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:col}));
+}
+function updLabels(){
+  if(!LAB.length)return;const w=view.clientWidth,h=view.clientHeight,v=new THREE.Vector3();
+  for(const l of LAB){v.set(l.pos[0],l.pos[1],l.pos[2]).project(cam);
+    if(v.z>1){l.el.style.display='none';continue;}
+    l.el.style.display='block';l.el.style.left=((v.x+1)/2*w)+'px';l.el.style.top=((1-v.y)/2*h)+'px';}
+}
+
+/* ---------- color base ---------- */
+const cC=new THREE.Color(),hex=h=>new THREE.Color(h);
+function colorOf(p,i){
+  const r=p%360;
+  switch(S.col){
+    case 'class':return cC.setHSL(RANK[r]>=0?RANK[r]/96:0,0.85,0.58).clone();
+    case 'mod4':return hex(p%4===1?'#38bdf8':p%4===3?'#fb923c':'#ffffff');
+    case 'mod3':return hex(p%3===1?'#a78bfa':p%3===2?'#34d399':'#ffffff');
+    case 'mod5':return hex(['#ffffff','#f87171','#fbbf24','#4ade80','#60a5fa'][p%5]);
+    case 'gap':{const gp=Math.min((PR[i+1]||p+2)-p,36);return cC.setHSL(0.66-(gp-2)/34*0.66,0.9,0.55).clone();}
+  }
+}
+function groupNodes(){const s=new Set();for(const g of GR)if(g.vis)for(const p of g.nodes)s.add(p);return s;}
+
+/* ---------- construcción ---------- */
+function build(){
+  clearG();
+  S.n=Math.min(S.n,PR.length);
+  const n=S.n,P=PR.slice(0,n),pmax=P[n-1],lmax=Math.log(pmax),kmax=Math.max(1,Math.floor(pmax/360));
+  const pos=[],col=[],hp=[],hc=[],tp=[],sp=[],GN=S.dim?groupNodes():null;
+  IDX=[];POS=new Map();
+  ray.params.Points.threshold=n>10000?0.1:n>4000?0.15:0.22;
+  const c=new Array(96).fill(0);
+  for(let i=0;i<n;i++){
+    const p=P[i],r=p%360,rk=RANK[r];
+    let x,y,z;
+    if(S.lay==='xyz'){x=(r/360*2-1)*R;z=(Math.floor(p/360)/kmax*2-1)*R;y=p/pmax*H;}
+    else{
+      y=S.z==='ln'?Math.log(p)/lmax*H:i/n*H;
+      if(rk<0){sp.push(0,y,0);POS.set(p,[0,y,0]);continue;}
+      const a=(S.ang==='rank'?rk*3.75:r)*Math.PI/180;
+      const rr=(S.rad==='sqrt'?Math.sqrt(p/pmax):S.rad==='log'?Math.log(p)/lmax:p/pmax)*R;
+      x=rr*Math.cos(a);z=rr*Math.sin(a);
+    }
+    if(rk>=0)c[rk]++;
+    const cl=colorOf(p,i);
+    if(S.hi>=0){if(r===S.hi){hp.push(x,y,z);hc.push(cl.r,cl.g,cl.b);}cl.multiplyScalar(0.18);}
+    if(GN&&GN.size&&!GN.has(p))cl.multiplyScalar(0.22);
+    pos.push(x,y,z);col.push(cl.r,cl.g,cl.b);IDX.push(p);POS.set(p,[x,y,z]);
+    if(S.twin&&(isP(p+2)||isP(p-2)))tp.push(x,y,z);
+  }
+  const sz=n>10000?0.06:n>4000?0.08:0.11;
+  mainPts=pts(pos,col,sz,0.95);G.add(mainPts);
+  if(hp.length)G.add(pts(hp,hc,sz*2.6,1));
+  if(tp.length){const t=pts(tp,null,sz*1.8,0.9);t.material.color.set('#ffffff');G.add(t);}
+  if(sp.length){const s=pts(sp,null,0.35,1);s.material.color.set('#facc15');G.add(s);}
+  if(S.ax&&S.lay==='spiral')G.add(segs([0,0,0,0,H,0],0x22d3ee));
+  if(S.rays&&S.lay==='spiral'){const v=[];for(let k=0;k<96;k++){const a=(S.ang==='rank'?k*3.75:RES[k])*Math.PI/180;v.push(0,0,0,R*Math.cos(a),0,R*Math.sin(a));}
+    const l=segs(v,0x334155);l.material.transparent=true;l.material.opacity=0.6;G.add(l);}
+  if(S.lay==='spiral'){const ring=[];for(let k=0;k<128;k++){const a=k/128*2*Math.PI,b=(k+1)/128*2*Math.PI;ring.push(R*Math.cos(a),0,R*Math.sin(a),R*Math.cos(b),0,R*Math.sin(b));}G.add(segs(ring,0x1e293b));}
+  else{const f=[-R,0,-R,R,0,-R,R,0,-R,R,0,R,R,0,R,-R,0,R,-R,0,R,-R,0,-R];G.add(segs(f,0x334155));}
+  drawOv();analyze(P,c);
+}
+
+/* ---------- overlay: selección y grupos ---------- */
+function mkLabel(p,main,color){
+  const el=document.createElement('div');el.className='lb'+(main?' main':'');el.textContent=p;
+  if(color)el.style.borderColor=color;$('labels').appendChild(el);LAB.push({el,pos:POS.get(p)});
+}
+function drawOv(){
+  dispose(OV);while(OV.children.length)OV.remove(OV.children[0]);
+  LAB.forEach(l=>l.el.remove());LAB=[];
+  const labs=new Map();
+  for(const g of GR){if(!g.vis)continue;
+    const pp=[];for(const p of g.nodes){const a=POS.get(p);if(a)pp.push(...a);}
+    if(pp.length){const o=pts(pp,null,g.id===ACT?0.34:0.26,1);o.material.color.set(g.color);OV.add(o);}
+    const v=[];for(const e of g.edges){const a=POS.get(e[0]),b=POS.get(e[1]);if(a&&b)v.push(...a,...b);}
+    if(v.length)OV.add(segs(v,g.color));
+    if(g.lab){let c=0;for(const p of g.nodes)if(POS.has(p)&&c++<60)labs.set(p,g.color);}
+  }
+  if(SELP&&POS.has(SELP)){
+    const a=POS.get(SELP),R0=C.rels(SELP),v=[],vc=[],cc=new THREE.Color();let nl=0;
+    const hl=pts([...a],null,0.6,1);hl.material.color.set('#ffffff');OV.add(hl);
+    for(const r of R0)if(POS.has(r.q)){const b=POS.get(r.q);cc.set(r.color);v.push(...a,...b);vc.push(cc.r,cc.g,cc.b,cc.r,cc.g,cc.b);if(nl++<10&&!labs.has(r.q))labs.set(r.q,r.color);}
+    if(v.length)OV.add(segs(v,0,vc));
+    labs.delete(SELP);mkLabel(SELP,true);
+  }
+  for(const [p,c] of labs)mkLabel(p,false,c);
+  uiSel();uiGroups();
+  if(!$('wm').classList.contains('hid'))drawMatrix();
+}
+
+/* ---------- panel del selector ---------- */
+function uiSel(){
+  const info=$('seli');
+  if(!SELP){info.innerHTML='<span class="cap">Toca un punto en la gráfica o escribe un primo.</span>';return;}
+  const p=SELP,{r,k}=C.fam(p),i=C.bs(p),R0=C.rels(p),mers=p>2&&Number.isInteger(Math.log2(p+1));
+  const nx=C.famNext(p,6);
+  info.innerHTML=`<div style="margin-top:6px"><b style="font-size:16px">${p}</b> · n-ésimo primo: ${i>=0?i+1:'—'}</div>
+  <div class="cap">familia r=${r}${RANK[r]>=0?' (rango '+RANK[r]+')':' (eje)'} · vuelta k=${k} · N=360·${k}+${r}</div>
+  <div class="cap">mod 4 = ${p%4} · mod 3 = ${p%3} · mod 5 = ${p%5} · ln p = ${fmt(Math.log(p),2)}${mers?' · primo de Mersenne (2^'+Math.log2(p+1)+'−1)':''}</div>
+  <div class="cap" style="margin-top:4px">Diagonales siguientes de su familia (+360k):</div>
+  <div>${nx.length?nx.map(q=>`<span class="chip" data-q="${q}">${q} <i style="color:#94a3b8">k=${Math.floor(q/360)}</i></span>`).join(''):'<span class="cap">Ninguna dentro del rango cargado.</span>'}</div>
+  <div class="cap" style="margin-top:6px">Relaciones directas:</div>`
+  +(R0.length?R0.map(x=>`<div class="rel"><i style="background:${x.color}"></i>${x.name}<button data-q="${x.q}" ${POS.has(x.q)?'':'disabled'}>${x.q}</button></div>`).join(''):'<div class="cap">Sin relaciones en el rango cargado.</div>');
+}
+$('seli').addEventListener('click',e=>{const t=e.target.closest('[data-q]');if(t)selectP(+t.dataset.q);});
+
+function showP(p){ // asegura que p esté dentro de los primos mostrados
+  const i=C.bs(p);if(i<0)return false;
+  if(!POS.has(p)){S.n=Math.min(PR.length,Math.max(S.n,i+1));$('n').max=Math.max(+$('n').max,S.n);$('n').value=S.n;$('nv').textContent=S.n;return true;}
+  return false;
+}
+function selectP(p){const need=showP(p);SELP=p;if(need||S.dim)build();else drawOv();}
+
+/* ---------- grupos ---------- */
+function newGroup(name,nodes,edges,depth,seed){
+  const g={id:++GID,name,color:PAL[(GID-1)%PAL.length],vis:true,lab:true,nodes:new Set(nodes),edges:edges||[],depth:depth||new Map(),seed:seed||0};
+  GR.push(g);ACT=g.id;return g;
+}
+const gAct=()=>GR.find(g=>g.id===ACT);
+function opts(){const g=id=>$(id).checked;return {gem:g('o_gem'),cou:g('o_cou'),sex:g('o_sex'),diag:g('o_diag'),nxt:g('o_nxt'),sg:g('o_sg'),cc:g('o_cc'),fwd:g('o_fwd'),gap:+$('gap').value};}
+$('tr').onclick=()=>{
+  if(!SELP){$('seli').innerHTML='<span class="cap">Primero selecciona un primo.</span>';return;}
+  const t=C.trace(SELP,opts(),+$('hops').value,600);
+  const names=Object.keys(C.REL).filter(k=>opts()[k]).map(k=>C.REL[k][0].split(' ')[0]);
+  const g=newGroup('G'+(GID+1)+' · desde '+SELP+' ('+t.nodes.size+' primos)',t.nodes.keys(),t.edges,t.nodes,SELP);
+  let need=false;for(const p of g.nodes)if(!POS.has(p))need=true;
+  if(need){const far=Math.max(...[...g.nodes].map(q=>C.bs(q)));if(far>=0){S.n=Math.min(PR.length,Math.max(S.n,far+1));$('n').max=Math.max(+$('n').max,S.n);$('n').value=S.n;$('nv').textContent=S.n;}build();}else drawOv();
+  if(S.dim)build();
+};
+$('addsel').onclick=()=>{if(!SELP)return;let g=gAct();if(!g)g=newGroup('G'+(GID+1)+' · manual',[],[],new Map(),SELP);g.nodes.add(SELP);if(!g.depth.has(SELP))g.depth.set(SELP,g.depth.size);drawOv();if(S.dim)build();};
+$('newg').onclick=()=>{newGroup('G'+(GID+1)+' · manual',[],[],new Map(),0);drawOv();};
+function uiGroups(){
+  const L=$('grl');
+  if(!GR.length){L.innerHTML='<span class="cap">Aún no hay grupos. Traza un patrón o crea uno vacío y añade primos.</span>';$('grd').innerHTML='';return;}
+  L.innerHTML=GR.map(g=>`<div class="gr ${g.id===ACT?'act':''}" data-id="${g.id}"><input type="color" value="${g.color}" data-a="col"><span title="${g.name}" data-a="act">${g.name} · ${g.nodes.size}</span><button data-a="vis" title="Mostrar u ocultar">${g.vis?'👁':'—'}</button><button data-a="lab" title="Etiquetas">${g.lab?'Aa':'a'}</button><button data-a="del" title="Quitar">✕</button></div>`).join('');
+  uiDetail();
+}
+$('grl').addEventListener('input',e=>{if(e.target.dataset.a!=='col')return;const g=GR.find(x=>x.id==e.target.closest('.gr').dataset.id);g.color=e.target.value;drawOv();});
+$('grl').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b||b.dataset.a==='col')return;
+  const id=+b.closest('.gr').dataset.id,g=GR.find(x=>x.id===id),a=b.dataset.a;
+  if(a==='act')ACT=id;else if(a==='vis')g.vis=!g.vis;else if(a==='lab')g.lab=!g.lab;
+  else if(a==='del'){GR.splice(GR.indexOf(g),1);if(ACT===id)ACT=GR.length?GR[GR.length-1].id:0;}
+  drawOv();if(S.dim)build();
+});
+$('gview').onchange=uiDetail;
+$('grd').addEventListener('click',e=>{const t=e.target.closest('[data-q]');if(t)selectP(+t.dataset.q);});
+const chip=(p,extra)=>`<span class="chip" data-q="${p}">${p}${extra?' <i style="color:#94a3b8">'+extra+'</i>':''}</span>`;
+function uiDetail(){
+  const g=gAct(),D=$('grd');if(!g){D.innerHTML='';return;}
+  const v=$('gview').value,nodes=[...g.nodes].sort((a,b)=>a-b),rn=Object.fromEntries(Object.entries(C.REL).map(([k,x])=>[k,x[0]]));
+  if(v==='fam'){
+    const fam=new Map();for(const p of nodes){const r=p%360;(fam.get(r)||fam.set(r,[]).get(r)).push(p);}
+    const rs=[...fam.keys()].sort((a,b)=>a-b);
+    D.innerHTML=`<div class="cap">${nodes.length} primos en ${rs.length} familias. Para cada una, sus vueltas primas k=0..30 (familia completa).</div>`+rs.slice(0,30).map(r=>{
+      const ks=[];for(let k=0;k<=30;k++)if(C.td(360*k+r))ks.push(k);
+      return `<div style="margin:5px 0"><b style="display:inline">r=${r}</b> <span class="cap">en el grupo:</span> ${fam.get(r).slice(0,40).map(p=>chip(p,'k='+Math.floor(p/360))).join('')}<div class="cap">vueltas primas k≤30 (${ks.length}): ${ks.join(', ')}</div></div>`;}).join('')+(rs.length>30?'<div class="cap">… '+(rs.length-30)+' familias más.</div>':'');
+  }else if(v==='prof'){
+    const by=new Map();for(const p of nodes){const d=g.depth.get(p)||0;(by.get(d)||by.set(d,[]).get(d)).push(p);}
+    const inr={};for(const e of g.edges)if(g.depth.get(e[1])===e[3]&&!inr[e[1]])inr[e[1]]=rn[e[2]]+' desde '+e[0];
+    D.innerHTML=[...by.keys()].sort((a,b)=>a-b).map(d=>`<div style="margin:5px 0"><b style="display:inline">Salto ${d}</b> <span class="cap">(${by.get(d).length})</span><br>${by.get(d).slice(0,60).map(p=>`<span class="chip" data-q="${p}" title="${inr[p]||''}">${p}</span>`).join('')}</div>`).join('');
+  }else{
+    const ch=new Map();for(const e of g.edges){const a=g.depth.get(e[0]),b=g.depth.get(e[1]);if(a===undefined||b===undefined||b<=a)continue;(ch.get(e[0])||ch.set(e[0],[]).get(e[0])).push(e);}
+    const lines=[],seen=new Set();
+    const walk=(p,pre,last,rel)=>{if(lines.length>=220||seen.has(p))return;seen.add(p);
+      lines.push(`${pre}${rel===null?'':(last?'└ ':'├ ')}<span class="chip" data-q="${p}">${p}</span>${rel?' <i style="color:#94a3b8">'+rel+'</i>':''}`);
+      const kids=ch.get(p)||[];kids.forEach((e,i)=>walk(e[1],pre+(rel===null?'':(last?'  ':'│ ')),i===kids.length-1,rn[e[2]]+(e[1]>p?' +':' −')+Math.abs(e[1]-p)));};
+    const seed=g.seed&&g.nodes.has(g.seed)?g.seed:nodes[0];walk(seed,'',true,null);
+    D.innerHTML='<div class="tree">'+(lines.join('\n')||'Grupo sin aristas.')+'</div><div class="cap">Cada línea muestra la relación y la diferencia numérica con el primo del que sale.</div>';
+  }
+}
+
+/* ---------- selección en 3D ---------- */
+const dom=renderer.domElement;let dn=null;
+dom.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY];});
+dom.addEventListener('pointerup',e=>{
+  if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>5||!mainPts)return;dn=null;
+  const r=dom.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),cam);
+  const hits=ray.intersectObject(mainPts);if(!hits.length)return;
+  hits.sort((a,b)=>a.distanceToRay-b.distanceToRay);selectP(IDX[hits[0].index]);
+});
+$('qb').onclick=()=>{const p=+$('q').value;if(!isP(p)){$('seli').innerHTML='<span class="cap">'+p+' no es primo (o está fuera de la lista cargada).</span>';return;}selectP(p);};
+$('qc').onclick=()=>{SELP=0;drawOv();};
+
+/* ---------- matriz origen × vuelta ---------- */
+const MX={hover:null};let MG=null;
+function drawMatrix(){
+  const cv=$('mx'),dpr=devicePixelRatio||1,W=cv.clientWidth||320;if(!W)return;
+  const cols=$('mcols').value==='cp16'?[7,11,13,17,19,23,29,31,37,41,43,47]:RES,K=+$('mk').value;
+  const padL=24,padT=12,cw=(W-padL-3)/cols.length,ch=Math.max(5,Math.min(16,Math.floor(330/(K+1)))),Hh=padT+(K+1)*ch+3;
+  cv.style.height=Hh+'px';cv.width=W*dpr;cv.height=Hh*dpr;
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#0b1220';g.fillRect(0,0,W,Hh);
+  const colr=new Map();for(const gr of GR)if(gr.vis)for(const p of gr.nodes)colr.set(p,gr.color);
+  const spfc=$('mspf').checked,tw=$('mtw').checked;
+  const SP=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47];
+  MG={cols,K,cw,ch,padL,padT};
+  for(let k=0;k<=K;k++)for(let j=0;j<cols.length;j++){
+    const r=cols[j],N=360*k+r,pr=C.td(N),x=padL+j*cw,y=padT+k*ch;
+    if(pr)g.fillStyle=colr.get(N)||'#f8fafc';
+    else if(spfc){const f=C.spf(N),ix=SP.indexOf(f);g.fillStyle=ix<0?'#1e293b':`hsl(${(ix*41)%360} 45% 24%)`;}
+    else g.fillStyle='#151d2c';
+    g.fillRect(x+.5,y+.5,Math.max(1,cw-1),Math.max(1,ch-1));
+    if(tw&&pr&&C.td(N+2)){g.strokeStyle='#22d3ee';g.lineWidth=1.5;g.strokeRect(x+1,y+1,Math.max(1,cw-2),Math.max(1,ch-2));}
+    if(SELP===N){g.strokeStyle='#facc15';g.lineWidth=2;g.strokeRect(x,y,cw,ch);}
+  }
+  g.fillStyle='#94a3b8';g.font='9px system-ui';g.textAlign='right';
+  for(let k=0;k<=K;k+=Math.max(1,Math.ceil(K/8)))g.fillText('k'+k,padL-3,padT+k*ch+ch*0.8);
+  g.textAlign='center';const stp=cols.length>20?12:1;
+  for(let j=0;j<cols.length;j+=stp)g.fillText(cols[j],padL+(j+.5)*cw,9);
+}
+function mxCell(e){
+  if(!MG)return null;const r=$('mx').getBoundingClientRect();
+  const j=Math.floor((e.clientX-r.left-MG.padL)/MG.cw),k=Math.floor((e.clientY-r.top-MG.padT)/MG.ch);
+  if(j<0||k<0||j>=MG.cols.length||k>MG.K)return null;
+  const rr=MG.cols[j],N=360*k+rr;return {r:rr,k,N};
+}
+function mxInfo(c){
+  if(!c)return;const pr=C.td(c.N);
+  $('mcap').innerHTML=`N = 360·${c.k} + ${c.r} = <b style="display:inline">${c.N}</b> → ${pr?'<b style="display:inline;color:#4ade80">primo</b>':'compuesto, menor factor '+C.spf(c.N)}${pr&&C.td(c.N+2)?' · gemelo con '+(c.N+2):''}`;
+}
+$('mx').addEventListener('pointermove',e=>mxInfo(mxCell(e)));
+$('mx').addEventListener('click',e=>{const c=mxCell(e);mxInfo(c);if(c&&C.td(c.N)&&isP(c.N))selectP(c.N);});
+['mcols','mspf','mtw'].forEach(id=>$(id).onchange=drawMatrix);
+$('mk').oninput=e=>{$('mkv').textContent=e.target.value;drawMatrix();};
+
+/* ---------- análisis ---------- */
+function bars(cv,vals,cols,o){
+  const dpr=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+  cv.width=w*dpr;cv.height=h*dpr;
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+  const pl=34,pr=6,pt=8,pb=o.labels?18:8,iw=w-pl-pr,ih=h-pt-pb,mx=Math.max(...vals,o.mean||0)*1.1||1;
+  g.strokeStyle='#1f2937';g.fillStyle='#94a3b8';g.font='10px system-ui';g.textAlign='right';
+  for(let k=0;k<=3;k++){const v=mx*k/3,y=pt+ih-ih*k/3;g.beginPath();g.moveTo(pl,y);g.lineTo(w-pr,y);g.stroke();g.fillText(Math.round(v),pl-4,y+3);}
+  const bw=iw/vals.length;
+  vals.forEach((v,i)=>{g.fillStyle=cols[i];const bh=ih*v/mx;g.fillRect(pl+i*bw+Math.min(1,bw*0.1),pt+ih-bh,Math.max(1,bw-Math.min(2,bw*0.2)),bh);});
+  if(o.labels){g.fillStyle='#94a3b8';g.textAlign='center';o.labels.forEach((t,i)=>g.fillText(t,pl+(i+0.5)*bw,h-5));}
+  if(o.mean){g.strokeStyle='#e5e7eb';g.setLineDash([4,3]);const y=pt+ih-ih*o.mean/mx;g.beginPath();g.moveTo(pl,y);g.lineTo(w-pr,y);g.stroke();g.setLineDash([]);}
+}
+let LASTA=null;
+function analyze(P,c){
+  LASTA=[P,c];if($('wa').classList.contains('hid'))return;
+  const n=P.length,used=c.filter(v=>v>0).length,tot=c.reduce((a,b)=>a+b,0),mean=tot/96;
+  const chi=c.reduce((a,v)=>a+(v-mean)*(v-mean)/mean,0),zsc=(chi-95)/Math.sqrt(190);
+  const sec=[0,0,0];c.forEach((v,k)=>sec[Math.floor(k/32)]+=v);
+  const ms=tot/3,chis=sec.reduce((a,v)=>a+(v-ms)*(v-ms)/ms,0);
+  const m4=[0,0,0,0],m3=[0,0,0],m5=[0,0,0,0,0];P.forEach(p=>{m4[p%4]++;m3[p%3]++;m5[p%5]++;});
+  const tr={'1>1':0,'1>3':0,'3>1':0,'3>3':0};
+  for(let i=1;i<n-1;i++){const a=P[i]%4,b=P[i+1]%4;if(a&&b&&a!==2&&b!==2)tr[a+'>'+b]++;}
+  const gaps={};let big=0;for(let i=0;i<n;i++){const g=(PR[i+1]||P[i]+2)-P[i];if(g>30)big++;else gaps[g]=(gaps[g]||0)+1;}
+  const gl=[],gv=[];for(let g=2;g<=30;g+=2){gl.push(String(g));gv.push(gaps[g]||0);}gl.push('>30');gv.push(big);
+  bars($('c1'),c,RES.map(r=>r%4===1?'#38bdf8':'#fb923c'),{mean});
+  bars($('c2'),[...m4,...m3,...m5],[...m4.map((_,k)=>k===1?'#38bdf8':k===3?'#fb923c':'#64748b'),...m3.map(()=>'#a78bfa'),...m5.map(()=>'#4ade80')],{labels:['0','1','2','3','0','1','2','0','1','2','3','4']});
+  bars($('c3'),sec,['#f472b6','#facc15','#34d399'],{mean:ms,labels:['0–120°','120–240°','240–360°']});
+  bars($('c4'),gv,gv.map(()=>'#818cf8'),{labels:gl});
+  const t=(ok,s)=>`<span class="tag ${ok===null?'t-mid':ok?'t-ok':'t-bad'}">${s}</span>`;
+  const sectOK=chis<5.99,uniOK=Math.abs(zsc)<2.5;
+  $('hyp').innerHTML=`
+  <div class="h"><b>H1 · 96 familias con primos &gt;5</b> ${t(used===96,used+'/96')}<br>φ(360)=96. Con ${n} primos, ${used} clases coprimas tienen datos.</div>
+  <div class="h"><b>H2 · "tres zonas de 120°"</b> ${t(sectOK,sectOK?'no se sostiene':'revisar')}<br>Sectores por rango: ${sec.join(' / ')} (χ²=${fmt(chis,2)}; crítico 5.99). Reparto uniforme.</div>
+  <div class="h"><b>H3 · "4 brazos por mod 4"</b> ${t(false,'falsa')}<br>p mod 4 = ${m4.join(' / ')}: un primo &gt;2 solo es 1 o 3 mod 4, luego son 2 brazos.</div>
+  <div class="h"><b>H4 · Densidad pareja por familia</b> ${t(uniOK,uniOK?'consistente':'sesgo')}<br>χ²=${fmt(chi,1)} (95 g.l., z≈${fmt(zsc,2)}); mín/máx ${Math.min(...c)} / ${Math.max(...c)}. Coherente con Dirichlet: ninguna familia coprima queda "vacía".</div>
+  <div class="h"><b>H5 · Sesgo de Chebyshev (mod 4)</b> ${t(null,'esperable')}<br>Primos ≡3 menos ≡1: ${m4[3]-m4[1]} en este rango. En rangos iniciales suele haber más ≡3; el sesgo es de segundo orden y no cambia la densidad asintótica. <a href="https://en.wikipedia.org/wiki/Chebyshev_bias" target="_blank" rel="noopener">Fuente</a>.</div>
+  <div class="h"><b>H6 · Primos consecutivos no son independientes</b> ${t(tr['1>1']<tr['1>3']&&tr['3>3']<tr['3>1'],tr['1>1']<tr['1>3']&&tr['3>3']<tr['3>1']?'sesgo visible':'sin sesgo claro')}<br>Transiciones mod 4: 1→1 ${tr['1>1']}, 1→3 ${tr['1>3']}, 3→1 ${tr['3>1']}, 3→3 ${tr['3>3']}. Lemke Oliver y Soundararajan explican que los pares repetidos (1→1, 3→3) son menos frecuentes de lo que sugiere la independencia. Esto importa al seguir patrones de más de un salto. <a href="https://arxiv.org/abs/1603.03720" target="_blank" rel="noopener">Fuente</a>.</div>
+  <div class="h"><b>H7 · Ejemplos del texto 1</b> ${t(false,'errados')}<br>361=19² y 1081=23·47 no son primos; los gemelos a "0.55°" son 2° en modo real.</div>`;
+  $('nv').textContent=S.n;
+}
+
+/* ---------- validación CP16 ---------- */
+function drawValid(){
+  const V=C.validate();
+  $('vl').innerHTML=V.map(x=>`<div class="h"><b>${x.id}. ${x.title}</b> <span class="tag ${x.ok===null?'t-mid':x.ok?'t-ok':'t-bad'}">${x.ok===null?'dato':x.ok?'correcto':'corregir'}</span><br>${x.detail}${x.fix?'<br><i style="color:#fbbf24">'+x.fix+'</i>':''}</div>`).join('');
+}
+function loadChains(){
+  const ids=Object.entries(C.CHAINS);
+  const need=Math.max(...ids.flatMap(([,v])=>v.map(p=>C.bs(p))));
+  if(need+1>S.n){S.n=need+1;$('n').value=Math.max(+$('n').value,S.n);$('nv').textContent=S.n;}
+  const merged=new Map(),seen=new Set(),edges=[];
+  ids.forEach(([k,v],ix)=>{
+    const dep=new Map(v.map((p,i)=>[p,i])),ed=v.slice(1).map((b,i)=>[v[i],b,'cad',i+1]);
+    newGroup('Cadena '+k,v,ed,dep,v[0]).color=['#f59e0b','#22d3ee','#f472b6','#a3e635'][ix];
+    v.forEach(p=>merged.set(p,0));ed.forEach(e=>{const key=Math.min(e[0],e[1])+'-'+Math.max(e[0],e[1]);if(!seen.has(key)){seen.add(key);edges.push(e);}});
+  });
+  const g=newGroup('Grafo consolidado A–D · '+merged.size+' nodos, '+edges.length+' aristas',merged.keys(),edges,new Map([...merged.keys()].map((p,i)=>[p,0])),11);
+  g.color='#ffffff';g.lab=true;
+  // profundidad real por BFS desde 11
+  const dep=new Map([[11,0]]);let fr=[11];while(fr.length){const nx=[];for(const p of fr)for(const e of edges){const q=e[0]===p?e[1]:e[1]===p?e[0]:null;if(q!==null&&!dep.has(q)){dep.set(q,dep.get(p)+1);nx.push(q);}}fr=nx;}
+  g.depth=dep;g.edges=edges.map(e=>dep.get(e[0])<=dep.get(e[1])?[e[0],e[1],'cad',dep.get(e[1])]:[e[1],e[0],'cad',dep.get(e[0])]);
+  build();
+}
+function loadCruz(){
+  const v=C.CRUZ.map(x=>x[3]),need=Math.max(...v.map(p=>C.bs(p)));
+  if(need+1>S.n){S.n=need+1;$('n').value=S.n;$('nv').textContent=S.n;}
+  const ed=[[367,379,'cru',1],[367,733,'cru',1],[1091,1093,'cru',1]],dep=new Map([[367,0],[379,1],[733,1],[1091,0],[1093,1]]);
+  newGroup('Cruceta XYZ',v,ed,dep,367).color='#c084fc';build();
+}
+$('ldch').onclick=loadChains;$('ldcr').onclick=loadCruz;
+
+/* ---------- controles ---------- */
+const hi=$('hi');hi.innerHTML='<option value="-1">Ninguna</option>'+RES.map((r,k)=>`<option value="${r}">r = ${r} (rango ${k})</option>`).join('');
+function hiInfo(){if(S.hi<0){$('hiinfo').textContent='';return;}const L=PR.slice(0,S.n).filter(p=>p%360===S.hi);$('hiinfo').textContent=L.length+' primos en la familia '+S.hi+'. Primeros: '+(L.slice(0,6).join(', ')||'—');}
+let tm;const upd=()=>{clearTimeout(tm);tm=setTimeout(()=>{build();hiInfo();},30);};
+$('n').oninput=e=>{S.n=+e.target.value;$('nv').textContent=S.n;upd();};
+$('lay').onchange=e=>{S.lay=e.target.value;upd();};
+$('ang').onchange=e=>{S.ang=e.target.value;upd();};
+$('rad').onchange=e=>{S.rad=e.target.value;upd();};
+$('zm').onchange=e=>{S.z=e.target.value;upd();};
+$('colm').onchange=e=>{S.col=e.target.value;upd();};
+hi.onchange=e=>{S.hi=+e.target.value;upd();};
+['ax','rays','twin','dim'].forEach(k=>$(k).onchange=e=>{S[k]=e.target.checked;upd();});
+$('spin').onchange=e=>{ctl.autoRotate=e.target.checked;};
+$('hops').oninput=e=>$('hv').textContent=e.target.value;
+$('gap').oninput=e=>$('gv').textContent=e.target.value;
+const VV={top:[0,38,0.01],side:[38,7,0],iso:[22,18,22]};
+document.querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>{const v=VV[b.dataset.v];cam.position.set(...v);ctl.target.set(0,b.dataset.v==='top'?0:5,0);ctl.update();});
+
+/* ---------- carga de listas ---------- */
+$('file').onchange=async e=>{
+  const f=e.target.files[0],fi=$('fileinfo');if(!f)return;fi.textContent='Leyendo…';
+  try{
+    const txt=[];
+    if(/\.zip$/i.test(f.name)){if(!window.JSZip)throw new Error('JSZip no cargó desde el CDN');
+      const z=await JSZip.loadAsync(f);for(const nm of Object.keys(z.files).sort())if(/\.(txt|csv|lst|dat)$/i.test(nm))txt.push(await z.files[nm].async('string'));
+    }else txt.push(await f.text());
+    const set=new Set();for(const t of txt)for(const m of t.matchAll(/\d+/g)){const v=+m[0];if(v>1&&v<=9007199254740991)set.add(v);if(set.size>=2000000)break;}
+    const arr=[...set].sort((a,b)=>a-b);
+    if(arr.length<100)throw new Error('menos de 100 números válidos');
+    for(let k=0;k<arr.length;k+=Math.max(1,Math.floor(arr.length/300))){const v=arr[k];for(let d=2;d*d<=v;d++)if(v%d===0)throw new Error(v+' no es primo; archivo rechazado');}
+    C.set(arr);PR=C.get();SELP=0;GR.length=0;ACT=0;
+    const nm=Math.min(PR.length,100000);S.n=Math.min(S.n,nm);const sl=$('n');sl.max=nm;sl.value=S.n;
+    fi.textContent=PR.length+' primos cargados ('+PR[0]+' … '+PR[PR.length-1]+'). '+(PR[0]===2?'':'Aviso: no empieza en 2; los índices n-ésimo son relativos.');
+    build();hiInfo();
+  }catch(err){fi.textContent='Error: '+err.message;}
+};
+
+/* ---------- widgets flotantes ---------- */
+let zt=30;const WD=[...document.querySelectorAll('.wd')];
+const top=w=>{w.style.zIndex=++zt;};
+const place={wc:[8,48],ws:[null,48],wm:[40,84],wa:[72,120],wv:[104,156]};
+WD.forEach(w=>{
+  const p=place[w.id],narrow=innerWidth<700;
+  w.style.top=p[1]+'px';w.style.left=(narrow?8:p[0]!==null?p[0]:Math.max(8,innerWidth-358))+'px';
+  const h=w.querySelector('.wh');let o=null;
+  h.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;o=[e.clientX-w.offsetLeft,e.clientY-w.offsetTop];h.setPointerCapture(e.pointerId);top(w);});
+  h.addEventListener('pointermove',e=>{if(!o)return;w.style.left=Math.max(0,Math.min(innerWidth-70,e.clientX-o[0]))+'px';w.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-o[1]))+'px';});
+  h.addEventListener('pointerup',()=>{o=null;});
+  w.addEventListener('pointerdown',()=>top(w));
+  w.querySelector('[data-min]').onclick=()=>w.classList.toggle('min');
+  w.querySelector('[data-x]').onclick=()=>setW(w.id,false);
+});
+function setW(id,on){
+  const w=$(id);w.classList.toggle('hid',!on);
+  const b=document.querySelector(`#tb [data-w="${id}"]`);if(b)b.classList.toggle('on',on);
+  if(on){top(w);w.classList.remove('min');
+    if(innerWidth<700)WD.forEach(x=>{if(x.id!==id)setW(x.id,false);});
+    if(id==='wm')drawMatrix();if(id==='wa'&&LASTA)analyze(...LASTA);if(id==='wv')drawValid();}
+}
+document.querySelectorAll('#tb [data-w]').forEach(b=>b.onclick=()=>setW(b.dataset.w,$(b.dataset.w).classList.contains('hid')));
+let allHidden=false,prev=[];
+function toggleAll(){
+  if(!allHidden){prev=WD.filter(w=>!w.classList.contains('hid')).map(w=>w.id);prev.forEach(id=>setW(id,false));}
+  else prev.forEach(id=>setW(id,true));
+  allHidden=!allHidden;$('hideall').textContent=allHidden?'Mostrar paneles':'Ocultar todo';
+}
+$('hideall').onclick=toggleAll;
+addEventListener('keydown',e=>{if((e.key==='h'||e.key==='H')&&!/INPUT|SELECT|TEXTAREA/.test((e.target.tagName||'')))toggleAll();});
+$('tbt').onclick=()=>{document.querySelectorAll('#tb button').forEach(b=>{if(b.id!=='tbt')b.style.display=b.style.display==='none'?'':'none';});};
+['wm','wa','wv'].forEach(id=>$(id).classList.add('hid'));
+if(innerWidth<700){$('wc').classList.add('hid');document.querySelector('#tb [data-w="wc"]').classList.remove('on');}
+addEventListener('resize',()=>{if(!$('wm').classList.contains('hid'))drawMatrix();});
+build();hiInfo();
+})();
+</script>
+
+<div id="refsys" aria-hidden="true">
+ <div id="refhead"><strong>MOD360 · Investigación activa, referencias y topología documental v1.5</strong><span class="refmuted">Modo de estudio documental · el estudio de primos permanece debajo</span><span class="spacer"></span><button id="refclose">Volver al estudio de primos ✕</button></div>
+ <div id="refbody">
+  <div id="refgraph"><canvas id="refcanvas"></canvas></div>
+  <aside id="refside">
+   <h3>Exploración y búsqueda</h3>
+   <input id="refquery" type="text" placeholder="Términos: segmented sieve, prime gaps, Dirichlet…">
+   <div class="refgrid"><select id="refmode"><option value="live" selected>Búsqueda externa activa (API)</option><option value="catalog">Catálogo del repositorio</option><option value="boolean">Búsqueda booleana restringida</option><option value="web">Búsqueda web alternativa (abrir)</option></select><select id="refengine"><option value="google">Google</option><option value="bing">Bing</option></select></div>
+   <div class="refgrid"><button class="primary" id="refsearch">Buscar / filtrar nodos</button><button id="refreset">Mostrar todos</button></div>
+   <div class="refsmall" id="refsearchinfo">30 referencias raíz cargadas. La búsqueda no certifica resultados.</div>
+      <div class="refrow" id="reflivepanel">
+    <b>Investigación externa activa · Tier 1–3</b>
+    <div class="refsmall">Selecciona el nodo padre. Cada ronda incorpora hasta 13 candidatos reales; la profundidad máxima es Tier 3.</div>
+    <select id="refparent" aria-label="Nodo padre para expansión"></select>
+    <div class="refgrid">
+     <select id="refprovider"><option value="all">Todos los proveedores</option><option value="papers">Artículos y preprints</option><option value="software">Software y herramientas (GitHub)</option><option value="web">Web general (Brave opcional)</option></select>
+     <select id="reflimit"><option value="13" selected>13 resultados / ronda</option><option value="11">11 resultados / ronda</option><option value="8">8 resultados / ronda</option></select>
+    </div>
+    <div class="refgrid"><button class="primary" id="reflivesearch">Recuperar resultados reales</button><button id="refdistill">Destilar keywords</button></div>
+    <div class="refsmall" id="reflivestatus">Backend activo: OpenAlex · Crossref · arXiv · GitHub. Brave Search se habilita con secreto opcional del servidor.</div>
+    <div id="refliveresults"></div>
+   </div>
+   <h3>Filtros topológicos</h3>
+   <div class="refgrid"><select id="refprojection"><option value="2d">Topología 2D</option><option value="1d">1D · línea</option><option value="3d">3D proyectada</option><option value="4d">4D proyectada</option><option value="radial">Radial · atractores</option></select><select id="refedge"><option value="all">Todos los nexos</option><option value="keyword">Keywords compartidas</option><option value="source">Misma fuente</option></select></div>
+   <div class="refgrid"><button id="refpeaks">Detectar picos</button><button id="refvalleys">Detectar valles / gaps</button></div>
+   <h3>Catálogo / resultados</h3><input id="reftagfilter" type="text" placeholder="Filtrar por etiqueta: MODULAR_ARITHMETIC"><div id="refresults"></div>
+   <h3>Nodo seleccionado</h3><div id="refselected" class="refrow refmuted">Selecciona un nodo en el mapa o en el catálogo.</div>
+   <h3>Inspección e ingesta</h3>
+   <input id="refdocurl" type="text" placeholder="URL canónica del documento"><input id="refevidence" type="text" placeholder="URL donde se verificó el enlace (evidencia)">
+   <input id="refdoctitle" type="text" placeholder="Título del documento">
+   <input id="refdocterms" type="text" placeholder="Especialización; keywords">
+   <select id="refstatus"><option value="UNVERIFIED">UNVERIFIED</option><option value="LINK_VERIFIED">LINK_VERIFIED</option><option value="CONTENT_RETRIEVED">CONTENT_RETRIEVED</option><option value="CONTENT_REVIEWED">CONTENT_REVIEWED</option><option value="BLOCKED">BLOCKED</option></select>
+   <button class="primary" id="refingest">Incorporar documento seleccionado</button>
+   <div class="refsmall" id="refgate">La ingesta es manual. La coincidencia de términos no equivale a una cita ni a un hipervínculo.</div>
+   <h3>Checkpoint</h3><div class="refgrid"><button id="refexport">Exportar JSON</button><button id="refimport">Importar JSON</button><input id="reffile" type="file" accept="application/json,.json" hidden></div>
+   <div class="refsmall">Los datos añadidos viven en el navegador hasta exportar el manifiesto. No se modifica el CSV raíz.</div>
+  </aside>
+ </div>
+</div>
+
+<script>
+(()=>{'use strict';
+const ROOTS=[{"id":"REF001","title":"OEIS A000040 — The prime numbers","source":"OEIS","type":"sequence","url":"https://oeis.org/A000040","summary":"Canonical indexed prime sequence; definitions, formulas, cross-references and programs.","keywords":"prime sequence;indexing;definitions","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF002","title":"OEIS A000720 — Prime-counting function pi(n)","source":"OEIS","type":"sequence","url":"https://oeis.org/A000720","summary":"Prime-counting function; number of primes not exceeding n.","keywords":"prime counting;pi function;distribution","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF003","title":"OEIS A001223 — Differences between consecutive primes","source":"OEIS","type":"sequence","url":"https://oeis.org/A001223","summary":"Prime-gap sequence; useful for gap histograms and local gap analysis.","keywords":"prime gaps;consecutive primes;distribution","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF004","title":"The Prime Pages — Prime Glossary","source":"University of Tennessee at Martin","type":"reference","url":"https://primes.utm.edu/glossary/","summary":"Specialized glossary for prime classifications, conjectures and terminology.","keywords":"prime terminology;prime classes;glossary","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF005","title":"Prime Number","source":"Wolfram MathWorld","type":"encyclopedia","url":"https://mathworld.wolfram.com/PrimeNumber.html","summary":"Definitions and structural properties of prime numbers.","keywords":"prime definition;divisibility;number theory","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF006","title":"Prime Number Theorem","source":"Wolfram MathWorld","type":"encyclopedia","url":"https://mathworld.wolfram.com/PrimeNumberTheorem.html","summary":"Asymptotic density of primes and relation to logarithmic integral.","keywords":"prime number theorem;asymptotics;density","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF007","title":"NIST DLMF §27.2 — Functions of Number Theory","source":"NIST","type":"reference","url":"https://dlmf.nist.gov/27.2","summary":"Arithmetic functions and foundational number-theoretic definitions.","keywords":"arithmetic functions;mobius;totient","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF008","title":"NIST DLMF §27.18 — Methods of Computation: Primes","source":"NIST","type":"reference","url":"https://dlmf.nist.gov/27.18","summary":"Computational methods for prime generation and primality proving, including AKS and ECPP.","keywords":"primality testing;AKS;ECPP;computation","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF009","title":"NIST DLMF Chapter 27 — Functions of Number Theory","source":"NIST","type":"reference","url":"https://dlmf.nist.gov/27","summary":"Research-level reference chapter covering arithmetic functions, primes and Dirichlet series.","keywords":"analytic number theory;arithmetic functions;Dirichlet series","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF010","title":"The primes contain arbitrarily long arithmetic progressions","source":"Green and Tao; Annals of Mathematics","type":"primary_paper","url":"https://annals.math.princeton.edu/2008/167-2/p03","summary":"Proof that primes contain arbitrarily long arithmetic progressions; foundational for progression research.","keywords":"arithmetic progressions;Green Tao;prime patterns","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF011","title":"Probabilistic algorithm for testing primality","source":"Michael O. Rabin; Journal of Number Theory","type":"primary_paper","url":"https://doi.org/10.1016/0022-314X(80)90084-0","summary":"Probabilistic primality testing with one-sided error guarantees.","keywords":"Rabin;Miller Rabin;primality testing","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF012","title":"PRIMES is in P","source":"Agrawal, Kayal and Saxena; Annals of Mathematics","type":"primary_paper","url":"https://annals.math.princeton.edu/2004/160-2/p12","summary":"AKS deterministic polynomial-time primality test.","keywords":"AKS;deterministic primality;complexity","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF013","title":"Prime sieves using binary quadratic forms","source":"Atkin and Bernstein; Mathematics of Computation","type":"primary_paper","url":"https://doi.org/10.1090/S0025-5718-03-01501-1","summary":"Sieve methods for prime generation and computational prime searches.","keywords":"sieve;prime generation;Atkin Bernstein","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF014","title":"Bounded gaps between primes","source":"Yitang Zhang; Annals of Mathematics","type":"primary_paper","url":"https://annals.math.princeton.edu/2014/179-3/p07","summary":"Landmark proof of bounded gaps between infinitely many primes.","keywords":"prime gaps;bounded gaps;Zhang","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF015","title":"Small gaps between primes","source":"James Maynard; Annals of Mathematics","type":"primary_paper","url":"https://annals.math.princeton.edu/2015/181-1/p07","summary":"Improved bounded-gap methods and distribution of prime constellations.","keywords":"prime gaps;Maynard sieve;constellations","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF016","title":"Variants of the Selberg sieve, and bounded intervals containing many primes","source":"Polymath8b","type":"research_preprint","url":"https://arxiv.org/abs/1407.4897","summary":"Collaborative research on bounded prime gaps and sieve optimization.","keywords":"Selberg sieve;prime gaps;Polymath8b","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF017","title":"Primes in arithmetic progressions","source":"MIT 18.785 Number Theory I","type":"lecture_notes","url":"https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf","summary":"Research expositions and notes on primes in arithmetic progressions.","keywords":"Dirichlet theorem;arithmetic progressions;research notes","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF018","title":"Sieve of Eratosthenes","source":"CP-Algorithms","type":"technical_reference","url":"https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html","summary":"Implementation details and complexity of classical prime sieving.","keywords":"sieve;implementation;complexity","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF019","title":"Segmented sieve","source":"CP-Algorithms","type":"technical_reference","url":"https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html#segmented-sieve","summary":"Segmented sieving for memory-efficient prime enumeration over large intervals.","keywords":"segmented sieve;memory;large ranges","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF020","title":"primesieve — Prime number generator","source":"primesieve project","type":"software_documentation","url":"https://github.com/kimwalisch/primesieve","summary":"High-performance segmented sieve implementation and documentation.","keywords":"prime generation;segmented sieve;software","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF021","title":"PARI/GP Basic number theory: isprime, prime, primepi","source":"PARI/GP","type":"software_documentation","url":"https://pari.math.u-bordeaux.fr/dochtml/html-stable/Basic_number_theory.html","summary":"Exact/probabilistic prime predicates, prime counting and prime generation routines.","keywords":"PARI GP;isprime;primepi","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF022","title":"Wolfram Language PrimeQ","source":"Wolfram Research","type":"software_documentation","url":"https://reference.wolfram.com/language/ref/PrimeQ.html","summary":"Primality testing function and its documented behavior.","keywords":"Wolfram;PrimeQ;primality","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF023","title":"Wolfram Language PrimePi","source":"Wolfram Research","type":"software_documentation","url":"https://reference.wolfram.com/language/ref/PrimePi.html","summary":"Prime-counting function implementation reference.","keywords":"Wolfram;PrimePi;prime counting","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF024","title":"Wolfram Language Prime","source":"Wolfram Research","type":"software_documentation","url":"https://reference.wolfram.com/language/ref/Prime.html","summary":"Indexed prime-number function; useful for ordinal prime families.","keywords":"Wolfram;Prime;ordinal index","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF025","title":"Wolfram Language FactorInteger","source":"Wolfram Research","type":"software_documentation","url":"https://reference.wolfram.com/language/ref/FactorInteger.html","summary":"Integer factorization function for explaining composite interruptions.","keywords":"Wolfram;factorization;divisors","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF026","title":"SageMath — Primes and prime_range","source":"SageMath","type":"software_documentation","url":"https://doc.sagemath.org/html/en/reference/rings_standard/sage/rings/integer.html","summary":"Computational number theory interfaces for prime generation and integer arithmetic.","keywords":"SageMath;prime_range;computation","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF027","title":"GMP mpz_probab_prime_p","source":"GNU Multiple Precision Arithmetic Library","type":"software_documentation","url":"https://gmplib.org/manual/Number-Theoretic-Functions","summary":"Primality testing API and probable-prime semantics in GMP.","keywords":"GMP;probable prime;primality API","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF028","title":"Elliptic Curve Primality Proving","source":"François Morain","type":"research_reference","url":"https://arxiv.org/abs/math/0502097","summary":"ECPP methods for producing primality certificates for large integers.","keywords":"ECPP;certificates;primality proof","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF029","title":"Dirichlet's theorem on arithmetic progressions","source":"Encyclopedia of Mathematics","type":"encyclopedia","url":"https://mathworld.wolfram.com/DirichletsTheorem.html","summary":"Theorem guaranteeing infinitely many primes in reduced arithmetic progressions.","keywords":"Dirichlet theorem;congruence classes;primes","status":"METADATA_VERIFIED","kind":"root","tier":0},{"id":"REF030","title":"Prime k-tuples conjecture","source":"Wolfram MathWorld","type":"encyclopedia","url":"https://mathworld.wolfram.com/k-TupleConjecture.html","summary":"Framework for admissible prime constellations and local congruence obstructions.","keywords":"prime constellations;admissibility;congruences","status":"METADATA_VERIFIED","kind":"root","tier":0}];
+const $=id=>document.getElementById(id), norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const state={nodes:ROOTS.map(x=>({...x})),edges:[],selected:null,visible:null,highlight:null};
+const canvas=$('refcanvas'),ctx=canvas.getContext('2d');
+function open(){ $('refsys').classList.add('open');$('refsys').setAttribute('aria-hidden','false');resize();renderResults();draw()}
+function close(){ $('refsys').classList.remove('open');$('refsys').setAttribute('aria-hidden','true')}
+$('refnav').addEventListener('click',open);$('refclose').addEventListener('click',close);
+function tokens(){return norm($('refquery').value).split(/[\s,;]+/).filter(Boolean)}
+function search(){const q=tokens(),mode=$('refmode').value;if(mode==='live'){liveSearch();return}let arr=state.nodes;
+if(q.length){arr=arr.filter(n=>{const hay=norm([n.id,n.title,n.source,n.type,n.summary,n.keywords,n.specialization,(n.tags||[]).join(' ')].join(' '));return mode==='boolean'?q.every(t=>hay.includes(t)):q.some(t=>hay.includes(t))})}
+state.visible=new Set(arr.map(n=>n.id));renderResults();draw();
+if(mode==='web'){const query=encodeURIComponent($('refquery').value.trim());window.open(($('refengine').value==='bing'?'https://www.bing.com/search?q=':'https://www.google.com/search?q=')+query,'_blank','noopener');$('refsearchinfo').textContent='Búsqueda web abierta. Resultados pendientes de inspección humana.';return}
+if(mode==='boolean'&&!q.length){$('refsearchinfo').textContent='Introduce términos antes de generar una consulta booleana; se evita una cláusula vacía.';return}
+if(mode==='boolean'){const hosts=[...new Set(arr.map(n=>{try{return new URL(n.url).hostname.replace(/^www\\./,'')}catch{return ''}}).filter(Boolean))];const qstr=(hosts.length?'('+hosts.map(h=>'site:'+h).join(' OR ')+') ':'')+'('+q.join(' AND ')+') (prime OR primes OR primality OR sieve OR theorem) -login -homepage -category -tag';$('refsearchinfo').textContent='Consulta booleana generada desde '+arr.length+' registros coincidentes. Se abre para inspección: '+qstr;window.open(($('refengine').value==='bing'?'https://www.bing.com/search?q=':'https://www.google.com/search?q=')+encodeURIComponent(qstr),'_blank','noopener');return}
+$('refsearchinfo').textContent=arr.length+' nodos coincidentes en el catálogo local (OR exploratorio).';}
+
+const MOD360_RESEARCH_API_BASE='https://mod360-live-research.jlgutierrezp.workers.dev';
+let liveResults=[];
+const stopWords=new Set(('the and for with from into using based about study studies method methods algorithm algorithms research mathematical mathematics prime primes number numbers theory visualization visualizations graph graphs tool tools open source via into over under between using their this that those these which where when what how').split(' '));
+function liveParent(){
+ const chosen=$('refparent')?.value;
+ return state.nodes.find(n=>n.id===chosen)||state.nodes.find(n=>n.id===state.selected)||null;
+}
+function refreshParentOptions(){
+ const el=$('refparent'); if(!el)return;
+ const old=el.value;
+ el.innerHTML=state.nodes.slice().sort((a,b)=>(a.tier||0)-(b.tier||0)).map(n=>'<option value="'+esc(n.id)+'">Tier '+(n.tier||0)+' · '+esc(n.id)+' — '+esc(n.title).slice(0,70)+'</option>').join('');
+ if(state.nodes.some(n=>n.id===old))el.value=old;
+ else if(state.nodes.some(n=>n.id===state.selected))el.value=state.selected;
+ else {const root=state.nodes.find(n=>(n.tier||0)===0);if(root)el.value=root.id}
+}
+function distillTerms(textValue){
+ const words=norm(textValue).match(/[\p{L}\p{N}][\p{L}\p{N}-]{2,}/gu)||[],freq=new Map();
+ for(const w of words){if(stopWords.has(w)||/^\d+$/.test(w))continue;freq.set(w,(freq.get(w)||0)+1)}
+ return [...freq.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x[0]);
+}
+function renderLiveResults(){
+ $('refliveresults').innerHTML=liveResults.map((r,i)=>{
+  const terms=distillTerms(r.title+' '+r.abstract);
+  return '<div class="refrow"><b>'+esc(r.title)+'</b><div class="refsmall">'+esc(r.provider)+' · '+esc(r.resource_type)+' · '+esc(r.year||'fecha no indicada')+(r.language?' · '+esc(r.language):'')+(Number.isFinite(r.stars)?' · ★ '+r.stars:'')+'</div><p>'+esc(r.abstract||'Sin resumen recuperado.')+'</p><div>'+terms.slice(0,7).map(t=>'<span class="pill">'+esc(t)+'</span>').join('')+'</div><div class="refgrid"><a target="_blank" rel="noopener" href="'+esc(r.url)+'">Abrir fuente ↗</a><button data-live-add="'+i+'">Añadir como candidato</button></div></div>';
+ }).join('')||'<div class="refsmall">No hay resultados cargados.</div>';
+ $('refliveresults').querySelectorAll('[data-live-add]').forEach(b=>b.addEventListener('click',()=>ingestLive(liveResults[Number(b.dataset.liveAdd)])));
+}
+async function liveSearch(){
+ const q=$('refquery').value.trim(),parent=liveParent();
+ if(q.length<3){$('reflivestatus').textContent='Escribe al menos 3 caracteres.';return}
+ if(!parent){$('reflivestatus').textContent='Selecciona un nodo padre Tier 0–2 para abrir la siguiente ronda.';return}
+ const tier=(parent.tier||0)+1;
+ if(tier>3){$('reflivestatus').textContent='Bloqueado: Tier 3 es la profundidad máxima.';return}
+ $('reflivestatus').textContent='Consultando proveedores reales…';
+ $('reflivesearch').disabled=true;
+ try{
+  const u=new URL(MOD360_RESEARCH_API_BASE+'/api/search');
+  u.searchParams.set('q',q);u.searchParams.set('mode',$('refprovider').value);u.searchParams.set('limit',$('reflimit').value);
+  const response=await fetch(u.toString(),{headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(data.schema!=='MOD360-SEARCH-1.0'||!Array.isArray(data.items))throw new Error('Contrato de respuesta incompatible');
+  liveResults=data.items;
+  const statuses=(data.providers||[]).map(p=>p.name+': '+p.count+(p.error?' ('+p.error+')':'')).join(' · ');
+  $('reflivestatus').textContent=data.count+' resultados únicos recuperados · '+statuses+' · padre '+parent.id+' → Tier '+tier+'.';
+  renderLiveResults();
+ }catch(e){$('reflivestatus').textContent='Error de recuperación: '+e.message+'. Comprueba la URL del adaptador y su estado /health.'}
+ finally{$('reflivesearch').disabled=false}
+}
+function ingestLive(r){
+ const parent=liveParent();if(!parent){$('reflivestatus').textContent='Selecciona un nodo padre.';return}
+ const tier=(parent.tier||0)+1;if(tier>3){$('reflivestatus').textContent='Bloqueado: Tier 3 es el máximo.';return}
+ const url=String(r.url||'');if(!/^https:\/\//i.test(url)){ $('reflivestatus').textContent='Bloqueado: URL externa no válida.';return}
+ const canonical=url.split('#')[0].replace(/[?&](utm_[^=]+|source|ref)=[^&]*/g,'');
+ const existing=state.nodes.find(n=>(n.url||'').split('#')[0]===canonical);
+ if(existing){select(existing.id);$('reflivestatus').textContent='Duplicado detectado: '+existing.id+' ya existe en el grafo.';return}
+ let h=2166136261;for(const c of canonical)h=Math.imul(h^c.charCodeAt(0),16777619);
+ const id='SRC-'+(h>>>0).toString(16).toUpperCase();
+ const terms=distillTerms((r.title||'')+' '+(r.abstract||''));
+ const node={id,title:r.title,url:canonical,kind:'document',tier,source:r.provider,type:r.resource_type||'resource',resource_type:r.resource_type||'resource',summary:r.abstract||'Metadatos recuperados por API; contenido íntegro pendiente de inspección.',keywords:terms.join('; '),specialization:terms.join('; '),status:'DISCOVERED',star:false,parent:parent.id,evidence_url:r.url,external_id:r.external_id,authors:r.authors||[],year:r.year||null,discovered_at:new Date().toISOString(),language:r.language||null,stars:r.stars||null};
+ state.nodes.push(node);state.edges.push({from:parent.id,to:id,type:'DISCOVERY_CANDIDATE',verified:false,provider:r.provider,discovered_at:node.discovered_at});
+ refreshParentOptions();$('refparent').value=id;state.selected=id;state.visible=null;renderResults();select(id);draw();
+ $('reflivestatus').textContent='Candidato '+id+' añadido en Tier '+tier+'. Estado DISCOVERED: no equivale a revisión, cita verificada ni aprobación canónica.';
+}
+$('reflivesearch').addEventListener('click',liveSearch);
+$('refdistill').addEventListener('click',()=>{
+ const terms=distillTerms(liveResults.map(r=>r.title+' '+r.abstract).join(' '));
+ $('reflivestatus').textContent='Keywords destiladas del lote (frecuencia textual exploratoria): '+terms.join(' · ')+'. No son relaciones matemáticas demostradas.';
+});
+refreshParentOptions();
+function renderResults(){const tf=norm($('reftagfilter')?.value||'');const arr=state.nodes.filter(n=>(!state.visible||state.visible.has(n.id))&&(!tf||(n.tags||[]).some(t=>norm(t).includes(tf))));$('refresults').innerHTML=arr.slice(0,80).map(n=>'<div class="refrow" data-node="'+n.id+'"><b>'+(n.star?'★ ':'')+esc(n.id)+'</b> '+esc(n.title)+'<div class="refsmall">'+esc(n.source||n.specialization||'')+' · Tier '+n.tier+'</div></div>').join('')+(arr.length>80?'<div class="refsmall">Mostrando 80 de '+arr.length+' nodos. Refina la búsqueda.</div>':'');
+$('refresults').querySelectorAll('[data-node]').forEach(el=>el.addEventListener('click',()=>select(el.dataset.node)))}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nexuses(){const ns=state.nodes.filter(n=>!state.visible||state.visible.has(n.id)),out=[];for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){const a=ns[i],b=ns[j];if($('refedge').value==='source'){if(a.source&&a.source===b.source)out.push({a,b,label:'same-source'})}else{const ka=new Set(norm(a.keywords+';'+a.specialization).split(/[;,\s]+/).filter(x=>x.length>2));const shared=norm(b.keywords+';'+b.specialization).split(/[;,\s]+/).filter(x=>x.length>2&&ka.has(x));if(shared.length)out.push({a,b,label:[...new Set(shared)].slice(0,3).join(', ')})}}return out}
+function coords(ns){const w=canvas.clientWidth,h=canvas.clientHeight,cx=w/2,cy=h/2,R=Math.max(30,Math.min(w,h)*.39),mode=$('refprojection').value;return ns.map((n,i)=>{const hash=[...n.id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),angle=2*Math.PI*i/Math.max(1,ns.length)+(hash%19)*.012;let x,y;if(mode==='1d'){x=30+(w-60)*i/Math.max(1,ns.length-1);y=cy+(hash%11-5)*3}else if(mode==='radial'){const degree=state.edges.filter(e=>e.to===n.id).length;x=cx+Math.cos(angle)*R*(1-degree*.025);y=cy+Math.sin(angle)*R*(1-degree*.025)}else{const z=mode==='4d'?Math.sin(angle*2+hash%7):mode==='3d'?Math.sin(angle*3):0;const r=R*(.55+.4*((hash%997)/997));x=cx+Math.cos(angle+z*.3)*r;y=cy+Math.sin(angle+z*.3)*r*(.72+z*.12)}return{n,x,y}})}
+let points=[];
+function resize(){const dpr=window.devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;canvas.width=Math.max(1,w*dpr);canvas.height=Math.max(1,h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function draw(){if(!$('refsys').classList.contains('open'))return;const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);const ns=state.nodes.filter(n=>!state.visible||state.visible.has(n.id));points=coords(ns);const map=new Map(points.map(p=>[p.n.id,p]));ctx.lineWidth=1;
+for(const e of nexuses()){const a=map.get(e.a.id),b=map.get(e.b.id);if(!a||!b)continue;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle='#58718d';ctx.globalAlpha=.3;ctx.stroke();ctx.globalAlpha=1}
+const degree=id=>state.edges.filter(e=>e.to===id).length;
+for(const p of points){const n=p.n,sel=n.id===state.selected,deg=degree(n.id),r=sel?9:5+Math.min(7,deg);ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fillStyle=n.kind==='root'?'#38bdf8':'#fbbf24';ctx.fill();if(n.star){ctx.strokeStyle='#facc15';ctx.lineWidth=2;ctx.stroke()}if(sel){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}ctx.fillStyle='#dbeafe';ctx.font='10px system-ui';ctx.fillText(n.id,p.x+8,p.y-7)}}
+function tagList(n){if(!Array.isArray(n.tags))n.tags=[];return n.tags}
+function persistGraph(){try{localStorage.setItem('mod360-refgraph-v1.4',JSON.stringify({nodes:state.nodes,edges:state.edges}))}catch(e){$('refgate').textContent='No se pudo guardar localmente: '+e.message}}
+function select(id){
+ if($('refparent')&&[...$('refparent').options].some(o=>o.value===id))$('refparent').value=id;
+ const n=state.nodes.find(x=>x.id===id);if(!n)return;state.selected=id;tagList(n);
+ const kws=String(n.keywords||'').split(/[;,|]/).map(x=>x.trim()).filter(Boolean);
+ $('refselected').innerHTML='<b>'+(n.star?'★ ':'')+esc(n.id)+' · '+esc(n.title)+'</b><div class="refsmall">'+esc(n.source||'')+' · '+esc(n.type||n.resource_type||'')+' · Tier '+n.tier+' · '+esc(n.status||'sin estado')+'</div><p>'+esc(n.summary||n.scope_summary||'')+'</p><p><b>Especialización / keywords:</b> '+esc(n.specialization||n.keywords||'')+'</p><p><a target="_blank" rel="noopener" href="'+esc(n.url)+'">Abrir fuente canónica ↗</a></p><div><b>Etiquetas semánticas</b><div id="reftagchips">'+tagList(n).map((t,i)=>'<span class="tagchip">#'+esc(t)+' <button data-rmtag="'+i+'" title="Quitar etiqueta">×</button></span>').join('')+'</div><div class="tagtools"><input id="reftaginput" placeholder="Nueva etiqueta (ej. WHEEL_SIEVE)"><button id="reftagadd">Agregar</button></div><div class="refsmall">Keywords detectadas: '+kws.map((k,i)=>'<button data-keytag="'+i+'">'+esc(k)+' + etiqueta</button>').join(' ')+'</div><button id="refconvertall">Convertir todas las keywords en etiquetas</button></div><p><button id="refstar">'+(n.star?'Quitar ★':'Marcar ★ canónico')+'</button></p>';
+ $('refselected').querySelectorAll('[data-rmtag]').forEach(b=>b.onclick=()=>{n.tags.splice(Number(b.dataset.rmtag),1);persistGraph();select(id);renderResults();draw()});
+ $('refselected').querySelectorAll('[data-keytag]').forEach(b=>b.onclick=()=>{addTag(n,kws[Number(b.dataset.keytag)]);select(id);renderResults();draw()});
+ $('reftagadd').onclick=()=>{addTag(n,$('reftaginput').value);select(id);renderResults();draw()};
+ $('reftaginput').onkeydown=e=>{if(e.key==='Enter')$('reftagadd').click()};
+ $('refconvertall').onclick=()=>{kws.forEach(k=>addTag(n,k));persistGraph();select(id);renderResults();draw()};
+ $('refstar').onclick=()=>{n.star=!n.star;persistGraph();select(id);renderResults();draw()};
+ $('refdocurl').value=n.url||'';$('refdoctitle').value=n.title||'';$('refdocterms').value=n.keywords||'';renderResults();draw()
+}
+function addTag(n,value){const tag=String(value||'').trim().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'');if(!tag)return;if(!Array.isArray(n.tags))n.tags=[];if(!n.tags.includes(tag))n.tags.push(tag);persistGraph()}
+
+canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,d=1e9;for(const p of points){const z=(p.x-x)**2+(p.y-y)**2;if(z<d){d=z;best=p}}if(best&&d<500)select(best.n.id)});
+$('refsearch').onclick=search;$('refquery').addEventListener('keydown',e=>{if(e.key==='Enter')search()});$('refreset').onclick=()=>{$('refquery').value='';state.visible=null;state.highlight=null;renderResults();draw();$('refsearchinfo').textContent='Catálogo completo visible.'};$('refprojection').onchange=draw;$('refedge').onchange=draw;$('reftagfilter').addEventListener('input',()=>{renderResults();draw()});
+$('refengine').onchange=()=>{};
+$('refpeaks').onclick=()=>{const counts=state.nodes.map(n=>({n,c:state.edges.filter(e=>e.to===n.id&&e.verified).length})).sort((a,b)=>b.c-a.c);state.highlight=new Set(counts.filter(x=>x.c===counts[0]?.c&&x.c>0).map(x=>x.n.id));$('refsearchinfo').textContent='Picos: '+(state.highlight.size?[...state.highlight].join(', '):'sin aristas documentales verificadas');draw()};
+$('refvalleys').onclick=()=>{const counts=state.nodes.map(n=>({n,c:state.edges.filter(e=>e.to===n.id&&e.verified).length}));const min=Math.min(...counts.map(x=>x.c));state.highlight=new Set(counts.filter(x=>x.c===min).map(x=>x.n.id));$('refsearchinfo').textContent='Valles con frecuencia mínima '+min+': '+[...state.highlight].slice(0,20).map(x=>x).join(', ');draw()};
+$('refmode').onchange=()=>{const m=$('refmode').value;$('refsearchinfo').textContent=m==='web'?'La búsqueda web abrirá una consulta externa; inspección manual requerida.':''};
+
+$('refingest').onclick=()=>{const url=$('refdocurl').value.trim(),title=$('refdoctitle').value.trim(),evidence=$('refevidence').value.trim(),parent=state.nodes.find(n=>n.id===state.selected);if(!parent||!url||!title){$('refgate').textContent='Bloqueado: selecciona un nodo e introduce URL y título.';return}const tier=(parent.tier||0)+1;if(tier>3){$('refgate').textContent='Bloqueado: profundidad máxima Tier 3 alcanzada.';return}const status=$('refstatus').value;if(!/^https?:\/\//i.test(url)){$('refgate').textContent='Bloqueado: URL canónica inválida.';return}if(['LINK_VERIFIED','CONTENT_RETRIEVED','CONTENT_REVIEWED'].includes(status)&&!/^https?:\/\//i.test(evidence)){$('refgate').textContent='Bloqueado: para marcar enlace verificado debes aportar la URL de evidencia inspeccionada.';return}const id='DOC-'+String(state.nodes.filter(n=>n.kind==='document').length+1).padStart(4,'0');const node={id,title,url,kind:'document',tier,source:'Manual ingestion',type:'document',summary:'Documento incorporado manualmente; requiere revisión de contenido.',keywords:$('refdocterms').value,status,star:false,parent:state.selected,evidence_url:evidence};state.nodes.push(node);node.tags=[];if(['LINK_VERIFIED','CONTENT_RETRIEVED','CONTENT_REVIEWED'].includes(status))state.edges.push({from:state.selected,to:id,type:'DOCUMENT_LINK',verified:true,evidence_url:evidence});else state.edges.push({from:state.selected,to:id,type:'CANDIDATE_LINK',verified:false});state.selected=id;persistGraph();renderResults();select(id);$('refgate').textContent='Nodo '+id+' creado en Tier '+tier+'. Los niveles de verificación requieren evidencia explícita.'};
+$('refexport').onclick=()=>{const blob=new Blob([JSON.stringify({schema:'MOD360-REFGRAPH-1.0',exported_at:new Date().toISOString(),nodes:state.nodes,edges:state.edges},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mod360-reference-graph.json';a.click();URL.revokeObjectURL(a.href)};
+$('refimport').onclick=()=>$('reffile').click();$('reffile').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.schema!=='MOD360-REFGRAPH-1.0'||!Array.isArray(d.nodes)||!Array.isArray(d.edges)||!ROOTS.every(r=>d.nodes.some(n=>n.id===r.id)))throw Error('Esquema o raíces incompatibles');state.nodes=d.nodes;state.edges=d.edges;state.nodes.forEach(n=>{if(!Array.isArray(n.tags))n.tags=[]});state.selected=null;persistGraph();state.visible=null;renderResults();draw();$('refgate').textContent='Manifiesto importado; raíces originales presentes.'}catch(err){$('refgate').textContent='Importación bloqueada: '+err.message}};
+try{const saved=JSON.parse(localStorage.getItem('mod360-refgraph-v1.4')||'null');if(saved&&Array.isArray(saved.nodes)&&Array.isArray(saved.edges)&&ROOTS.every(r=>saved.nodes.some(n=>n.id===r.id))){state.nodes=saved.nodes;state.edges=saved.edges;state.nodes.forEach(n=>{if(!Array.isArray(n.tags))n.tags=[]})}}catch(e){}
+window.addEventListener('resize',resize);renderResults();$('refsearchinfo').textContent='30 raíces cargadas. Usa el buscador o selecciona nodos.';
+window.__MOD360_REFS_INIT=true;
+})();
+</script>
+
+<div class="m360-modal" id="m360HelpDialog" role="dialog" aria-modal="true" aria-labelledby="m360HelpTitle" aria-hidden="true"><section class="m360-card">
+<button class="m360-close" data-m360-close="m360HelpDialog">Cerrar ✕</button><h2 id="m360HelpTitle">MOD360 · Ayuda y controles</h2>
+<div class="m360-grid">
+<div class="m360-tile"><b>Estudio MOD360</b><ul><li>Arrastrar: rotar.</li><li>Rueda o pellizco: zoom.</li><li>Seleccionar un punto: inspeccionar primo y relaciones.</li><li>Tecla H: ocultar/restaurar paneles.</li></ul></div>
+<div class="m360-tile"><b>Referencias</b><ul><li>Buscar/filtrar: catálogo, búsqueda booleana o API externa.</li><li>Recuperar resultados reales: consulta adaptador documental.</li><li>Selecciona un nodo padre para expandir hasta Tier 3.</li><li>DISCOVERED no significa contenido ni cita verificados.</li><li>Exporta JSON para conservar el grafo local.</li></ul></div>
+<div class="m360-tile"><b>Controles directos de GitHub</b><ul><li><a href="https://github.com/jlgutierrezp-Os/chronorift-playable" target="_blank" rel="noopener">Repositorio</a></li><li><a href="https://github.com/jlgutierrezp-Os/chronorift-playable/issues" target="_blank" rel="noopener">Issues: bugs y mejoras</a></li><li><a href="https://github.com/jlgutierrezp-Os/chronorift-playable/pulls" target="_blank" rel="noopener">Pull requests</a></li><li><a href="https://github.com/jlgutierrezp-Os/chronorift-playable/actions" target="_blank" rel="noopener">Actions / validaciones</a></li><li><a href="https://github.com/jlgutierrezp-Os/chronorift-playable/commits/main" target="_blank" rel="noopener">Historial de cambios</a></li></ul></div>
+<div class="m360-tile"><b>Solicitar ayuda</b><p>Captura la pantalla, señala el área y prepara un Issue con versión y posición.</p><button id="m360OpenFeedback">Enviar comentario / reportar</button></div></div>
+<div class="m360-actions"><button data-m360-close="m360HelpDialog">Listo</button></div></section></div>
+<div class="m360-tile"><b>Descubrimiento documental avanzado</b><p>Combina consulta booleana reproducible, búsqueda semántica, citation chaining bidireccional, extracción estructurada y control de procedencia. Consulta el benchmark y la ruta de integración.</p><a href="https://github.com/jlgutierrezp-Os/chronorift-playable/blob/main/projects/numeric-visualizations/mod360-spiral-3d/RESEARCH_DISCOVERY_BENCHMARK.md" target="_blank" rel="noopener">Benchmark y mejoras recomendadas ↗</a></div>
+<div class="m360-modal" id="m360VersionDialog" role="dialog" aria-modal="true" aria-labelledby="m360VersionTitle" aria-hidden="true"><section class="m360-card">
+<button class="m360-close" data-m360-close="m360VersionDialog">Cerrar ✕</button><h2 id="m360VersionTitle">MOD360 · Versión y revisión</h2>
+<div class="m360-tile"><b>Versión instalada: v1.5</b><p>Identificador: MOD360-CP015 · artefacto HTML independiente.</p><p>Revisión exacta: <a href="https://github.com/jlgutierrezp-Os/chronorift-playable/commits/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html" target="_blank" rel="noopener">historial de commits del artefacto</a> · SHA y blob consultables en GitHub.</p></div>
+<h3>Historial</h3><ul>
+<li><a href="https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html" target="_blank">Ejecutar v1.5</a> — actual.</li>
+<li><a href="https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.1.html" target="_blank">Ejecutar v1.4.1</a> — corrección intermedia preservada.</li>
+   <li><a href="https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html" target="_blank">Ejecutar v1.4</a>.</li>
+<li><a href="https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html" target="_blank">Ejecutar v1.3</a>.</li>
+<li><a href="https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html" target="_blank">Ejecutar v1.2</a>.</li>
+<li><a href="https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html" target="_blank">Ejecutar v1.1</a>.</li>
+<li><a href="https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html" target="_blank">Ejecutar v1.0 original</a>.</li></ul>
+<p><a href="https://github.com/jlgutierrezp-Os/chronorift-playable/blob/main/projects/numeric-visualizations/mod360-spiral-3d/CHANGELOG.md" target="_blank">CHANGELOG</a> · <a href="https://github.com/jlgutierrezp-Os/chronorift-playable/commits/main/projects/numeric-visualizations/mod360-spiral-3d/" target="_blank">Revisiones del módulo</a> · <a href="https://github.com/jlgutierrezp-Os/chronorift-playable/blob/main/projects/numeric-visualizations/mod360-spiral-3d/README.md" target="_blank">Manual</a>.</p>
+<div class="m360-actions"><button data-m360-close="m360VersionDialog">Cerrar</button></div></section></div>
+<div class="m360-modal" id="m360FeedbackDialog" role="dialog" aria-modal="true" aria-labelledby="m360FeedbackTitle" aria-hidden="true"><section class="m360-card">
+<button class="m360-close" data-m360-close="m360FeedbackDialog">Cerrar ✕</button><h2 id="m360FeedbackTitle">Feedback visual · MOD360</h2>
+<p>Captura pantalla o carga una imagen. Arrastra para marcar el área afectada.</p>
+<div class="m360-actions" style="justify-content:flex-start"><button id="m360Capture">Capturar pantalla / pestaña</button><label>Cargar captura <input id="m360ImageFile" type="file" accept="image/*"></label></div>
+<canvas id="m360Shot" width="900" height="500"></canvas><p class="m360-note" id="m360ShotStatus">Sin captura. Usa el botón de captura o carga una imagen.</p>
+<p class="m360-note" id="m360IssueFallback" hidden>Si el navegador bloqueó la ventana emergente, <a id="m360IssueLink" target="_blank" rel="noopener">abre aquí el formulario de GitHub</a>.</p>
+<label>Tipo</label><select id="m360FeedbackType"><option value="bug">Bug / error</option><option value="improvement">Mejora próxima versión</option><option value="ux">Usabilidad / callejón sin salida</option><option value="content">Corrección documental o matemática</option></select>
+<label>Descripción y pasos para reproducir</label><textarea id="m360FeedbackMessage" placeholder="Qué esperabas, qué ocurrió y cómo reproducirlo…"></textarea>
+<p class="m360-note">Se descargará el PNG anotado y se abrirá GitHub con el reporte prellenado. Inicia sesión y adjunta el PNG antes de publicar; no se expone un token de GitHub en el navegador.</p>
+<div class="m360-actions"><button id="m360PrepareIssue">Preparar reporte en GitHub</button><button data-m360-close="m360FeedbackDialog">Cancelar</button></div></section></div>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),open=id=>{const e=$(id);if(e){e.classList.add('open');e.setAttribute('aria-hidden','false')}},close=id=>{const e=$(id);if(e){e.classList.remove('open');e.setAttribute('aria-hidden','true')}};
+$('mod360Help')?.addEventListener('click',()=>open('m360HelpDialog'));$('mod360Version')?.addEventListener('click',()=>open('m360VersionDialog'));
+document.querySelectorAll('[data-m360-close]').forEach(b=>b.addEventListener('click',()=>close(b.dataset.m360Close)));
+document.querySelectorAll('.m360-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)close(m.id)}));
+$('m360OpenFeedback')?.addEventListener('click',()=>{close('m360HelpDialog');open('m360FeedbackDialog')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.m360-modal.open').forEach(m=>close(m.id))});
+const nav=$('refnav'),panel=$('refsys');if(nav&&panel)nav.addEventListener('click',()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');if(!window.__MOD360_REFS_INIT&&$('reflivestatus'))$('reflivestatus').textContent='Panel abierto en modo de recuperación; la inicialización no terminó. Usa Ayuda o reporta el problema.'});
+window.addEventListener('error',e=>{if(panel?.classList.contains('open')&&$('reflivestatus'))$('reflivestatus').textContent='Error de inicialización: '+e.message+'. El panel permanece abierto para evitar un callejón sin salida.'});
+const c=$('m360Shot'),ctx=c.getContext('2d');let ready=false,drag=null,rect=null;
+function paint(){if(!ready)return;const im=window.__m360Image;ctx.clearRect(0,0,c.width,c.height);const s=Math.min(c.width/im.width,c.height/im.height),w=im.width*s,h=im.height*s,x=(c.width-w)/2,y=(c.height-h)/2;ctx.drawImage(im,x,y,w,h);if(rect){ctx.save();ctx.strokeStyle='#fb7185';ctx.lineWidth=4;ctx.setLineDash([8,5]);ctx.strokeRect(rect.x,rect.y,rect.w,rect.h);ctx.setLineDash([]);ctx.fillStyle='#fb7185';ctx.beginPath();ctx.arc(rect.x+rect.w/2,rect.y+rect.h/2,14,0,Math.PI*2);ctx.fill();ctx.fillStyle='white';ctx.font='bold 16px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('1',rect.x+rect.w/2,rect.y+rect.h/2);ctx.restore()}}
+async function loadBlob(blob){const u=URL.createObjectURL(blob);try{const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});window.__m360Image=im;c.width=Math.min(1600,im.naturalWidth);c.height=Math.max(1,Math.round(c.width*im.naturalHeight/im.naturalWidth));ready=true;rect=null;paint();$('m360ShotStatus').textContent='Captura cargada '+im.naturalWidth+'×'+im.naturalHeight+'. Arrastra sobre el área que deseas señalar.'}finally{URL.revokeObjectURL(u)}}
+$('m360Capture')?.addEventListener('click',async()=>{let stream;try{if(!navigator.mediaDevices?.getDisplayMedia)throw Error('Este navegador no ofrece captura de pantalla; carga una imagen.');stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});const v=document.createElement('video');v.srcObject=stream;v.muted=true;await v.play();await new Promise(r=>requestAnimationFrame(r));const shot=document.createElement('canvas');shot.width=v.videoWidth||1280;shot.height=v.videoHeight||720;shot.getContext('2d').drawImage(v,0,0,shot.width,shot.height);const blob=await new Promise(r=>shot.toBlob(r,'image/png'));if(!blob)throw Error('No se pudo crear el PNG');await loadBlob(blob)}catch(e){$('m360ShotStatus').textContent='Captura no disponible: '+e.message+'. Puedes cargar una imagen.'}finally{stream?.getTracks().forEach(t=>t.stop())}});
+$('m360ImageFile')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(f)loadBlob(f).catch(err=>$('m360ShotStatus').textContent='Error de imagen: '+err.message)});
+c.addEventListener('pointerdown',e=>{if(!ready)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/r.width,y=(e.clientY-r.top)*c.height/r.height;drag={x,y};rect={x,y,w:0,h:0};c.setPointerCapture(e.pointerId);paint()});
+c.addEventListener('pointermove',e=>{if(!drag)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/r.width,y=(e.clientY-r.top)*c.height/r.height;rect={x:Math.min(x,drag.x),y:Math.min(y,drag.y),w:Math.abs(x-drag.x),h:Math.abs(y-drag.y)};paint()});
+c.addEventListener('pointerup',()=>{if(!drag)return;drag=null;if(rect.w<8||rect.h<8)rect=null;paint();$('m360ShotStatus').textContent=rect?'Área marcada con el indicador 1.':'Captura lista; no se seleccionó área.'});
+function save(){return new Promise(ok=>c.toBlob(b=>{if(!b)return ok(false);const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='MOD360-feedback-v1.5.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);ok(true)},'image/png'))}
+$('m360PrepareIssue')?.addEventListener('click',async()=>{const msg=$('m360FeedbackMessage').value.trim();if(!msg){$('m360FeedbackMessage').focus();return}if(!ready){$('m360ShotStatus').textContent='Primero captura pantalla o carga una imagen.';return}if(!await save())return;const area=rect?{x:Math.round(rect.x/c.width*1000)/10,y:Math.round(rect.y/c.height*1000)/10,w:Math.round(rect.w/c.width*1000)/10,h:Math.round(rect.h/c.height*1000)/10}:null;const body=['## MOD360 feedback','- Tipo: '+$('m360FeedbackType').value,'- Versión: v1.5 / MOD360-CP015','- Página: '+location.href,'- Viewport: '+innerWidth+'×'+innerHeight,'- Área señalada (%): '+(area?JSON.stringify(area):'No seleccionada'),'- Adjuntar el PNG descargado: MOD360-feedback-v1.5.png','','### Descripción',msg,'','### Pasos para reproducir','[Completar]','','### Resultado esperado','[Completar]'].join('\n');const title='[MOD360]['+$('m360FeedbackType').value+'] '+msg.slice(0,90);const issueUrl='https://github.com/jlgutierrezp-Os/chronorift-playable/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);const issueWindow=window.open(issueUrl,'_blank','noopener');if(!issueWindow){$('m360IssueLink').href=issueUrl;$('m360IssueFallback').hidden=false}$('m360ShotStatus').textContent='PNG descargado. Adjunta el archivo al Issue de GitHub antes de publicarlo.'});
+})();
+</script>
+</body>
+</html>

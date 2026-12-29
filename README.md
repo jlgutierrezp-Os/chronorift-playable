@@ -19,15 +19,23 @@ MOD360 es el sistema principal de visualización numérica. El estudio de primos
 
 **Abrir la aplicación (no el código fuente):**
 
-- **[EJECUTAR MOD360 v1.4 — inspector semántico]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html )** — versión más reciente.
-- [Ejecutar MOD360 v1.3]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html ) — búsqueda documental multi-proveedor.
-- [Ejecutar MOD360 v1.2]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html ).
-- [Ejecutar MOD360 v1.1]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html ) — prototipo de navegador documental.
-- [Ejecutar MOD360 v1.0]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html ) — visualizador original preservado.
+<!-- MOD360_AUTO_VERSIONS_START -->
+**Última versión: [Ejecutar MOD360 v1.5](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html)**
+
+| Versión | Abrir aplicación |
+|---|---|
+| v1.5 | [Ejecutar v1.5](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html) |
+| v1.4.1 | [Ejecutar v1.4.1](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.1.html) |
+| v1.4 | [Ejecutar v1.4](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html) |
+| v1.3 | [Ejecutar v1.3](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html) |
+| v1.2 | [Ejecutar v1.2](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html) |
+| v1.1 | [Ejecutar v1.1](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html) |
+| v1.0 | [Ejecutar v1.0](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html) |
+<!-- MOD360_AUTO_VERSIONS_END -->
 
 **Historial y documentación:** [Índice de versiones MOD360](projects/numeric-visualizations/README.md) · [Manual del sistema](projects/numeric-visualizations/mod360-spiral-3d/README.md).
 
-Las direcciones anteriores son enlaces de ejecución de GitHub Pages, no enlaces a blobs, RAW ni archivos de código. La versión v1.4 ya está integrada en `main`; la disponibilidad efectiva de Pages debe confirmarse mediante apertura en navegador. Las versiones anteriores se conservan como archivos independientes.
+Las direcciones anteriores son enlaces de ejecución de GitHub Pages, no enlaces a blobs, RAW ni archivos de código. La versión v1.5 se prepara en una rama de cambios; su disponibilidad efectiva en Pages debe confirmarse mediante apertura real en navegador. Las versiones anteriores se conservan como archivos independientes.
 
 ## Estructura y límites entre proyectos
 
