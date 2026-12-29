@@ -1,5 +1,17 @@
 # Changelog — Infinity Void Prime
 
+## v0.6 — Surface Drift Combat
+
+- Preserved v0.5 unchanged as a historical playable build.
+- Surface navigation uses an angular coordinate around the tunnel circumference plus an axial lane coordinate; direct finger drag steers both.
+- Added a variable rotational drift load. The tunnel's rotation pushes the pilot around the surface; the player must counter-steer to hold a line or anticipate a turn.
+- Separated manual acceleration (held ACCEL / Shift) from the temporary TURBO pickup.
+- Pickup silhouettes are distinct: weapon upgrade, launcher (PRIME MISSILE with three charges per pickup), shield charge and temporary turbo.
+- World progress is correctly normalized to 0–100% over each 240-unit stage. Enemy collision removes 0.6% in world one; hostile projectile damage removes 0.2%. Later worlds scale penalties moderately.
+- Tunnel rings scroll toward the player with distance, improving optical flow and depth perception.
+- Mobile remains direct touch-drag on the playfield; FIRE is held to shoot and SHIELD appears only while charges remain.
+- Inline JavaScript syntax validation passed. Real-device mobile/WebGL smoke testing remains outstanding.
+
 ## v0.2 — WebGL 3D tunnel shooter
 - Nueva versión independiente: el juego abandona la representación Canvas 2D en perspectiva y utiliza geometría WebGL tridimensional real.
 - Túnel cilíndrico con anillos, segmentos longitudinales, profundidad y perspectiva de cámara.

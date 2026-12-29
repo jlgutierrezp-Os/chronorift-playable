@@ -1,8 +1,21 @@
 # Infinity Void Prime
 
-**Versión actual:** v0.5 · **Estado:** arcade WebGL 3D de combate sobre superficie curva; nueva versión en validación.
+**Versión actual:** v0.6 · **Estado:** arcade WebGL 3D de combate y pilotaje sobre superficie curva con deriva rotacional.
 
-**[▶ JUGAR INFINITY VOID PRIME v0.5 — SURFACE COMBAT](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.5.html)**
+**[▶ JUGAR INFINITY VOID PRIME v0.6 — SURFACE DRIFT COMBAT](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.html)**
+
+[Versión anterior v0.5 — Surface Combat](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.5.html)
+
+### v0.6 — Surface Drift Combat
+- El piloto se desliza sobre la pared interior del túnel: coordenada angular alrededor de la circunferencia y coordenada axial para cambiar de carril.
+- Deriva rotacional variable del túnel; la inercia desplaza al piloto y el usuario debe corregirla arrastrando el dedo.
+- ACCEL es aceleración manual mantenida; TURBO es un módulo distinto que concede velocidad temporal.
+- Cuatro pickups se distinguen por geometría y color: ARMA (cambia mejora), LANZADORA (activa PRIME MISSILE y añade cargas), ESCUDO (carga defensiva contextual) y TURBO (aceleración temporal).
+- El HUD muestra porcentaje real de la etapa de 0 a 100% por cada tramo de 240 unidades; no se reinicia al 200% por un error de escala.
+- En el mundo 1, impactos enemigos reducen el avance de forma pequeña (0,6% por colisión y 0,2% por proyectil); en mundos posteriores la penalización aumenta moderadamente.
+- El túnel se desplaza hacia el jugador mediante avance de anillos, reforzando sensación de velocidad y profundidad.
+
+**Controles v0.6:** móvil: arrastra el dedo sobre el área de juego para orbitar y cambiar de carril, corrigiendo la deriva; FIRE dispara; ACCEL acelera mientras se mantiene; SHIELD aparece solo con cargas. Escritorio: WASD/flechas, espacio, Shift, P y 1–5.
 
 [v0.4 — Túnel 3D arcade](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.4.html)
 
