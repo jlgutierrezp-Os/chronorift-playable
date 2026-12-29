@@ -1,75 +1,68 @@
-# MOD360 · Navegador topológico documental — v1.1
+# MOD360 — Sistema de estudio de primos y referencias v1.2
 
-**Proyecto principal de visualización numérica y exploración documental.** Es independiente de ChronoRift y no forma parte del runtime del juego.
+**Aplicación principal de la carpeta.** La interpretación correcta es una ampliación del HTML original: el estudio de primos permanece como modo principal y el navegador topológico documental se incorpora como modo alternativo dentro del submenú **Referencias**.
 
-## Accesos oficiales
+## Abrir
 
-- **Ejecutar:** [GitHub Pages — MOD360 documental v1.1](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html)
-- **Editar/revisar:** [HTML fuente v1.1](Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html)
-- **RAW:** [HTML RAW v1.1](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html)
-- **Versión gráfica preservada:** [MOD360 espiral 3D v1.0](Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
+- **Ejecutar:** [GitHub Pages — MOD360 v1.2](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html)
+- **Fuente editable:** [HTML v1.2](Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html)
+- **RAW:** [HTML RAW v1.2](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html)
 
-El enlace **Ejecutar** abre GitHub Pages; **Editar/revisar** abre el fuente versionado; **RAW** entrega el HTML fuente.
+## Arquitectura de interfaz
 
-## Funciones v1.1
+```
+MOD360
+├── Estudio de primos [modo principal, preservado]
+│   ├── Rueda MOD360 / espiral 3D
+│   ├── Selector y relaciones de primos
+│   ├── Matriz
+│   ├── Análisis
+│   └── Validación CP16
+└── Referencias [submenú añadido]
+    ├── Catálogo de referencias del repositorio
+    ├── Grafo topológico documental seleccionable
+    ├── Búsqueda local de catálogo
+    ├── Búsqueda booleana restringida por dominios derivados
+    ├── Búsqueda web alternativa (Google/Bing)
+    ├── Inspección e ingesta manual
+    ├── Detección de concentraciones, picos y valles
+    └── Exportación/importación JSON
+```
 
-1. **Navegación:** proyecciones 1D, 2D, 3D y 4D proyectada, además de una vista topológica. La vista 3D/4D es una proyección 2D calculada en Canvas; no utiliza WebGL.
-2. **Universo raíz:** integra como Tier 0 las 30 referencias del catálogo `research/references/prime_number_theory_references.csv`. Sus IDs, títulos y URLs se mantienen como registros raíz; el CSV original no se modifica.
-3. **Búsqueda de catálogo:** valida que cada token exista en el catálogo, deriva los dominios de los registros coincidentes y genera una consulta booleana AND/OR.
-4. **Búsqueda web alternativa:** abre Google o Bing con consulta restringida o exploratoria. No scrapea, descarga ni verifica resultados automáticamente.
-5. **Nodos y nexos:** cada documento ingresado registra URL, título, especialización, keywords, tipo, Tier, estado y padre. Las aristas documentales requieren evidencia explícita. Nexos conceptuales por coincidencia de keywords no se convierten en `DOCUMENT_LINK`.
-6. **Calidad e ingesta:** estados `UNVERIFIED`, `LINK_VERIFIED`, `CONTENT_RETRIEVED`, `CONTENT_REVIEWED` y `BLOCKED`. La interfaz impide registrar un enlace verificado sin URL de evidencia.
-7. **Atractores:** presenta frecuencia de enlaces entrantes, candidatos a atractor, picos y valles. Las métricas documentales usan solo aristas explícitas verificadas.
-8. **Persistencia:** exporta e importa un manifiesto JSON local. No hay backend ni almacenamiento remoto automático.
+## Funciones del modo Referencias
 
-## Modelo documental
+- Los 30 registros del CSV original se integran como nodos raíz Tier 0. El CSV no se modifica.
+- Los nodos se seleccionan desde el mapa o desde el listado; el panel muestra título, fuente, tipo, resumen, keywords y URL canónica.
+- Las proyecciones disponibles son 1D, 2D, 3D proyectada, 4D proyectada y radial.
+- Los nexos visuales por keywords compartidas o fuente común son **relaciones exploratorias**, no citas ni hipervínculos certificados.
+- La búsqueda de catálogo aplica coincidencia local. La búsqueda booleana construye dominios desde los registros coincidentes y abre el buscador seleccionado. La búsqueda web alternativa abre Google o Bing con los términos del usuario.
+- La ingesta de documentos es manual. Los estados no se elevan automáticamente por aparecer en resultados de búsqueda.
+- El manifiesto JSON conserva nodos, aristas y metadatos de sesión. Exportar checkpoints regularmente.
 
-- Tier 0: 30 raíces preexistentes del catálogo.
-- Tier 1–3: documentos derivados de un padre explícito; no se permite superar profundidad 3.
-- `DOCUMENT_LINK`: arista documental respaldada por URL de evidencia.
-- Nexos conceptuales: relaciones exploratorias separadas; no acreditan citas ni hipervínculos.
-- `A_roots`: raíces distintas con ruta documental verificada al documento.
-- `A_docs`: documentos independientes con enlaces documentales verificados al destino.
-- Un nodo solo es candidato a atractor con convergencia suficiente; la clasificación fuerte requiere revisión del contenido y evidencia.
+## Límites epistemológicos y técnicos
 
-La implementación inicial usa un grafo dirigido de relaciones explícitas y una proyección geométrica determinista. No afirma extraer enlaces automáticamente ni calcular centralidad científica a partir de snippets.
+- No hay crawler, scraping ni descarga automática.
+- Un enlace documental solo debe marcarse verificado tras inspección del enlace y evidencia correspondiente. La proximidad por keywords no es evidencia.
+- Las vistas 3D/4D son proyecciones geométricas 2D, no espacios físicos 3D/4D ni WebGL.
+- Los indicadores de atractores se basan en relaciones registradas; no equivalen a centralidad científica ni demuestran causalidad.
+- La búsqueda booleana es una estrategia de recuperación, no una garantía de relevancia.
+- La ingesta actual crea nodos derivados del nodo seleccionado; la validación profunda de contenido y deduplicación por hash quedan para una iteración posterior.
 
-## Operación recomendada
+## Artefactos preservados
 
-1. Selecciona una raíz del catálogo.
-2. Ejecuta búsqueda de catálogo para términos autorizados o búsqueda web alternativa.
-3. Inspecciona manualmente el resultado y registra su URL canónica, título y especialización.
-4. Introduce la URL de evidencia donde se observó el hipervínculo.
-5. Avanza el estado solo cuando la inspección correspondiente esté completada.
-6. Ingresa el documento y comprueba el nuevo nodo/arista en el grafo.
-7. Revisa atractores, picos, valles y gaps; exporta el manifiesto JSON como checkpoint.
-8. Reimporta el manifiesto para continuar la sesión.
+- [HTML original v1.0](Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html) — base gráfica original.
+- [Prototipo documental v1.1](Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html) — se conserva como artefacto documental, no como aplicación principal.
+- [Catálogo raíz CSV](../../../research/references/prime_number_theory_references.csv) — 30 referencias originales, sin modificación.
+- [Estrategia booleana documentada](../../../research/BOOLEAN_QUERY_STRATEGY.md).
 
-## Contratos de investigación
+## Historial
 
-- [Contrato documental CP-MOD360](../../../research/CP-MOD360-RESEARCH-01.md)
-- [Estrategia booleana derivada del catálogo](../../../research/BOOLEAN_QUERY_STRATEGY.md)
-- [Catálogo original de 30 referencias](../../../research/references/prime_number_theory_references.csv)
-- [Auditoría Wolfram de rueda MOD360](../../../research/tools/wolfram/CP_MOD360_WHEEL_AUDIT.wl)
-
-## Limitaciones conocidas de v1.1
-
-- La búsqueda externa depende del navegador y de inspección humana; no certifica páginas ni descarga documentos.
-- Los documentos nuevos se añaden manualmente; no hay crawler.
-- Los nexos por keywords son exploratorios, no prueba documental.
-- La vista 4D codifica una dimensión adicional en la proyección; no representa un espacio 4D literal.
-- El almacenamiento es mediante exportación/importación JSON. Descarga un checkpoint después de cada lote validado.
-- Los recuentos de atractores se limitan a aristas verificadas registradas en el manifiesto. No se infieren citas no observadas.
-
-## Historial de versiones
-
-| Versión | Estado | Cambios |
+| Versión | Estado | Alcance |
 |---|---|---|
-| v1.1 | Nueva versión activa | Navegador documental topológico, proyecciones 1D–4D, búsqueda booleana, inspección/ingesta, manifiesto JSON, análisis de convergencia y gaps. |
-| v1.0 | Preservada | Rueda MOD360 en espiral 3D, matriz, selector de primos, grupos y validación CP16. |
+| v1.2 | Activa | HTML original ampliado; submenú Referencias; topología documental integrada. |
+| v1.1 | Prototipo documental | Visualizador documental separado; se conserva como registro del desvío de interpretación. |
+| v1.0 | Base preservada | Sistema original de estudio de primos MOD360. |
 
-## Separación de proyectos
+## Regla de evolución
 
-- [Juego ChronoRift](../../../games/chronorift/README.md)
-- [Índice de visualizaciones](../README.md)
-- [Índice principal del repositorio](../../../README.md)
+Las futuras mejoras se aplican al HTML principal v1.2 o a una nueva versión derivada de él. No sustituir el modo de estudio de primos por el navegador documental. Actualizar este README con cada cambio funcional o estructural.
