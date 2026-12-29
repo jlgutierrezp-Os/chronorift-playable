@@ -15,7 +15,7 @@ El runtime publicado permanece en la raíz para conservar la configuración actu
 
 ## Proyecto B — Infinity Void Prime (juego arcade de primos)
 
-**[REVISAR CANDIDATA v0.7 — CAMPAÑA Y CONTROLES](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/infinity-void-prime-v0.7-campaign-controls/games/infinity-void-prime/Infinity-Void-Prime-v0.7.html)**  
+**[REVISAR CANDIDATA v0.7.1 — SLIDER 360°, CÁMARAS Y CAMPAÑA](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/infinity-void-prime-v0.7-campaign-controls/games/infinity-void-prime/Infinity-Void-Prime-v0.7.html)**  
 [▶ JUGAR ÚLTIMA VERSIÓN PUBLICADA v0.6.1](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.1.html)  
 [Versión anterior v0.6.1 — Surface Drift Combat](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.1.html)
 
@@ -41,7 +41,7 @@ El runtime publicado permanece en la raíz para conservar la configuración actu
 - [Privacidad y aviso legal](games/infinity-void-prime/PRIVACY-AND-LEGAL.md)
 - [Código fuente del juego](games/infinity-void-prime/index.html)
 
-Proyecto de juego independiente de ChronoRift y MOD360. Arcade WebGL 3D de túnel con control táctil directo, cinco pilotos diferenciados, combate y colisiones en profundidad. El estudio de primos y registro local exportable permanecen como sistemas auxiliares. La sincronización remota no está habilitada hasta configurar y desplegar el Worker.
+Proyecto de juego independiente de ChronoRift y MOD360. Infinity Void Prime v0.7.1 es una candidata de arcade slider WebGL 3D: el vehículo orbita continuamente una superficie cilíndrica 0°–360°, los enemigos avanzan en loop unidireccional por el túnel, y el jugador dispone de controles táctiles y modos de cámara. No se publica como versión estable hasta completar smoke test en iPhone y Mac. El estudio de primos y registro local exportable permanecen como sistemas auxiliares. La sincronización remota no está habilitada hasta configurar y desplegar el Worker.
 
 ## MOD360 — acceso directo a la aplicación y versiones históricas
 
