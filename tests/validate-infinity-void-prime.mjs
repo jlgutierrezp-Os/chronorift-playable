@@ -25,7 +25,7 @@ assert.ok(csv.startsWith("event_id,timestamp,contributor,pilot_alias,level,famil
 const readme=fs.readFileSync(root+"README.md","utf8");
 assert.ok(readme.includes("▶ JUGAR INFINITY VOID PRIME"),"direct playable link in project README");
 const main=fs.readFileSync("README.md","utf8");
-assert.ok(main.includes("JUGAR INFINITY VOID PRIME v0.2"),"direct playable link in root README");
+assert.ok(main.includes("JUGAR INFINITY VOID PRIME v0.4"),"direct playable link in root README");
 const v02=fs.readFileSync(root+"Infinity-Void-Prime-v0.2.html","utf8");
 const v02Script=(v02.match(/<script>([\s\S]*?)<\/script>/)||[])[1];
 assert.ok(v02Script,"v0.2 inline WebGL game script exists");
@@ -35,3 +35,22 @@ assert.ok(v02.includes("gl.enable(gl.DEPTH_TEST)"),"v0.2 enables depth testing")
 assert.ok(v02.includes("function spawnEnemy"),"v0.2 has enemy spawning");
 assert.ok(v02.includes("function shoot"),"v0.2 has projectile combat");
 console.log("Infinity Void Prime validation: PASS");
+
+const v03=fs.readFileSync(root+"Infinity-Void-Prime-v0.3.html","utf8");
+const v03Script=(v03.match(/<script>([\\s\\S]*?)<\\/script>/)||[])[1];
+assert.ok(v03Script,"v0.3 historical build remains");
+new Function(v03Script);
+const v04=fs.readFileSync(root+"Infinity-Void-Prime-v0.4.html","utf8");
+const v04Script=(v04.match(/<script>([\\s\\S]*?)<\\/script>/)||[])[1];
+assert.ok(v04Script,"v0.4 inline game script exists");
+new Function(v04Script);
+assert.ok(v04.includes("webgl"),"v0.4 renders with WebGL");
+assert.ok(v04.includes("function input(dt)"),"v0.4 uses delta-time player handling");
+assert.ok(v04.includes("touchTarget"),"v0.4 has direct touch steering");
+assert.ok(v04.includes("function ship(x,y,z,col)"),"v0.4 has 3D pilot geometry");
+for(const name of ["NOVA","TITAN","GHOST","VOLT","ROGUE"])assert.ok(v04.includes("name:'"+name+"'"),"missing distinct pilot "+name);
+assert.ok(v04.includes("#menu:before"),"vortex decoration is menu-only");
+assert.ok(v04.includes("id="+"fire"),"FIRE control exists");
+assert.ok(v04.includes("id="+"shield"),"conditional SHIELD control exists");
+assert.ok(v04.includes("Math.hypot(e.x-x,e.y-y,e.z+3)"),"collision check includes tunnel depth");
+assert.ok(readme.includes("v0.4 — arcade de túnel 3D"),"project README documents v0.4 gameplay");
