@@ -23,7 +23,14 @@
 - Media queries portrait/landscape y proyección dependiente de W/H.
 - Conservada como archivo histórico independiente.
 
-### v0.7.1 — Continuous cylindrical slider (candidata)
+### v0.7.1 — Continuous cylindrical slider + responsive preflight (candidata)
+- Preflight geométrico al iniciar y al cambiar viewport: valida dimensiones positivas, relación de aspecto finita y correspondencia entre canvas CSS y backing store.
+- Resize sincronizado con resize, orientationchange, visualViewport y ResizeObserver; DPR limitado para preservar rendimiento móvil.
+- Layout específico portrait/landscape, safe-area de iOS y controles táctiles redimensionados en landscape compacto.
+- Botón 🔒 LOCK VIEW: solicita bloqueo de orientación al navegador cuando Screen Orientation API está disponible. En Safari iOS, que no expone bloqueo web fiable, informa cómo usar el Centro de control; nunca afirma haber bloqueado el sistema si no pudo hacerlo.
+- Escritorio mantiene canvas adaptable y controles de teclado; el control de orientación queda oculto.
+- Smoke test estático de JavaScript superado. La rotación física en Safari iOS y escritorio real queda pendiente de dispositivo/navegador; no se declara aprobada sin esa prueba.
+
 - El vehículo recorre una circunferencia real parametrizada por ángulo 0°–360°; izquierda y derecha cambian el ángulo incrementalmente, sin invertir la dirección al cruzar 0°.
 - Los enemigos avanzan continuamente por el eje longitudinal del túnel. Al sobrepasar la zona de salida se reciclan al fondo, manteniendo el loop de slider; no retroceden ni hacen ciclos de ida y vuelta.
 - Enemigos y pickups usan coordenadas angulares y carriles axiales; las colisiones respetan la distancia angular circular.
