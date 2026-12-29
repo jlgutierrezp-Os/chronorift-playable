@@ -40,7 +40,7 @@ function spawnEnemy(boss=false){entities.push({x:(Math.random()-.5)*24,y:(Math.r
 function wrappedDx(a,b){let d=a-b;return ((d+13.35)%26.7+26.7)%26.7-13.35}
 function enemyHalf(e){if(e.boss)return {x:1.15,y:1.15,z:1};if(e.kind===1)return {x:.55,y:.65,z:.5};if(e.kind===2)return {x:.22,y:.7,z:.22};return {x:.55,y:.65,z:.5}}
 function shipHalf(){return pilotIndex===1?{x:1.18,y:.55,z:.9}:pilotIndex===4?{x:1.15,y:.38,z:.8}:pilotIndex===2?{x:.52,y:.18,z:1.15}:pilotIndex===3?{x:.62,y:.62,z:.78}:{x:1.05,y:.4,z:.92}}
-function aabbHit(ax,ay,az,bx,by,bz,hx,hy,hz){return Math.abs(ax-bx)<=hx&&Math.abs(ay-by)<=hy&&Math.abs(az-bz)<=hz}
+function aabbHit(dx,dy,dz,hx,hy,hz){return Math.abs(dx)<=hx&&Math.abs(dy)<=hy&&Math.abs(dz)<=hz}
 function reset(){x=0;y=0;vx=0;vy=0;rotorVelocity=0;rotorLoad=0;touchTarget=null;hp=3;score=0;wave=1;dist=0;entities=[];shots=[];hostileShots=[];spawn=0;shieldCharges=0;shieldTime=0;boostTime=0;launcherAmmo=0;hud();for(let i=0;i<3;i++)spawnFormation()}
 function start(){reset();state='play';$('menu').classList.add('hidden');$('pause').classList.add('hidden');$('over').classList.add('hidden');last=performance.now();requestAnimationFrame(loop)}
 function pause(){if(state!=='play')return;state='pause';$('pause').classList.remove('hidden')}
