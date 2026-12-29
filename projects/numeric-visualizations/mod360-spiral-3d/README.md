@@ -1,33 +1,28 @@
 # MOD360 — Sistema de estudio de primos y referencias
 
-## Acceso directo
+## Abrir y ejecutar
 
-### Nueva versión propuesta: v1.4
+Los enlaces abren la aplicación publicada, no el archivo de código fuente.
 
-**Rama de desarrollo; pendiente de revisión e integración.**
+- **[EJECUTAR MOD360 v1.4 — inspector semántico]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html )** — última versión.
+- [Ejecutar MOD360 v1.3]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html ).
+- [Ejecutar MOD360 v1.2]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html ).
+- [Ejecutar MOD360 v1.1]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html ).
+- [Ejecutar MOD360 v1.0 — original]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html ).
 
-- **[ABRIR HTML v1.4 — inspector semántico]( https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/mod360-semantic-inspector-v1.4/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html )**
-- [HTML RAW v1.4](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/feature/mod360-semantic-inspector-v1.4/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html)
+v1.4 está integrada en `main` mediante PR #24. La disponibilidad efectiva de GitHub Pages queda pendiente de smoke test; los enlaces son las rutas de ejecución previstas.
 
-Incluye edición de etiquetas por nodo, conversión de keywords, filtrado inmediato por etiquetas, nexos semánticos compartidos y guardado local del grafo. No reemplaza el motor de primos ni el adaptador de búsqueda.
+## Funciones principales v1.4
 
-### Versión estable anterior: v1.3
+- Estudio de primos y rueda MOD360.
+- Visualización geométrica y relaciones numéricas.
+- Módulo Referencias con búsqueda multi-proveedor.
+- Inspector de nodos.
+- Edición de etiquetas y conversión de keywords.
+- Filtrado semántico y nexos candidatos.
+- Importación/exportación del grafo documental.
 
-**Integrada en `main` mediante PR #23.** El HTML existe en la rama principal. La URL de GitHub Pages está pendiente de comprobación independiente.
-
-- **[ABRIR HTML v1.3 — GitHub](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html)**
-- [HTML RAW v1.3](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html)
-- [Worker de búsqueda](https://mod360-live-research.jlgutierrezp.workers.dev/health)
-- [Contrato y configuración del adaptador](research-adapter/README.md)
-- [Checkpoint v1.3](research-adapter/checkpoint-v1.3.json)
-- [PR #23](https://github.com/jlgutierrezp-Os/chronorift-playable/pull/23)
-
-### Original v1.0 — preservada
-
-- [Abrir HTML original en GitHub Pages](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
-- [Fuente original en GitHub](Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
-
-## Arquitectura funcional v1.3
+## Arquitectura funcional
 
 ```
 MOD360
@@ -35,62 +30,34 @@ MOD360
 │   ├── Rueda MOD360 / espiral 3D
 │   ├── Selector y relaciones de primos
 │   ├── Matriz y análisis
-│   └── Validación CP16
-└── Referencias [módulo adicional]
-    ├── Catálogo raíz
-    ├── Grafo topológico documental
-    ├── Búsqueda local y booleana
+│   └── Validación matemática
+└── Referencias [módulo integrado]
+    ├── Catálogo y búsqueda booleana
     ├── Búsqueda multi-proveedor mediante Worker
     ├── Destilación de keywords y metadatos
+    ├── Inspector de nodos y etiquetas
+    ├── Nexos y exploración topológica
     ├── Inspección e ingesta explícita
-    ├── Expansión hasta Tier 3
     └── Exportación/importación JSON
 ```
 
-## Búsqueda activa
+## Historial
 
-El navegador consulta el Worker de Cloudflare; las credenciales de proveedores no se exponen en el cliente.
-
-| Proveedor | Recurso |
-|---|---|
-| OpenAlex | Literatura académica |
-| Crossref | Metadatos bibliográficos y DOI |
-| arXiv | Preprints y resúmenes |
-| GitHub | Repositorios, herramientas y software |
-| Brave Search | Web general; requiere secreto opcional en el Worker |
-
-Contrato HTTP: `GET /health` y `GET /api/search?q={query}&mode={all|papers|software|web}&limit=13`.
-
-Límites documentados: 3–300 caracteres por consulta, máximo 13 resultados, timeout de 9 segundos por proveedor y caché de 5 minutos. Los errores parciales se aíslan por proveedor.
-
-Los resultados se incorporan como `DISCOVERED`; las relaciones iniciales son `DISCOVERY_CANDIDATE`. No constituyen citas verificadas, aprobación canónica ni demostraciones matemáticas. La promoción requiere inspección humana.
-
-La expansión calcula `tier(parent)+1` y no permite superar Tier 3. Los checkpoints JSON exportados conservan el grafo local.
-
-## Criterios topológicos y epistemológicos
-
-- Keywords compartidas, coocurrencias y centralidad son señales exploratorias.
-- Los atractores son concentraciones observadas en el grafo, no causalidad.
-- Una referencia canónica requiere URL/DOI resoluble, metadatos consistentes y revisión del contenido.
-- Los picos y valles representan frecuencias y vacíos del corpus registrado.
-- Las proyecciones 3D/4D son vistas analíticas, no afirmaciones sobre dimensiones físicas.
-
-## Limitaciones conocidas
-
-- No hay crawler arbitrario ni proxy abierto de URL.
-- Brave Search no se activa sin configurar `BRAVE_SEARCH_API_KEY` como secreto del Worker.
-- La extracción integral de PDFs/OCR, embeddings semánticos y demostración formal automática no forman parte de v1.3.
-- GitHub Pages todavía requiere smoke test de ejecución para esta versión.
-
-## Historial y preservación
-
-| Versión | Estado | Archivo |\n| v1.4 | Propuesta; PR pendiente | [HTML v1.4](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/mod360-semantic-inspector-v1.4/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html) |
+| Versión | Estado | Abrir aplicación |
 |---|---|---|
-| v1.3 | Vigente; integrada en `main` | [HTML v1.3](Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html) |
-| v1.2 | Preservada | [HTML v1.2](Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html) |
-| v1.1 | Preservada; prototipo documental | [HTML v1.1](Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html) |
-| v1.0 | Original preservada | [HTML v1.0](Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html) |
+| v1.4 | Integrada en `main`; Pages pendiente de smoke test | [Ejecutar v1.4]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html ) |
+| v1.3 | Preservada | [Ejecutar v1.3]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html ) |
+| v1.2 | Preservada | [Ejecutar v1.2]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html ) |
+| v1.1 | Preservada | [Ejecutar v1.1]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html ) |
+| v1.0 | Original preservada | [Ejecutar v1.0]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html ) |
+
+## Documentación y trazabilidad
+
+- [Índice principal de visualizaciones](../README.md)
+- [Integración v1.4 — PR #24](https://github.com/jlgutierrezp-Os/chronorift-playable/pull/24)
+- [Worker de búsqueda](https://mod360-live-research.jlgutierrezp.workers.dev/health)
+- [Contrato y configuración del adaptador](research-adapter/README.md)
 
 ## Regla de evolución
 
-Cada nueva versión se crea como archivo independiente; nunca se sobrescribe la original ni el historial. En cada cambio funcional o estructural se actualizan este README y el índice `projects/numeric-visualizations/README.md`, incorporando enlaces directos a la versión nueva. Los enlaces de GitHub Pages solo se declaran operativos después de verificarlos. El estudio de primos permanece como función principal.
+Cada versión nueva se guarda como HTML independiente. Nunca se sobrescribe el original ni el historial. En cada versionado se actualizan este README, el índice de visualizaciones y el README raíz, incorporando enlaces de ejecución GitHub Pages. Los enlaces a código fuente quedan fuera del acceso principal. Pages solo se declara verificado tras una prueba de apertura.
