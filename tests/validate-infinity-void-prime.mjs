@@ -68,7 +68,7 @@ assert.ok(v05.includes("item==='shield'") && v05.includes("item==='boost'"),"shi
 assert.ok(v05.includes("surfaceMode") && v05.includes("Math.cos(a)*r"),"player and combat objects map onto tunnel surface");
 assert.ok(v05.includes("26.7-Math.abs"),"surface collision wraps around circumference");
 assert.ok(v05.includes("keys.shift"),"keyboard Shift acceleration is implemented");
-assert.ok(readme.includes("v0.5 — SURFACE COMBAT"),"project README exposes v0.5 playable link");
+assert.ok(readme.includes("v0.5 — Surface Combat"),"project README exposes v0.5 playable link");
 
 const v06=fs.readFileSync(root+"Infinity-Void-Prime-v0.6.html","utf8");
 const v06Script=(v06.match(/<script>([\\s\\S]*?)<\\/script>/)||[])[1];
