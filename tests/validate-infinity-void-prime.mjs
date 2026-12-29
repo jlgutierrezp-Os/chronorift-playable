@@ -67,4 +67,5 @@ assert.ok(v05.includes("item==='weapon'") && v05.includes("item==='launcher'"),"
 assert.ok(v05.includes("item==='shield'") && v05.includes("item==='boost'"),"shield and boost pickups are distinct");
 assert.ok(v05.includes("surfaceMode") && v05.includes("Math.cos(a)*r"),"player and combat objects map onto tunnel surface");
 assert.ok(v05.includes("26.7-Math.abs"),"surface collision wraps around circumference");
+assert.ok(v05.includes("keys.shift"),"keyboard Shift acceleration is implemented");
 assert.ok(readme.includes("v0.5 — SURFACE COMBAT"),"project README exposes v0.5 playable link");
