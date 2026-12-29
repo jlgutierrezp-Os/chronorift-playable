@@ -2,7 +2,16 @@
 
 ## Acceso directo
 
-### Versión vigente: v1.3
+### Nueva versión propuesta: v1.4
+
+**Rama de desarrollo; pendiente de revisión e integración.**
+
+- **[ABRIR HTML v1.4 — inspector semántico]( https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/mod360-semantic-inspector-v1.4/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html )**
+- [HTML RAW v1.4](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/feature/mod360-semantic-inspector-v1.4/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html)
+
+Incluye edición de etiquetas por nodo, conversión de keywords, filtrado inmediato por etiquetas, nexos semánticos compartidos y guardado local del grafo. No reemplaza el motor de primos ni el adaptador de búsqueda.
+
+### Versión estable anterior: v1.3
 
 **Integrada en `main` mediante PR #23.** El HTML existe en la rama principal. La URL de GitHub Pages está pendiente de comprobación independiente.
 
@@ -75,7 +84,7 @@ La expansión calcula `tier(parent)+1` y no permite superar Tier 3. Los checkpoi
 
 ## Historial y preservación
 
-| Versión | Estado | Archivo |
+| Versión | Estado | Archivo |\n| v1.4 | Propuesta; PR pendiente | [HTML v1.4](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/mod360-semantic-inspector-v1.4/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html) |
 |---|---|---|
 | v1.3 | Vigente; integrada en `main` | [HTML v1.3](Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html) |
 | v1.2 | Preservada | [HTML v1.2](Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html) |
