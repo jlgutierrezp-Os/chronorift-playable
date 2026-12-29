@@ -1,5 +1,15 @@
 # Changelog — Infinity Void Prime
 
+## v0.2 — WebGL 3D tunnel shooter
+- Nueva versión independiente: el juego abandona la representación Canvas 2D en perspectiva y utiliza geometría WebGL tridimensional real.
+- Túnel cilíndrico con anillos, segmentos longitudinales, profundidad y perspectiva de cámara.
+- Nave 3D controlable dentro de la sección transversal; movimiento continuo con teclado, botones táctiles y arrastre.
+- Enemigos y jefe con volumen, proyectiles 3D, detección de colisiones, daño, oleadas, puntuación y cinco modos de arma.
+- El GIF/vórtice no se usa en el túnel ni en la partida. La escena de juego es el túnel WebGL; el fondo animado queda reservado al menú de navegación si se integra el asset GIF original.
+- v0.1.1 se conserva intacta como versión histórica.
+- Limitación: prototipo 3D de geometría procedural; no incluye todavía modelos rigged GLB ni animación esquelética. No se declara como producción final.
+
+
 ## v0.1.1 — hotfix de verificación y arsenal
 - Limita la división de prueba local a n ≤ 10^12; números mayores se marcan pending en vez de bloquear el navegador o afirmar primalidad.
 - Muestra recuento de pendientes en el informe de lote.

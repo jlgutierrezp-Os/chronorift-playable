@@ -1,6 +1,10 @@
 # Infinity Void Prime
 
-**Versión:** v0.1.1 · **Estado:** MVP jugable en pruebas
+**Versión:** v0.2 · **Estado:** prototipo WebGL 3D jugable en pruebas
+
+**[▶ JUGAR INFINITY VOID PRIME v0.2 — TÚNEL 3D REAL](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.2.html)**
+
+[Versión histórica v0.1.1](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.1.1.html)
 
 **[▶ JUGAR INFINITY VOID PRIME](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.1.1.html)**
 
@@ -13,6 +17,12 @@ Arcade web móvil de desplazamiento por túneles geométricos derivados de famil
 4. Inicia la expedición. A/D o flechas mueven; espacio dispara; P pausa; M abre arsenal; 1–5 cambia de arma.
 5. Carga CSV/TXT en Laboratorio para estudiar otra lista.
 6. Exporta el historial como CSV o JSON desde Registro.
+
+## Incluido en v0.2
+- Renderizado 3D real mediante WebGL nativo: geometría del túnel, profundidad, perspectiva, enemigos volumétricos, nave, disparos y colisiones en coordenadas del mundo.
+- Movimiento del jugador en dos ejes dentro de la sección transversal del túnel; teclado, arrastre táctil y botones móviles.
+- Oleadas, enemigos, jefe, disparo continuo y cambio de cinco armas.
+- Sin rigs 2D, sin GIF en gameplay, sin librerías ni dependencias externas.
 
 ## Incluido en v0.1
 - HTML autónomo, Canvas 2D con perspectiva procedural de túnel 3D; sin librerías externas.
