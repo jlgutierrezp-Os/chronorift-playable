@@ -1,5 +1,7 @@
 # Infinity Void Prime
 
+[Contrato de campaña, UX, controles y QA v0.7](CAMPAIGN_UX_SPEC_v0.7.md) — especificación siguiente, todavía no implementada.
+
 **Versión actual:** v0.6.2 · **Estado:** corrección de control táctil, respuesta de pilotaje y hitboxes geométricas sobre arcade WebGL 3D.
 
 **[▶ JUGAR INFINITY VOID PRIME v0.6.2 — PRECISION CONTROLS](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.2.html)**
