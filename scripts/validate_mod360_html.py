@@ -12,13 +12,13 @@ APP = MODULE / "Rueda de cribado MOD360 estudio de primos y referencias v 1.5.ht
 
 def main() -> int:
     html = APP.read_text(encoding="utf-8")
-    ids = re.findall(r'\\bid=["\\']([^"\\']+)["\\']', html)
+    ids = re.findall(r"\bid=['\"]([^'\"]+)['\"]", html)
     duplicates = sorted({item for item in ids if ids.count(item) > 1})
     if duplicates:
         raise SystemExit("Duplicate HTML IDs: " + ", ".join(duplicates))
 
-    scripts = re.findall(r"<script\\b([^>]*)>([\\s\\S]*?)</script>", html, re.I)
-    inline = [body for attrs, body in scripts if not re.search(r"\\bsrc\\s*=", attrs, re.I)]
+    scripts = re.findall(r"<script\b([^>]*)>([\s\S]*?)</script>", html, re.I)
+    inline = [body for attrs, body in scripts if not re.search(r"\bsrc\s*=", attrs, re.I)]
     if len(inline) < 4:
         raise SystemExit(f"Expected at least 4 inline scripts; found {len(inline)}")
 
@@ -28,15 +28,15 @@ def main() -> int:
             handle.flush()
             result = subprocess.run(["node", "--check", handle.name], capture_output=True, text=True)
         if result.returncode:
-            raise SystemExit(f"Inline script {index} syntax failure:\\n{result.stderr}")
+            raise SystemExit(f"Inline script {index} syntax failure:\n{result.stderr}")
 
     id_set = set(ids)
-    refs = set(re.findall(r"\\$\\([\\'\\"]([^\\'\\"]+)[\\'\\"]\\)", "\\n".join(inline)))
+    refs = set(re.findall(r"\$\(['\"]([^'\"]+)['\"]\)", "\n".join(inline)))
     missing = sorted(refs - id_set)
     if missing:
         raise SystemExit("Static DOM references without matching IDs: " + ", ".join(missing))
 
-    if re.search(r"}catch\\s*\\([^)]*\\)\\s*}\\s*\\\\nwindow\\.addEventListener", html):
+    if "\\nwindow.addEventListener('resize',resize)" in html:
         raise SystemExit("The v1.4 escaped-newline initialization defect is still present.")
     required = ["refnav", "refsys", "mod360Help", "mod360Version", "m360HelpDialog", "m360VersionDialog",
                 "m360FeedbackDialog", "m360Capture", "m360PrepareIssue", "m360IssueFallback"]
