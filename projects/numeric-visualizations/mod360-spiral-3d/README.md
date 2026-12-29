@@ -1,3 +1,12 @@
+# MOD360 — Sistema de estudio de primos y referencias
+
+## Acceso a versiones
+
+- **[HTML v1.3 — nueva versión candidata]( https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/mod360-live-research-adapter-v1.3/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html )** · [RAW]( https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/feature/mod360-live-research-adapter-v1.3/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html ) · [PR #23](https://github.com/jlgutierrezp-Os/chronorift-playable/pull/23)
+- [MOD360 v1.0 — original en GitHub Pages](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
+
+La v1.3 está en rama de desarrollo. Su enlace GitHub Pages se considera activo únicamente después de integrar el PR y superar el smoke test. La v1.0 permanece intacta.
+
 # MOD360 — Sistema de estudio de primos y referencias v1.3
 
 **Aplicación principal.** v1.3 deriva del HTML original: conserva el estudio de primos MOD360 como función central y añade investigación documental activa dentro de Referencias.
@@ -84,6 +93,6 @@ La expansión requiere un nodo padre y calcula `tier(parent)+1`; se bloquea cual
 | v1.1 | Prototipo documental | Visualizador separado, preservado como historial. |
 | v1.0 | Base preservada | Sistema original de estudio de primos MOD360. |
 
-## Regla de evolución
+## Regla de evolución y versionado
 
-Las futuras mejoras se aplican al HTML principal o a una nueva versión derivada. No sustituir el estudio de primos por el navegador documental. Actualizar este README con cada cambio funcional o estructural.
+Cada nueva versión se crea como archivo HTML independiente; nunca se sobrescribe la original ni una versión histórica. El README debe actualizarse en el mismo cambio e incluir enlaces directos a la nueva versión y al historial. El enlace GitHub Pages solo se etiqueta como publicado después de verificar que resuelve al archivo exacto. No sustituir el estudio de primos por el navegador documental.
