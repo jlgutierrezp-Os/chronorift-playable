@@ -6,7 +6,7 @@
 
 [Versión anterior v0.5 — Surface Combat](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.5.html)
 
-### Novedades v0.6
+### v0.6 — Surface Drift Combat
 - El piloto se desliza sobre la pared interior del túnel: coordenada angular alrededor de la circunferencia y coordenada axial para cambiar de carril.
 - Deriva rotacional variable del túnel; la inercia desplaza al piloto y el usuario debe corregirla arrastrando el dedo.
 - ACCEL es aceleración manual mantenida; TURBO es un módulo distinto que concede velocidad temporal.
