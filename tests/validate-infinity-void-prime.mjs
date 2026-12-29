@@ -25,7 +25,7 @@ assert.ok(csv.startsWith("event_id,timestamp,contributor,pilot_alias,level,famil
 const readme=fs.readFileSync(root+"README.md","utf8");
 assert.ok(readme.includes("▶ JUGAR INFINITY VOID PRIME"),"direct playable link in project README");
 const main=fs.readFileSync("README.md","utf8");
-assert.ok(main.includes("JUGAR INFINITY VOID PRIME v0.6.1"),"direct playable link in root README");
+assert.ok(main.includes("JUGAR INFINITY VOID PRIME v0.6.2"),"direct playable link in root README");
 const v02=fs.readFileSync(root+"Infinity-Void-Prime-v0.2.html","utf8");
 const v02Script=(v02.match(/<script>([\s\S]*?)<\/script>/)||[])[1];
 assert.ok(v02Script,"v0.2 inline WebGL game script exists");
@@ -94,3 +94,15 @@ assert.ok(v061.includes("if(weapon===2&&launcherAmmo<=0)weapon=0"),"launcher ret
 assert.ok(v061.includes("launcherAmmo--"),"each launcher volley consumes one charge");
 assert.ok(readme.includes("v0.6.1 — Launcher ammunition hotfix"),"project README documents v0.6.1 hotfix");
 console.log("Infinity Void Prime v0.6.1 validation: PASS");
+
+const v062=fs.readFileSync(root+"Infinity-Void-Prime-v0.6.2.html","utf8");
+const v062Script=v062.split("<script>")[1]?.split("</script>")[0];
+assert.ok(v062Script,"v0.6.2 inline game script exists");
+new Function(v062Script);
+assert.ok(v062.includes("user-select:none") && v062.includes("-webkit-touch-callout:none"),"game surface prevents text selection and iOS callout");
+assert.ok(v062.includes("function hold(id,fn)") && v062.includes("setPointerCapture"),"action controls use pointer capture");
+assert.ok(v062.includes("function input(dt)") && v062.includes("const spring=touchTarget?18:0"),"steering uses bounded spring-damper response");
+assert.ok(v062.includes("function enemyHalf(e)") && v062.includes("function aabbHit(dx,dy,dz,hx,hy,hz)"),"enemy hitboxes are defined by rendered geometry extents");
+assert.ok(v062.includes("wrappedDx(s.x,e.x)") && v062.includes("s.z-e.z"),"projectile hit tests include tunnel wrap and depth");
+assert.ok(readme.includes("v0.6.2 — Precision controls"),"project README documents v0.6.2");
+console.log("Infinity Void Prime v0.6.2 validation: PASS");
