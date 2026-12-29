@@ -13,6 +13,8 @@
 - Se añade feedback visual: captura de pantalla cuando el navegador lo permite o carga de imagen alternativa, selección rectangular de área, marcador numerado y coordenadas relativas.
 - El feedback prepara un Issue de GitHub con tipo, versión, URL, viewport, coordenadas y descripción; descarga la captura anotada para adjuntarla manualmente. No se introduce ningún token de GitHub en el cliente.
 - Se añade automatización idempotente para mantener los enlaces de versión de los tres README.
+- Se integra un benchmark de herramientas de descubrimiento documental y una ruta priorizada: SearchRun reproducible, deduplicación, citation chaining bidireccional, extracción estructurada y procedencia.
+- Se añade una ruta de respaldo visible si el navegador bloquea la ventana emergente del formulario GitHub.
 
 ### Validación y límites
 - Validación estática de estructura HTML/IDs y presencia de rutas de interacción: pendiente de completar en este checkpoint.
