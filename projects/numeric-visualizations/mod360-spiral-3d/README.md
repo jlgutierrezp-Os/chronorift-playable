@@ -21,6 +21,10 @@ La v1.5 es un archivo independiente; v1.4 y anteriores permanecen intactas. GitH
 
 ## Funciones principales v1.5
 
+- Ayuda contextual, visor de versión e historial navegable.
+- Feedback visual: captura, señalización de área y reporte prellenado para GitHub.
+- Corrección de la inicialización del módulo Referencias (SyntaxError por salto de línea escapado literal).
+
 - Estudio de primos y rueda MOD360.
 - Visualización geométrica y relaciones numéricas.
 - Módulo Referencias con búsqueda multi-proveedor.
