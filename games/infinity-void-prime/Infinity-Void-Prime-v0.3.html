@@ -19,7 +19,7 @@ function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.
 const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);
 const bp=gl.getAttribLocation(prog,'p'),bc=gl.getAttribLocation(prog,'c'),up=gl.getUniformLocation(prog,'proj'),uv=gl.getUniformLocation(prog,'view');
 const buf=gl.createBuffer();let verts=[];
-function tri(a,b,c,col){for(const v of [world(v=a),world(v=b),world(v=c)])verts.push(...v,...col)}
+function tri(a,b,c,col){for(const v of [world(a),world(b),world(c)])verts.push(...v,...col)}
 function quad(a,b,c,d,col){tri(a,b,c,col);tri(a,c,d,col)}
 function box(x,y,z,sx,sy,sz,col){let a=[x-sx,y-sy,z-sz],b=[x+sx,y-sy,z-sz],c=[x+sx,y+sy,z-sz],d=[x-sx,y+sy,z-sz],e=[x-sx,y-sy,z+sz],f=[x+sx,y-sy,z+sz],g=[x+sx,y+sy,z+sz],h=[x-sx,y+sy,z+sz];quad(a,b,c,d,col);quad(e,h,g,f,col);quad(a,e,f,b,col);quad(d,c,g,h,col);quad(a,d,h,e,col);quad(b,f,g,c,col)}
 function ship(x,y,z,col){box(x,y,z,.22,.24,.9,[.16,.72,.94]);box(x,y-.08,z+.42,.52,.09,.34,[.08,.36,.68]);box(x,y+.12,z-.25,.13,.16,.32,[.38,.9,1]);tri([x,y+.22,z-.1],[x-.95,y-.24,z+.52],[x-.2,y-.1,z-.52],[.12,.62,.86]);tri([x,y+.22,z-.1],[x+.95,y-.24,z+.52],[x+.2,y-.1,z-.52],[.12,.62,.86]);box(x-.18,y-.02,z+.68,.07,.07,.2,[1,.35,.12]);box(x+.18,y-.02,z+.68,.07,.07,.2,[1,.35,.12]);if(shieldTime>0){for(let i=0;i<12;i++){let a=i*Math.PI/6;tri([x+Math.cos(a)*.9,y+Math.sin(a)*.9,z],[x+Math.cos(a+.3)*.9,y+Math.sin(a+.3)*.9,z],[x+Math.cos(a)*.9,y+Math.sin(a)*.9,z-.2],[.2,.85,1])}}}
