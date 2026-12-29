@@ -71,7 +71,7 @@ assert.ok(v05.includes("keys.shift"),"keyboard Shift acceleration is implemented
 assert.ok(readme.includes("v0.5 — Surface Combat"),"project README exposes v0.5 playable link");
 
 const v06=fs.readFileSync(root+"Infinity-Void-Prime-v0.6.html","utf8");
-const v06Script=(v06.match(/<script>([\s\S]*?)<\/script>/)||[])[1];
+const v06Script=v06.split("<script>")[1]?.split("</script>")[0];
 assert.ok(v06Script,"v0.6 inline game script exists");
 new Function(v06Script);
 assert.ok(v06.includes('id="boost"') && v06.includes(">ACCEL<"),"manual accelerator is a distinct held control");
