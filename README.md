@@ -20,10 +20,11 @@ MOD360 es el sistema principal de visualización numérica. El estudio de primos
 **Abrir la aplicación (no el código fuente):**
 
 <!-- MOD360_AUTO_VERSIONS_START -->
-**Última versión: [Ejecutar MOD360 v1.5](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html)**
+**Última versión: [Ejecutar MOD360 v1.6](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.6.html)**
 
 | Versión | Abrir aplicación |
 |---|---|
+| v1.6 | [Ejecutar v1.6](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.6.html) |
 | v1.5 | [Ejecutar v1.5](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html) |
 | v1.4.1 | [Ejecutar v1.4.1](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.1.html) |
 | v1.4 | [Ejecutar v1.4](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html) |
@@ -35,7 +36,7 @@ MOD360 es el sistema principal de visualización numérica. El estudio de primos
 
 **Historial y documentación:** [Índice de versiones MOD360](projects/numeric-visualizations/README.md) · [Manual del sistema](projects/numeric-visualizations/mod360-spiral-3d/README.md).
 
-Las direcciones anteriores son enlaces de ejecución de GitHub Pages, no enlaces a blobs, RAW ni archivos de código. La versión v1.5 se prepara en una rama de cambios; su disponibilidad efectiva en Pages debe confirmarse mediante apertura real en navegador. Las versiones anteriores se conservan como archivos independientes.
+Las direcciones anteriores son enlaces de ejecución de GitHub Pages, no enlaces a blobs, RAW ni archivos de código. La v1.6 se prepara en una rama de cambios; su disponibilidad efectiva en Pages debe confirmarse mediante apertura real en navegador. v1.5 y todas las versiones históricas permanecen preservadas. Las versiones anteriores se conservan como archivos independientes.
 
 ## Estructura y límites entre proyectos
 
