@@ -15,6 +15,7 @@ assert.ok(v11Script,"v0.1.1 inline script exists");
 new Function(v11Script);
 assert.ok(v11.includes("n>1e12"),"v0.1.1 bounds trial division");
 assert.ok(v11.includes("pauseWeapons"),"pause menu exposes weapon selection");
+assert.ok(v11.includes("spokes=3+(primeSeed%11)"),"tunnel radial geometry derives from current prime candidate");
 const worker=fs.readFileSync(root+"backend/worker.js","utf8");
 new Function(worker.replace("export default","const __worker ="));
 assert.ok(worker.includes("exactPrime(Number(e.number))"),"server re-verifies submitted status");
