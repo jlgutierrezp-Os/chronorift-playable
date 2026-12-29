@@ -59,8 +59,8 @@ addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 function input(dt){if(state!=='play')return;let speed=pilots[pilotIndex].speed*(accelerateHeld||keys.shift?1.25:1)*(boostTime>0?1.35:1);const ax=((keys.d||keys.arrowright)?1:0)-((keys.a||keys.arrowleft)?1:0),ay=((keys.w||keys.arrowup)?1:0)-((keys.s||keys.arrowdown)?1:0)-(keys.control?.55:0);
 rotorVelocity+=ax*dt*1.9*speed;if(!ax&&!steerPointer)rotorVelocity*=Math.pow(.2,dt);vx=rotorVelocity*3.4;vy+=ay*dt*7.5*speed;
 if(touchTarget){let da=Math.atan2(Math.sin(touchTarget.x-x),Math.cos(touchTarget.x-x));rotorVelocity+=da*dt*2.4;vy+=(touchTarget.y-y)*dt*8}
-vx*=Math.pow(.035,dt);vy*=Math.pow(.035,dt);
-const tunnelDrift=Math.sin(dist*.014)*.055+Math.sin(dist*.006+1.2)*.025;rotorVelocity+=tunnelDrift*dt;rotorLoad=rotorVelocity*3.2;x=(x+vx*dt+Math.PI*8)%(Math.PI*2);y+=vy*dt;
+vy*=Math.pow(.035,dt);
+const tunnelDrift=Math.sin(dist*.014)*.055+Math.sin(dist*.006+1.2)*.025;rotorVelocity+=tunnelDrift*dt;rotorLoad=rotorVelocity*3.2;x=(x+rotorVelocity*dt*2.8+Math.PI*8)%(Math.PI*2);y+=vy*dt;
 x=(x%(Math.PI*2)+Math.PI*2)%(Math.PI*2);if(y>2.55){y=2.55;vy*=-.35}if(y< -2.55){y=-2.55;vy*=-.35}
 if(keys[' '])shoot()}
  
