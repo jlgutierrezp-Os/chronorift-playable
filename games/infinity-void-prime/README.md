@@ -1,14 +1,29 @@
 # Infinity Void Prime
 
-**Versión candidata:** v0.7.2 (orientación adaptable y bloqueo solicitado; preflight estático superado; smoke test físico pendiente) · **Histórica estable:** v0.6.1 · **Estado:** hotfix del arsenal sobre arcade WebGL 3D de combate y pilotaje sobre superficie curva.
+**Versión candidata:** v0.7.3 (preflight responsivo estático superado; smoke test físico pendiente) · **Histórica estable publicada:** v0.6.1.
 
-**[▶ ABRIR CANDIDATA v0.7.2 — ORIENTACIÓN ADAPTABLE iOS / ESCRITORIO](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/infinity-void-prime-v0.7-campaign-controls/games/infinity-void-prime/Infinity-Void-Prime-v0.7.2.html)**
+**[▶ ABRIR CANDIDATA v0.7.3 — RESPONSIVE + ORIENTATION LOCK](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/infinity-void-prime-v0.7-campaign-controls/games/infinity-void-prime/Infinity-Void-Prime-v0.7.3.html)**
 
-[▶ JUGAR VERSIÓN PUBLICADA v0.6.1 — SURFACE DRIFT COMBAT](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.1.html)
+[▶ JUGAR VERSIÓN PUBLICADA v0.6.1](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.1.html)
 
-[Versión anterior v0.6 — Surface Drift Combat](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.html)
+[HTML histórico v0.7.2](Infinity-Void-Prime-v0.7.2.html) · [HTML histórico v0.7.1](Infinity-Void-Prime-v0.7.1.html)
 
-### v0.7.2 — Responsive orientation and lock control (candidata)\n- Botón persistente ORIENTACIÓN: AUTO / BLOQUEAR: VERTICAL / BLOQUEAR: HORIZONTAL. Solicita Screen Orientation API y pantalla completa solo tras gesto explícito del usuario.\n- En iOS Safari, donde el bloqueo programático puede no estar disponible, informa del fallback al Centro de control; nunca afirma haber bloqueado el hardware si el navegador lo impide.\n- Recalcula viewport, backing resolution y proyección WebGL al resize, orientationchange y cambios de VisualViewport; usa ResizeObserver cuando existe.\n- Layout móvil diferenciado en portrait y landscape, safe areas, controles táctiles compactos en horizontal y paneles adaptados a la altura disponible.\n- Canvas mantiene proporción mediante proyección dependiente de W/H y no estira la imagen.\n- Preflight estático: sintaxis JavaScript compilada; smoke test físico iPhone/iPad y escritorio pendiente.\n\n### v0.7.1 — Continuous cylindrical slider (candidata)
+### v0.7.3 — Responsive geometry and orientation lock (candidata)
+- Conserva la versión anterior v0.7.2 sin sobrescribirla.
+- El canvas recalcula tamaño físico, viewport WebGL y proyección con relación W/H en cada resize, giro de dispositivo y cambio de VisualViewport.
+- Proyección perspectiva compensa el aspect ratio; preflight matemático comprueba que unidades X/Y proyectadas conservan escala en portrait, landscape y escritorio.
+- Layout portrait usa HUD en dos columnas; landscape compacta controles y HUD; escritorio oculta controles táctiles y conserva teclado.
+- Safe areas iOS respetadas; controles táctiles mantienen touch-action:none y no seleccionan texto.
+- Botón LOCK cicla automático, vertical y horizontal. Usa Screen Orientation API cuando el navegador lo permite; iOS Safari puede denegar el bloqueo desde una página web. En ese caso muestra instrucciones explícitas para usar el Centro de control y girar el dispositivo; no simula un bloqueo.
+- Preflight automatizado: compilación del JavaScript y comprobaciones de geometría/responsive. Smoke test físico en iPhone/iPad y escritorio sigue pendiente.
+
+### v0.7.2 — Responsive orientation and lock control (histórica candidata)
+- Primer botón de orientación con Screen Orientation API y fallback manual iOS.
+- Resize con ResizeObserver, resize, orientationchange y VisualViewport.
+- Media queries portrait/landscape y proyección dependiente de W/H.
+- Conservada como archivo histórico independiente.
+
+### v0.7.1 — Continuous cylindrical slider (candidata)
 - El vehículo recorre una circunferencia real parametrizada por ángulo 0°–360°; izquierda y derecha cambian el ángulo incrementalmente, sin invertir la dirección al cruzar 0°.
 - Los enemigos avanzan continuamente por el eje longitudinal del túnel. Al sobrepasar la zona de salida se reciclan al fondo, manteniendo el loop de slider; no retroceden ni hacen ciclos de ida y vuelta.
 - Enemigos y pickups usan coordenadas angulares y carriles axiales; las colisiones respetan la distancia angular circular.
