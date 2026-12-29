@@ -39,7 +39,7 @@
 - Curved and twisted the tunnel in 3D as it advances; player, shots, enemies and pickups share the tunnel-space transform.
 - Removed mobile left/right buttons. Touch-drag directly pilots the ship; FIRE remains the only always-visible gameplay button.
 - Added shield pickups and a contextual SHIELD control that appears only while charges are available.
-- Added distinct enemy silhouettes and movement styles; boss silhouette now has side structures.
+- Added five named pilots (Nova, Rook, Vex, Echo, Blaze), distinct colors, short personalities and handling profiles.\n- Added distinct enemy silhouettes and movement styles; boss silhouette now has side structures.
 - Kept menu presentation separate from active gameplay; no vortex GIF is used as a gameplay layer.
 
 ### Controls
