@@ -114,3 +114,12 @@
 - Escalado paramétrico de velocidad, densidad y HP por campaña; recompensas por tiers de logro.
 - iPhone: botones en pantalla STEER, FIRE, ACCEL y SHIELD contextual; teclado para escritorio.
 - Pendiente: smoke test físico en Safari iOS y Mac, comprobación visual de colisiones y balance de dificultad.
+
+
+## v0.7.1 — Responsive orientation preflight
+- Added resize pipeline for window resize, orientationchange, VisualViewport and ResizeObserver.
+- Canvas backing-store dimensions are recalculated from its CSS box and capped DPR; projection continues to use W/H aspect ratio.
+- Added portrait/landscape touch-layout breakpoints and iOS safe-area offsets.
+- Added mobile LOCK VIEW button using Screen Orientation API when supported. Safari iOS fallback explains Control Center orientation lock; no false success state.
+- Added runtime responsive preflight notice for canvas visibility, finite aspect ratio and backing-store geometry.
+- Validation: JavaScript syntax compile PASS; source-level assertions PASS. Physical iPhone rotation, iPad and desktop browser smoke tests remain pending.
