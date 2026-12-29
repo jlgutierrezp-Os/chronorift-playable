@@ -32,3 +32,21 @@
 - Logs locales; sincronización remota pendiente.
 - Google/Apple OAuth, mapa completo, rig animation, armas con cadenas y daño detallado, obstáculos y motor segmentado quedan para siguientes versiones.
 - Smoke test móvil pendiente.
+
+
+## v0.3 — Tunnel Arcade Gameplay
+- Replaced flat triangle pilot with a multi-part 3D WebGL craft assembled from fuselage, wings, cockpit and engine geometry.
+- Curved and twisted the tunnel in 3D as it advances; player, shots, enemies and pickups share the tunnel-space transform.
+- Removed mobile left/right buttons. Touch-drag directly pilots the ship; FIRE remains the only always-visible gameplay button.
+- Added shield pickups and a contextual SHIELD control that appears only while charges are available.
+- Added distinct enemy silhouettes and movement styles; boss silhouette now has side structures.
+- Kept menu presentation separate from active gameplay; no vortex GIF is used as a gameplay layer.
+
+### Controls
+- Mobile: drag anywhere on the playfield to steer; hold FIRE to shoot; tap SHIELD when a charge is available.
+- Desktop: WASD/arrows to steer, Space to fire, P/Esc to pause, 1–5 to switch weapons.
+
+### Validation
+- Inline JavaScript syntax compilation passed.
+- HTML control/feature assertions passed during authoring.
+- Real-device WebGL performance and touch smoke tests remain required before calling this version fully playable.
