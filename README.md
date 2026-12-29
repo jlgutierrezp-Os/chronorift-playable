@@ -13,6 +13,29 @@ Este repositorio público aloja **dos proyectos independientes**. Comparten repo
 
 El runtime publicado permanece en la raíz para conservar la configuración actual de GitHub Pages. No moverlo como parte de los cambios del visualizador.
 
+## MOD360 — acceso a versiones y archivo histórico
+
+MOD360 es el proyecto principal de visualización numérica de este repositorio. El estudio de primos permanece como función central; Referencias es un módulo de investigación documental integrado en el mismo HTML.
+
+### Última versión en desarrollo
+
+**[ABRIR MOD360 v1.4 — inspector semántico](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/mod360-semantic-inspector-v1.4/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html)** · [HTML RAW](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/feature/mod360-semantic-inspector-v1.4/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html) · [PR #24](https://github.com/jlgutierrezp-Os/chronorift-playable/pull/24)
+
+Estado: rama de desarrollo / PR en revisión. Esta versión añade inspector de nodos, edición de etiquetas, conversión de keywords en etiquetas, filtrado por etiquetas y nexos semánticos compartidos. No se declara publicada en GitHub Pages hasta completar integración y prueba de ejecución.
+
+### Versiones integradas e históricas
+
+| Versión | Estado | Acceso al HTML |
+|---|---|---|
+| v1.3 | Integrada en `main` | [Abrir fuente v1.3](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html) |
+| v1.2 | Histórica preservada | [Abrir v1.2](https://github.com/jlgutierrezp-Os/chronorift-playable/tree/main/projects/numeric-visualizations/mod360-spiral-3d) |
+| v1.1 | Histórica preservada; prototipo documental | [Abrir v1.1](https://github.com/jlgutierrezp-Os/chronorift-playable/tree/main/projects/numeric-visualizations/mod360-spiral-3d) |
+| v1.0 | Original preservada | [Abrir y ejecutar v1.0](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html) |
+
+**Índice de versiones y documentación:** [Visualizaciones numéricas](projects/numeric-visualizations/README.md) · [Manual e historial MOD360](projects/numeric-visualizations/mod360-spiral-3d/README.md).
+
+Regla: cada versión nueva se guarda como HTML independiente. El README principal debe enlazar la versión en desarrollo y conservar enlaces a todas las versiones históricas. Nunca se sobrescriben archivos anteriores; Pages solo se marca como operativo después de una prueba de apertura.
+
 ## Proyecto B — Visualizaciones gráficas numéricas
 
 ### MOD360 — versión nueva v1.3 (candidata)
