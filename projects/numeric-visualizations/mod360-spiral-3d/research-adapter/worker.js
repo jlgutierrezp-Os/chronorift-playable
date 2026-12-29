@@ -91,7 +91,7 @@ async function github(q,n) {
   }));
 }
 async function brave(q,n,env) {
-  if(!env.BRAVE_SEARCH_API_KEY) return [];
+  if(!env.BRAVE_SEARCH_API_KEY) throw new Error("secret_not_configured");
   const u=new URL("https://api.search.brave.com/res/v1/web/search"); u.searchParams.set("q",q); u.searchParams.set("count",String(n));
   const d=await (await timed(u,{headers:{"X-Subscription-Token":env.BRAVE_SEARCH_API_KEY,"Accept":"application/json"}})).json();
   return (d.web?.results||[]).map(x=>record({
