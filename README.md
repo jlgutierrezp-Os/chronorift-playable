@@ -15,7 +15,17 @@ El runtime publicado permanece en la raíz para conservar la configuración actu
 
 ## Proyecto B — Visualizaciones gráficas numéricas
 
-### Rueda de cribado MOD360 en espiral 3D — v1.0
+### MOD360 — versión nueva v1.3 (candidata)
+
+**[ABRIR HTML v1.3 — código fuente]( https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/mod360-live-research-adapter-v1.3/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html )** · [HTML RAW]( https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/feature/mod360-live-research-adapter-v1.3/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html ) · [PR de revisión #23](https://github.com/jlgutierrezp-Os/chronorift-playable/pull/23)
+
+La v1.3 conserva el estudio de primos original y añade el módulo Referencias con investigación multi-proveedor. Está en una rama de desarrollo y **aún no está publicada en GitHub Pages**; el enlace Pages se habilitará al integrar el PR.
+
+[Acceso previsto en GitHub Pages tras integración]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html ).
+
+### Versión original preservada — MOD360 v1.0
+
+**[ABRIR VISUALIZADOR MOD360 3D ORIGINAL v1.0](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)**
 
 **[ABRIR VISUALIZADOR MOD360 3D](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)**
 
@@ -26,7 +36,7 @@ El runtime publicado permanece en la raíz para conservar la configuración actu
 | Descargar/consumir el código sin formato | [HTML RAW](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html) |
 | Consultar controles, uso y límites | [Manual del visualizador](projects/numeric-visualizations/mod360-spiral-3d/README.md) |
 
-**Este es el HTML canónico que debe modificarse para evolucionar la rueda MOD360.** No modificar los archivos de runtime de ChronoRift para cambiar esta visualización.
+**La v1.0 se conserva intacta como original. La v1.3 es la nueva línea de evolución, sin sobrescribir versiones anteriores.** No modificar los archivos de runtime de ChronoRift para cambiar esta visualización.
 
 ### Qué contiene
 
@@ -59,6 +69,10 @@ La rueda 360 elimina candidatos divisibles por 2, 3 o 5. Las 96 clases coprimas 
 
 - [Índice estructural de proyectos](projects/README.md)
 - [Índice de visualizaciones numéricas](projects/numeric-visualizations/README.md)
+
+## Política de versionado MOD360
+
+Cada versión se guarda como archivo HTML independiente. No se sobrescriben originales ni versiones publicadas. Cada actualización debe añadir un enlace directo a la nueva versión en este README y en el índice de MOD360; el enlace de GitHub Pages solo se marca como publicado después de verificar la ruta desplegada.
 
 ## Gobernanza
 
