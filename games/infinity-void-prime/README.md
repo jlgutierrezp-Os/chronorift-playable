@@ -1,10 +1,18 @@
 # Infinity Void Prime
 
-**Versión actual:** v0.6.1 · **Estado:** hotfix del arsenal sobre arcade WebGL 3D de combate y pilotaje sobre superficie curva.
+**Versión actual:** v0.6.2 · **Estado:** corrección de control táctil, respuesta de pilotaje y hitboxes geométricas sobre arcade WebGL 3D.
 
-**[▶ JUGAR INFINITY VOID PRIME v0.6.1 — SURFACE DRIFT COMBAT](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.1.html)**
+**[▶ JUGAR INFINITY VOID PRIME v0.6.2 — PRECISION CONTROLS](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.2.html)**
+
+[Versión anterior v0.6.1 — Launcher hotfix](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.1.html)
 
 [Versión anterior v0.6 — Surface Drift Combat](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.html)
+
+### v0.6.2 — Precision controls & visual hitboxes
+- Se impide la selección de texto y el menú de llamada larga en la superficie de juego y controles; FIRE usa Pointer Events, pointer capture, prevención de propagación y estado visual de pulsación.
+- Se reemplaza el control táctil de aceleración acumulativa por seguimiento amortiguado de objetivo (spring-damper), con límites de velocidad y corrección de deriva; se mantiene teclado, ratón/trackpad y toque mediante Pointer Events.
+- Se definen hitboxes AABB por clase de enemigo según los límites de su geometría 3D visible; los impactos de jugador y proyectiles usan separación angular envuelta y profundidad.
+- La compilación sintáctica pasa; la prueba en iPhone físico, MacBook y Safari real sigue pendiente.
 
 ### v0.6.1 — Launcher ammunition hotfix
 - La lanzadora consume realmente una carga por disparo triple; al agotarse las cargas, vuelve automáticamente al láser básico.
