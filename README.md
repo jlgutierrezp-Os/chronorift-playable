@@ -15,7 +15,8 @@ El runtime publicado permanece en la raíz para conservar la configuración actu
 
 ## Proyecto B — Infinity Void Prime (juego arcade de primos)
 
-**[▶ JUGAR INFINITY VOID PRIME v0.7 — CAMPAÑA Y CONTROLES](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.7.html)**  
+**[REVISAR CANDIDATA v0.7 — CAMPAÑA Y CONTROLES](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/infinity-void-prime-v0.7-campaign-controls/games/infinity-void-prime/Infinity-Void-Prime-v0.7.html)**  
+[▶ JUGAR ÚLTIMA VERSIÓN PUBLICADA v0.6.1](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.1.html)  
 [Versión anterior v0.6.1 — Surface Drift Combat](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.1.html)
 
 
