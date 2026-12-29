@@ -17,11 +17,11 @@
 - Se añade una ruta de respaldo visible si el navegador bloquea la ventana emergente del formulario GitHub.
 
 ### Validación y límites
-- Validación estática de estructura HTML/IDs y presencia de rutas de interacción: pendiente de completar en este checkpoint.
-- Smoke test real de apertura, interacción y búsqueda externa en GitHub Pages: pendiente de navegador.
+- Validación estática de estructura HTML/IDs: **PASS**; cuatro scripts inline compilan sintácticamente (4/4), controles requeridos presentes y cero IDs duplicados.
+- Smoke test real de apertura e interacción en navegador: **PENDIENTE** (no se dispuso de una sesión de navegador conectada en este checkpoint).
 - La captura de pantalla depende de las capacidades y permisos del navegador; existe alternativa de carga de imagen.
 - La creación del Issue requiere sesión de GitHub y adjuntar manualmente el PNG descargado.
-- La ruta del adaptador de investigación está desplegada en Cloudflare Workers, pero su respuesta HTTP no queda certificada por la mera existencia del deployment.
+- El Worker `mod360-live-research` está desplegado y tiene endpoint workers.dev habilitado; la respuesta HTTP y el flujo de búsqueda desde el navegador siguen **PENDIENTES** de smoke test.
 
 ### Compatibilidad y reversión
 - v1.4 y versiones anteriores no se sobrescriben.
