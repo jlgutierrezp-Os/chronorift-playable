@@ -13,8 +13,8 @@
       "bytes": 86205
     },
     "projects/numeric-visualizations/mod360-spiral-3d/research-adapter/worker.js": {
-      "blob_sha": "b75daf2d4b6bb812bf3bc1b0a827288792f1ebc1",
-      "bytes": 7765
+      "blob_sha": "b6b7b8c29931332f3088c54aa2cf2f6dda9344f8",
+      "bytes": 7796
     },
     "projects/numeric-visualizations/mod360-spiral-3d/research-adapter/adapter.contract.json": {
       "blob_sha": "1700dc36c2f38a813de223421ea9a2fa2eaee989",
@@ -25,8 +25,8 @@
     "worker": "mod360-live-research",
     "endpoint": "https://mod360-live-research.jlgutierrezp.workers.dev",
     "workers_dev_enabled": true,
-    "deployment_id": "9a54e78b-6d04-46da-ad55-965551a94c14",
-    "version_id": "f6767d6e-7ff8-49ab-a9ad-a7f41b4c678d",
+    "deployment_id": "1d33e197-a923-4796-8b0c-1ba0ed99ac17",
+    "version_id": "f1379cda-1b63-443d-a5f3-a3437ca697b0",
     "usage_model": "standard",
     "observability": {
       "enabled": true,
@@ -68,7 +68,8 @@
     "http_search_smoke": "NOT_RUN_TOOL_NETWORK_SCOPE",
     "browser_e2e": "PENDING",
     "cors_from_github_pages": "PENDING",
-    "syntax_runtime_test": "PENDING"
+    "syntax_runtime_test": "PENDING",
+    "optional_brave_provider_error_reporting": "PASS_SOURCE_UPDATED"
   },
   "graph_invariants": {
     "max_tier": 3,
