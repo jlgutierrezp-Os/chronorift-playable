@@ -1,5 +1,17 @@
 # Changelog — Infinity Void Prime
 
+## v0.7 — Campaign & Control Prototype
+- Added campaign level-select screen with sequential unlocks and persistent per-level star records (local storage).
+- Added three timed rounds per standard level (120/125/130 seconds) and untimed boss encounters every fifth level.
+- Star conditions: finish alive, take no damage, and achieve at least 70% registered shot accuracy.
+- Added round/level result screens, campaign mastery summary, and reward inventory progression.
+- Improved iPhone interaction: `touch-action:none`, text-selection suppression on controls, pointer default prevention, safe-area-aware controls and press feedback.
+- Corrected tunnel coordinates to angular + axial lane, stabilized camera translation, and aligned enemy collision checks more closely with rendered dimensions.
+- Added local runtime error capture and JSON export.
+- Static inline JavaScript syntax check passed. iPhone Safari / macOS browser smoke tests and hitbox visual calibration are NOT YET PASSED; this is a test candidate, not a certified playable release.
+- Preserved v0.6.1 and earlier HTML files unchanged.
+
+
 ## v0.6.1 — Launcher ammunition hotfix
 - Launcher pickup grants three finite triple-shot volleys.
 - Each PRIME MISSILE volley consumes one charge; after the last charge, the weapon automatically falls back to LASER.
