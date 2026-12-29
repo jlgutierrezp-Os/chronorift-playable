@@ -1,5 +1,11 @@
 # Infinity Void Prime
 
+**Versión actual:** v0.3 · **Estado:** prototipo arcade WebGL 3D en pruebas.
+
+**[▶ JUGAR v0.3 — TÚNEL 3D ARCADE](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.3.html)**
+
+[Versión anterior v0.2 — WebGL 3D](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.2.html)
+
 **Versión:** v0.2 · **Estado:** prototipo WebGL 3D jugable en pruebas
 
 **[▶ JUGAR INFINITY VOID PRIME v0.2 — TÚNEL 3D REAL](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.2.html)**
@@ -9,6 +15,13 @@
 **[▶ JUGAR INFINITY VOID PRIME](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.1.1.html)**
 
 Arcade web móvil de desplazamiento por túneles geométricos derivados de familias de números primos. El jugador combate oleadas y jefes mientras contribuye a una criba comunitaria reproducible.
+
+## Jugabilidad v0.3
+- Nave y enemigos construidos con geometría 3D WebGL; el túnel se curva y rota mientras avanza.
+- La posición del piloto, los proyectiles y los enemigos se evalúan dentro de las coordenadas del túnel.
+- En móvil, arrastra directamente sobre el área de juego para maniobrar; no hay cruceta virtual.
+- FIRE es el único control permanente en pantalla. SHIELD aparece únicamente al recoger cargas verdes; cada activación protege durante un breve intervalo.
+- Recoge cargas, esquiva formaciones, elimina enemigos y jefes. La pantalla de menú conserva el fondo sobrio; no se usa el GIF de vórtice durante la partida.
 
 ## Inicio rápido
 1. Abre el enlace de juego.
