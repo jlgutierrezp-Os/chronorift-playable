@@ -1,32 +1,31 @@
 # Visualizaciones numéricas
 
-Este directorio agrupa aplicaciones gráficas independientes de ChronoRift. Cada visualización mantiene su HTML versionado, manual y ciclo de validación.
+MOD360 es el proyecto principal de esta carpeta. Su producto es el **sistema interactivo de estudio de primos**, ampliado con un modo documental interno. No es un visualizador documental independiente que sustituya el estudio numérico.
 
 ## Proyecto principal activo
 
-### MOD360 · Navegador topológico documental — v1.1
+### MOD360 — Estudio de primos + Referencias v1.2
 
-- **Ejecutar:** [GitHub Pages — MOD360 documental v1.1](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html)
-- **Editar/revisar:** [HTML fuente v1.1](mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html)
-- **RAW:** [HTML RAW v1.1](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html)
-- **Manual, contrato y changelog:** [README MOD360](mod360-spiral-3d/README.md)
+- **Abrir sistema:** [GitHub Pages — MOD360 v1.2](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html)
+- **Código fuente:** [HTML v1.2](mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html)
+- **RAW:** [HTML RAW v1.2](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html)
+- **Manual técnico:** [README MOD360](mod360-spiral-3d/README.md)
 
-### Versión gráfica anterior — v1.0 (preservada)
+## Versiones y preservación
 
-- [Ejecutar v1.0](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
-- [HTML fuente v1.0](mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
+- **v1.2 — activa:** HTML original del estudio de primos, conservado y ampliado con el submenú Referencias y el modo topológico documental.
+- **v1.0 — base original preservada:** [Rueda MOD360 en espiral 3D](mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html).
+- **v1.1 — prototipo documental separado:** [HTML v1.1](mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html). Se conserva como artefacto de documentación/prototipado, no como aplicación principal.
 
-## Alcance de v1.1
+## Arquitectura funcional v1.2
 
-- Navegación topológica con proyecciones 1D, 2D, 3D, 4D proyectada y topológica.
-- Catálogo raíz de 30 referencias conservado como Tier 0.
-- Búsqueda booleana derivada del catálogo y búsqueda web alternativa.
-- Registro explícito de documentos, especialización, keywords, evidencia y aristas.
-- Puerta de calidad por estados, exportación/importación JSON y análisis de atractores, picos y valles.
-- HTML autónomo: Canvas/SVG nativo y JavaScript estándar, sin dependencias externas.
+1. **Estudio de primos:** rueda MOD360, espiral 3D, controles, selector, matriz, análisis y validación CP16 procedentes del HTML original.
+2. **Referencias:** nuevo submenú dentro del mismo HTML; catálogo de 30 raíces, visualización topológica documental, búsqueda local, consulta booleana derivada del catálogo y búsqueda web alternativa.
+3. **Inspección e ingesta:** incorporación manual de documentos y estados de revisión; exportación/importación de manifiesto JSON.
+4. **Atractores y gaps:** exploración de nexos por keywords/fuente, selección de nodos y métricas de frecuencia documental. Las relaciones conceptuales no se confunden con citas verificadas.
 
-La proyección 3D/4D de v1.1 es una representación geométrica proyectada en Canvas, no una escena WebGL ni una simulación física. La búsqueda web abre el motor seleccionado; no scrapea ni certifica resultados. Las similitudes semánticas no se cuentan como enlaces documentales.
+La aplicación no tiene dependencias externas añadidas. La búsqueda web abre Google o Bing y requiere inspección humana; no descarga ni certifica automáticamente páginas. El manifiesto JSON es local y debe exportarse como checkpoint.
 
-## Regla de independencia y preservación
+## Separación del juego
 
-No colocar código, assets, datos ni documentación del juego ChronoRift dentro de esta carpeta. No cambiar el runtime del juego para modificar MOD360. Las versiones HTML anteriores y el catálogo raíz original se preservan; los cambios estructurales se versionan en nuevos archivos y los datos de investigación se exportan como manifiesto JSON aditivo.
+ChronoRift continúa siendo un proyecto independiente. No se modifica su runtime para evolucionar MOD360.
