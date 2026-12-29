@@ -25,7 +25,7 @@ assert.ok(csv.startsWith("event_id,timestamp,contributor,pilot_alias,level,famil
 const readme=fs.readFileSync(root+"README.md","utf8");
 assert.ok(readme.includes("▶ JUGAR INFINITY VOID PRIME"),"direct playable link in project README");
 const main=fs.readFileSync("README.md","utf8");
-assert.ok(main.includes("JUGAR INFINITY VOID PRIME v0.5"),"direct playable link in root README");
+assert.ok(main.includes("JUGAR INFINITY VOID PRIME v0.6"),"direct playable link in root README");
 const v02=fs.readFileSync(root+"Infinity-Void-Prime-v0.2.html","utf8");
 const v02Script=(v02.match(/<script>([\s\S]*?)<\/script>/)||[])[1];
 assert.ok(v02Script,"v0.2 inline WebGL game script exists");
@@ -69,3 +69,19 @@ assert.ok(v05.includes("surfaceMode") && v05.includes("Math.cos(a)*r"),"player a
 assert.ok(v05.includes("26.7-Math.abs"),"surface collision wraps around circumference");
 assert.ok(v05.includes("keys.shift"),"keyboard Shift acceleration is implemented");
 assert.ok(readme.includes("v0.5 — SURFACE COMBAT"),"project README exposes v0.5 playable link");
+
+const v06=fs.readFileSync(root+"Infinity-Void-Prime-v0.6.html","utf8");
+const v06Script=(v06.match(/<script>([\\s\\S]*?)<\\/script>/)||[])[1];
+assert.ok(v06Script,"v0.6 inline game script exists");
+new Function(v06Script);
+assert.ok(v06.includes('id="boost"') && v06.includes(">ACCEL<"),"manual accelerator is a distinct held control");
+assert.ok(v06.includes("rotorVelocity") && v06.includes("tunnelDrift"),"surface rotation drift requires counter-steering");
+assert.ok(v06.includes("const pct=((dist%240)/240)*100"),"world progress is normalized to 0–100 percent");
+assert.ok(v06.includes("dist-(wave===1?1.44:2.88)"),"world-one enemy collision penalty remains small");
+assert.ok(v06.includes("dist-(wave===1?.48:1.2)"),"world-one projectile penalty remains small");
+assert.ok(v06.includes("launcherAmmo=Math.min(12,launcherAmmo+3)"),"launcher pickup grants ammunition");
+assert.ok(v06.includes("TURBO ACTIVE"),"temporary turbo is distinct from manual accelerator");
+assert.ok(v06.includes("const offset=dist%(depth/rings)"),"tunnel geometry scrolls continuously with distance");
+assert.ok(v06.includes("if(e.item==='weapon'){") && v06.includes("else if(e.item==='shield'){") && v06.includes("else if(e.item==='boost'){"),"pickups have distinct 3D silhouettes");
+assert.ok(readme.includes("v0.6 — Surface Drift Combat"),"project README documents v0.6");
+console.log("Infinity Void Prime v0.6 validation: PASS");
