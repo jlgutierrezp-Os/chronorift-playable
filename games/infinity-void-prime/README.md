@@ -1,8 +1,8 @@
 # Infinity Void Prime
 
-**Versión:** v0.1.0 · **Estado:** MVP jugable en pruebas
+**Versión:** v0.1.1 · **Estado:** MVP jugable en pruebas
 
-**[▶ JUGAR INFINITY VOID PRIME](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/)**
+**[▶ JUGAR INFINITY VOID PRIME](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.1.1.html)**
 
 Arcade web móvil de desplazamiento por túneles geométricos derivados de familias de números primos. El jugador combate oleadas y jefes mientras contribuye a una criba comunitaria reproducible.
 
