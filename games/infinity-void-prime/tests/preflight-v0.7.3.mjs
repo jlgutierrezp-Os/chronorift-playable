@@ -5,7 +5,7 @@ const script=html.match(/<script>([\\s\\S]*?)<\\/script>/)?.[1];
 assert.ok(script,'inline WebGL script exists');
 new Function(script);
 for(const token of [
- 'id="orientationLock"','function setOrientationMode()','screen.orientation.lock(target)',
+ 'id="orientationLock"','async function setOrientationMode()','screen.orientation.lock(target)',
  'Bloqueo de orientación en el Centro de control','visualViewport.addEventListener(\'resize\',resize',
  "addEventListener('orientationchange'","new ResizeObserver(resize)",
  'matPers(1.05,W/H,.1,140)','grid-template-columns:minmax(0,1fr) auto',
