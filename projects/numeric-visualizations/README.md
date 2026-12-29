@@ -7,10 +7,11 @@ MOD360 es el proyecto principal de esta carpeta. Conserva el estudio de primos, 
 Estos enlaces abren la aplicación HTML publicada en GitHub Pages; no abren el código fuente.
 
 <!-- MOD360_AUTO_VERSIONS_START -->
-**Última versión: [Ejecutar MOD360 v1.5](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html)**
+**Última versión: [Ejecutar MOD360 v1.6](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.6.html)**
 
 | Versión | Abrir aplicación |
 |---|---|
+| v1.6 | [Ejecutar v1.6](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.6.html) |
 | v1.5 | [Ejecutar v1.5](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html) |
 | v1.4.1 | [Ejecutar v1.4.1](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.1.html) |
 | v1.4 | [Ejecutar v1.4](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html) |
@@ -20,7 +21,15 @@ Estos enlaces abren la aplicación HTML publicada en GitHub Pages; no abren el c
 | v1.0 | [Ejecutar v1.0](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html) |
 <!-- MOD360_AUTO_VERSIONS_END -->
 
-El artefacto v1.5 se mantiene separado de v1.4 y versiones previas. El estado publicado de Pages requiere smoke test real.
+Los artefactos v1.5 y v1.6 se mantienen separados de versiones anteriores. El estado publicado de Pages requiere smoke test real.
+
+## Qué contiene v1.6
+
+- Guardado versionado de etiquetas y grafo documental con recuperación tras recarga.
+- Etiquetas huérfanas identificadas sin crear relaciones falsas.
+- Arrastre manual de nodos y selección rectangular/múltiple, con inclusión/exclusión individual desde el catálogo.
+- Posiciones normalizadas persistentes entre proyecciones.
+- Constructor de consultas: incluir/excluir términos, quitar chips, editar, copiar y enviar a API, Google o Bing.
 
 ## Qué contiene v1.5
 
@@ -37,6 +46,8 @@ El artefacto v1.5 se mantiene separado de v1.4 y versiones previas. El estado pu
 
 | Versión | Estado | Abrir aplicación |
 |---|---|---|
+| v1.6 | Nueva versión de prueba; Pages pendiente de smoke test | [Ejecutar v1.6](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.6.html) |
+| v1.5 | Conservada; Pages pendiente de smoke test | [Ejecutar v1.5](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html) |
 | v1.4 | Integrada en `main`; Pages pendiente de smoke test | [Ejecutar v1.4]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html ) |
 | v1.3 | Histórica preservada | [Ejecutar v1.3]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html ) |
 | v1.2 | Histórica preservada | [Ejecutar v1.2]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html ) |
