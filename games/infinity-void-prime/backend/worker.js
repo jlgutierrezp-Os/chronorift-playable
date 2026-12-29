@@ -42,7 +42,7 @@ export default {async fetch(request,env){
    const repo=env.GITHUB_REPOSITORY||"jlgutierrezp-Os/chronorift-playable",branch=env.GITHUB_BRANCH||"main";
    const endpoint="/repos/"+repo+"/contents/"+LOG_PATH;
    const current=await gh(endpoint+"?ref="+encodeURIComponent(branch),env);const decoded=atob(current.content.replace(/\n/g,""));const bytes=Uint8Array.from(decoded,c=>c.charCodeAt(0));const existing=new TextDecoder().decode(bytes);const lines=existing.trimEnd().split(/\r?\n/);const seen=new Set(lines.slice(1).map(parseCSVLine).map(x=>x[0]));let added=0;
-   for(const e of events){if(!e||typeof e.event_id!=="string"||!Number.isSafeInteger(Number(e.number))||!["prime","composite","invalid","pending"].includes(e.status))continue;if(seen.has(e.event_id))continue;
+   for(const e of events){if(!e||typeof e.event_id!=="string"||!Number.isSafeInteger(Number(e.number))||!["prime","composite","invalid","pending"].includes(e.status))continue;if(seen.has(e.event_id))continue;const check=exactPrime(Number(e.number));if(check.status!==e.status)continue;if(e.status==="composite"&&e.factor&&Number(e.number)%Number(e.factor)!==0)continue;
      const row={...e,contributor:user.login};lines.push(HEADERS.map(k=>csvCell(row[k])).join(","));seen.add(e.event_id);added++}
    if(!added)return json({ok:true,added:0,total:seen.size,duplicate_only:true},200,origin);
    const content=lines.join("\n")+"\n";const put=await gh(endpoint,env,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"chore(ivp): append verified prime log batch",branch,sha:current.sha,content:b64(new TextEncoder().encode(content))})});
