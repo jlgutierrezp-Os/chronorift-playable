@@ -1,98 +1,87 @@
 # MOD360 — Sistema de estudio de primos y referencias
 
-## Acceso a versiones
+## Acceso directo
 
-- **[HTML v1.3 — nueva versión candidata]( https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/mod360-live-research-adapter-v1.3/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html )** · [RAW]( https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/feature/mod360-live-research-adapter-v1.3/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html ) · [PR #23](https://github.com/jlgutierrezp-Os/chronorift-playable/pull/23)
-- [MOD360 v1.0 — original en GitHub Pages](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
+### Versión vigente: v1.3
 
-La v1.3 está en rama de desarrollo. Su enlace GitHub Pages se considera activo únicamente después de integrar el PR y superar el smoke test. La v1.0 permanece intacta.
+**Integrada en `main` mediante PR #23.** El HTML existe en la rama principal. La URL de GitHub Pages está pendiente de comprobación independiente.
 
-# MOD360 — Sistema de estudio de primos y referencias v1.3
+- **[ABRIR HTML v1.3 — GitHub](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html)**
+- [HTML RAW v1.3](https://raw.githubusercontent.com/jlgutierrezp-Os/chronorift-playable/main/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html)
+- [Worker de búsqueda](https://mod360-live-research.jlgutierrezp.workers.dev/health)
+- [Contrato y configuración del adaptador](research-adapter/README.md)
+- [Checkpoint v1.3](research-adapter/checkpoint-v1.3.json)
+- [PR #23](https://github.com/jlgutierrezp-Os/chronorift-playable/pull/23)
 
-**Aplicación principal.** v1.3 deriva del HTML original: conserva el estudio de primos MOD360 como función central y añade investigación documental activa dentro de Referencias.
+### Original v1.0 — preservada
 
-## Estado y acceso
+- [Abrir HTML original en GitHub Pages](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
+- [Fuente original en GitHub](Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html)
 
-- **Estado:** candidato funcional en `feature/mod360-live-research-adapter-v1.3`; pendiente de revisión e integración.
-- **HTML v1.3:** [fuente en GitHub](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/mod360-live-research-adapter-v1.3/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html).
-- **Worker:** [health endpoint](https://mod360-live-research.jlgutierrezp.workers.dev/health).
-- **Contrato del adaptador:** [research-adapter/README](research-adapter/README.md).
-
-## Arquitectura de interfaz
+## Arquitectura funcional v1.3
 
 ```
-MOD360 v1.3
-├── Estudio de primos [preservado]
+MOD360
+├── Estudio de primos [función principal]
 │   ├── Rueda MOD360 / espiral 3D
 │   ├── Selector y relaciones de primos
-│   ├── Matriz
-│   ├── Análisis
+│   ├── Matriz y análisis
 │   └── Validación CP16
-└── Referencias [ampliado]
-    ├── 30 raíces Tier 0 del catálogo original
+└── Referencias [módulo adicional]
+    ├── Catálogo raíz
     ├── Grafo topológico documental
     ├── Búsqueda local y booleana
-    ├── Búsqueda activa multi-proveedor
+    ├── Búsqueda multi-proveedor mediante Worker
     ├── Destilación de keywords y metadatos
-    ├── Ingesta explícita al grafo
+    ├── Inspección e ingesta explícita
     ├── Expansión hasta Tier 3
     └── Exportación/importación JSON
 ```
 
-## Búsqueda activa y destilación
+## Búsqueda activa
 
-El HTML consulta un Worker de Cloudflare; no llama a proveedores con credenciales desde el navegador.
+El navegador consulta el Worker de Cloudflare; las credenciales de proveedores no se exponen en el cliente.
 
-| Proveedor | Tipo de recurso | Credencial cliente |
+| Proveedor | Recurso |
+|---|---|
+| OpenAlex | Literatura académica |
+| Crossref | Metadatos bibliográficos y DOI |
+| arXiv | Preprints y resúmenes |
+| GitHub | Repositorios, herramientas y software |
+| Brave Search | Web general; requiere secreto opcional en el Worker |
+
+Contrato HTTP: `GET /health` y `GET /api/search?q={query}&mode={all|papers|software|web}&limit=13`.
+
+Límites documentados: 3–300 caracteres por consulta, máximo 13 resultados, timeout de 9 segundos por proveedor y caché de 5 minutos. Los errores parciales se aíslan por proveedor.
+
+Los resultados se incorporan como `DISCOVERED`; las relaciones iniciales son `DISCOVERY_CANDIDATE`. No constituyen citas verificadas, aprobación canónica ni demostraciones matemáticas. La promoción requiere inspección humana.
+
+La expansión calcula `tier(parent)+1` y no permite superar Tier 3. Los checkpoints JSON exportados conservan el grafo local.
+
+## Criterios topológicos y epistemológicos
+
+- Keywords compartidas, coocurrencias y centralidad son señales exploratorias.
+- Los atractores son concentraciones observadas en el grafo, no causalidad.
+- Una referencia canónica requiere URL/DOI resoluble, metadatos consistentes y revisión del contenido.
+- Los picos y valles representan frecuencias y vacíos del corpus registrado.
+- Las proyecciones 3D/4D son vistas analíticas, no afirmaciones sobre dimensiones físicas.
+
+## Limitaciones conocidas
+
+- No hay crawler arbitrario ni proxy abierto de URL.
+- Brave Search no se activa sin configurar `BRAVE_SEARCH_API_KEY` como secreto del Worker.
+- La extracción integral de PDFs/OCR, embeddings semánticos y demostración formal automática no forman parte de v1.3.
+- GitHub Pages todavía requiere smoke test de ejecución para esta versión.
+
+## Historial y preservación
+
+| Versión | Estado | Archivo |
 |---|---|---|
-| OpenAlex | Literatura académica | Ninguna |
-| Crossref | Metadatos bibliográficos / DOI | Ninguna |
-| arXiv | Preprints | Ninguna |
-| GitHub | Repositorios, herramientas y software | Ninguna |
-| Brave Search | Web general | Secreto opcional del Worker |
+| v1.3 | Vigente; integrada en `main` | [HTML v1.3](Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html) |
+| v1.2 | Preservada | [HTML v1.2](Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html) |
+| v1.1 | Preservada; prototipo documental | [HTML v1.1](Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html) |
+| v1.0 | Original preservada | [HTML v1.0](Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html) |
 
-Contrato HTTP:
+## Regla de evolución
 
-- `GET /health`
-- `GET /api/search?q={query}&mode={all|papers|software|web}&limit=13`
-
-Límites: consulta de 3–300 caracteres, máximo 13 resultados, timeout de 9 s por proveedor y caché de 5 minutos. Los fallos de un proveedor se reportan sin cancelar los demás.
-
-La destilación extrae keywords candidatas de título y resumen. Cada resultado se puede abrir o añadir manualmente al grafo. El nodo nuevo queda en estado `DISCOVERED`; su arista es `DISCOVERY_CANDIDATE`. El estado no implica revisión de contenido, validación bibliográfica ni aprobación canónica.
-
-La expansión requiere un nodo padre y calcula `tier(parent)+1`; se bloquea cualquier profundidad mayor que Tier 3. La ronda predeterminada permite 13 resultados y puede reducirse a 11 u 8.
-
-## Topología y criterios epistemológicos
-
-- Las relaciones por keywords compartidas o fuente común son exploratorias.
-- Coocurrencia, similitud textual y centralidad documental no demuestran causalidad ni relación matemática.
-- Una cita o vínculo verificado requiere inspección y evidencia explícita.
-- Los picos y atractores son indicadores del grafo registrado, no afirmaciones científicas.
-- Las vistas 3D/4D son proyecciones visuales, no espacios físicos 3D/4D.
-
-## Límites actuales
-
-- No se implementa crawler arbitrario ni proxy de URL abierto; se evita convertir el adaptador en un vector SSRF.
-- La búsqueda Brave general no queda habilitada hasta configurar su clave como secreto del Worker. El resto de proveedores se consulta sin credenciales en el cliente.
-- La extracción de contenido íntegro de documentos, OCR/PDF, embeddings semánticos y verificación formal de teoremas quedan fuera de esta entrega; los metadatos y abstracts disponibles se recuperan en tiempo real.
-- El manifiesto del grafo permanece local: exportar checkpoints JSON para preservar el trabajo.
-
-## Artefactos preservados
-
-- [HTML original v1.0](Rueda%20de%20cribado%20mod%20360%20en%20espiral%203D%20v%201.0.html) — base gráfica.
-- [Prototipo documental v1.1](Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html) — historial del prototipo separado.
-- [Base anterior v1.2](Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html) — versión integrada anterior.
-- [Catálogo raíz CSV](../../../research/references/prime_number_theory_references.csv) — 30 registros, sin modificación.
-
-## Historial
-
-| Versión | Estado | Alcance |
-|---|---|---|
-| v1.3 | Candidato en rama | Búsqueda activa multi-proveedor, destilación e ingesta Tier 3. |
-| v1.2 | Base anterior | HTML original ampliado; submenú Referencias y topología documental. |
-| v1.1 | Prototipo documental | Visualizador separado, preservado como historial. |
-| v1.0 | Base preservada | Sistema original de estudio de primos MOD360. |
-
-## Regla de evolución y versionado
-
-Cada nueva versión se crea como archivo HTML independiente; nunca se sobrescribe la original ni una versión histórica. El README debe actualizarse en el mismo cambio e incluir enlaces directos a la nueva versión y al historial. El enlace GitHub Pages solo se etiqueta como publicado después de verificar que resuelve al archivo exacto. No sustituir el estudio de primos por el navegador documental.
+Cada nueva versión se crea como archivo independiente; nunca se sobrescribe la original ni el historial. En cada cambio funcional o estructural se actualizan este README y el índice `projects/numeric-visualizations/README.md`, incorporando enlaces directos a la versión nueva. Los enlaces de GitHub Pages solo se declaran operativos después de verificarlos. El estudio de primos permanece como función principal.
