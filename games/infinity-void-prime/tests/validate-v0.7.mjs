@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const path=new URL('../Infinity-Void-Prime-v0.7.html',import.meta.url);
+const path=new URL('../Infinity-Void-Prime-v0.7.1.html',import.meta.url);
 const html=fs.readFileSync(path,'utf8');
 const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert.ok(script,'inline game script exists');
