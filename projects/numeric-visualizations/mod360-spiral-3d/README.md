@@ -46,7 +46,7 @@ MOD360
 - Las vistas 3D/4D son proyecciones geométricas 2D, no espacios físicos 3D/4D ni WebGL.
 - Los indicadores de atractores se basan en relaciones registradas; no equivalen a centralidad científica ni demuestran causalidad.
 - La búsqueda booleana es una estrategia de recuperación, no una garantía de relevancia.
-- La ingesta actual crea nodos derivados del nodo seleccionado; la validación profunda de contenido y deduplicación por hash quedan para una iteración posterior.
+- La ingesta crea nodos derivados del nodo seleccionado, calcula Tier padre + 1 y bloquea profundidades superiores a Tier 3. Para declarar estados verificados exige una URL de evidencia inspeccionada. La validación profunda de contenido y deduplicación por hash quedan para una iteración posterior.
 
 ## Artefactos preservados
 
