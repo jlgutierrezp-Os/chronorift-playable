@@ -1,4 +1,4 @@
-# MOD360 — Sistema de estudio de primos y referencias v1.2
+# MOD360 — Sistema de estudio de primos y referencias v1.3
 
 **Aplicación principal de la carpeta.** La interpretación correcta es una ampliación del HTML original: el estudio de primos permanece como modo principal y el navegador topológico documental se incorpora como modo alternativo dentro del submenú **Referencias**.
 
@@ -28,6 +28,17 @@ MOD360
     ├── Detección de concentraciones, picos y valles
     └── Exportación/importación JSON
 ```
+
+## Funciones del modo Referencias v1.3
+
+- **Búsqueda activa en servidor:** Cloudflare Worker `https://mod360-live-research.jlgutierrezp.workers.dev`.
+- Proveedores sin credenciales cliente: OpenAlex, Crossref, arXiv y GitHub. Brave Search es opcional y requiere secreto de servidor.
+- Consultas de 3–300 caracteres, máximo configurable de 13 resultados, timeout por proveedor y caché de 5 minutos.
+- Destilación local de keywords desde título y resumen, visualización de resultados, apertura de fuente e incorporación manual al grafo.
+- Expansión explícita desde un nodo padre, con límite Tier 3; cada incorporación queda como `DISCOVERED` + `DISCOVERY_CANDIDATE`.
+- Las relaciones exploratorias, coocurrencias y keywords no se presentan como demostraciones matemáticas ni citas verificadas.
+- Endpoint de salud: [Worker health](https://mod360-live-research.jlgutierrezp.workers.dev/health).
+- Contrato y documentación del servicio: [research-adapter](research-adapter/README.md).
 
 ## Funciones del modo Referencias
 
@@ -59,7 +70,7 @@ MOD360
 
 | Versión | Estado | Alcance |
 |---|---|---|
-| v1.2 | Activa | HTML original ampliado; submenú Referencias; topología documental integrada. |
+| v1.2 | Base anterior | HTML original ampliado; submenú Referencias; topología documental integrada. |
 | v1.1 | Prototipo documental | Visualizador documental separado; se conserva como registro del desvío de interpretación. |
 | v1.0 | Base preservada | Sistema original de estudio de primos MOD360. |
 
