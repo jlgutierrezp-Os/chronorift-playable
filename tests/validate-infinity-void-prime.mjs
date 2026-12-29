@@ -27,7 +27,7 @@ assert.ok(readme.includes("▶ JUGAR INFINITY VOID PRIME"),"direct playable link
 const main=fs.readFileSync("README.md","utf8");
 assert.ok(main.includes("JUGAR INFINITY VOID PRIME v0.2"),"direct playable link in root README");
 const v02=fs.readFileSync(root+"Infinity-Void-Prime-v0.2.html","utf8");
-const v02Script=(v02.match(/<script>([\\s\\S]*?)<\\/script>/)||[])[1];
+const v02Script=(v02.match(/<script>([\s\S]*?)<\/script>/)||[])[1];
 assert.ok(v02Script,"v0.2 inline WebGL game script exists");
 new Function(v02Script);
 assert.ok(v02.includes("getContext(") && v02.includes("webgl"),"v0.2 uses real WebGL context");
