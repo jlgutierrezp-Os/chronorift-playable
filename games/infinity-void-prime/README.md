@@ -1,12 +1,22 @@
 # Infinity Void Prime
 
-**Versión actual:** v0.7 (prototipo de campaña y control; validación de dispositivo pendiente) · **Histórica estable:** v0.6.1 · **Estado:** hotfix del arsenal sobre arcade WebGL 3D de combate y pilotaje sobre superficie curva.
+**Versión candidata:** v0.7.1 (slider cilíndrico continuo; control y cámara en validación; no publicada) · **Histórica estable:** v0.6.1 · **Estado:** hotfix del arsenal sobre arcade WebGL 3D de combate y pilotaje sobre superficie curva.
 
-**[▶ CANDIDATA v0.7 — CAMPAÑA Y CONTROLES (requiere integración y smoke test)](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/infinity-void-prime-v0.7-campaign-controls/games/infinity-void-prime/Infinity-Void-Prime-v0.7.html)**
+**[▶ CANDIDATA v0.7.1 — SLIDER 360°, CÁMARAS Y CAMPAÑA (requiere smoke test)](https://github.com/jlgutierrezp-Os/chronorift-playable/blob/feature/infinity-void-prime-v0.7-campaign-controls/games/infinity-void-prime/Infinity-Void-Prime-v0.7.html)**
 
 [▶ JUGAR VERSIÓN PUBLICADA v0.6.1 — SURFACE DRIFT COMBAT](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.1.html)
 
 [Versión anterior v0.6 — Surface Drift Combat](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.html)
+
+### v0.7.1 — Continuous cylindrical slider (candidata)
+- El vehículo recorre una circunferencia real parametrizada por ángulo 0°–360°; izquierda y derecha cambian el ángulo incrementalmente, sin invertir la dirección al cruzar 0°.
+- Los enemigos avanzan continuamente por el eje longitudinal del túnel. Al sobrepasar la zona de salida se reciclan al fondo, manteniendo el loop de slider; no retroceden ni hacen ciclos de ida y vuelta.
+- Enemigos y pickups usan coordenadas angulares y carriles axiales; las colisiones respetan la distancia angular circular.
+- Control móvil en pantalla STEER + FIRE + ACCEL y SHIELD contextual. El disparo básico es infinito; las mejoras de arma duran 5 segundos, acumulan tiempo y aumentan potencia.
+- Selector de cámara: tercera persona, primera persona y bird view.
+- La campaña reutiliza el mismo motor y cambia parámetros de escenario, velocidad, densidad y HP; no crea niveles artesanales independientes.
+- Recompensas por tier de rendimiento; los módulos comunes aparecen más y los raros menos.
+- El primer mundo usa una curva de dificultad gradual; HP y presión aumentan en hitos de boss.
 
 ### v0.6.1 — Launcher ammunition hotfix
 - La lanzadora consume realmente una carga por disparo triple; al agotarse las cargas, vuelve automáticamente al láser básico.
@@ -23,7 +33,7 @@
 - En el mundo 1, impactos enemigos reducen el avance de forma pequeña (0,6% por colisión y 0,2% por proyectil); en mundos posteriores la penalización aumenta moderadamente.
 - El túnel se desplaza hacia el jugador mediante avance de anillos, reforzando sensación de velocidad y profundidad.
 
-**Controles v0.6:** móvil: arrastra el dedo sobre el área de juego para orbitar y cambiar de carril, corrigiendo la deriva; FIRE dispara; ACCEL acelera mientras se mantiene; SHIELD aparece solo con cargas. Escritorio: WASD/flechas, espacio, Shift, P y 1–5.
+**Controles candidata v0.7.1:** móvil: STEER gira gradualmente por la circunferencia completa; arrastrar en el área del túnel cambia de carril; FIRE dispara sin consumir munición básica; ACCEL aumenta velocidad; SHIELD aparece con cargas. Mac/PC: ←/→ gira, ↑/↓ cambia carril, espacio dispara, Shift acelera y Ctrl desacelera. La ayuda permite alternar cámara. Escritorio: WASD/flechas, espacio, Shift, P y 1–5.
 
 [v0.4 — Túnel 3D arcade](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.4.html)
 
