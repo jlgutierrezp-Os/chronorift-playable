@@ -1,5 +1,20 @@
 # Changelog — Infinity Void Prime
 
+## v0.6.2 — Precision Controls & Visual Hitboxes
+- Prevent browser text selection, touch callouts and accidental gesture handling on the playfield and action controls.
+- Use Pointer Events with pointer capture, cancellation-safe release, visible pressed feedback and event propagation isolation for FIRE, ACCEL and SHIELD.
+- Replace undamped accumulating touch acceleration with a bounded spring-damper target controller; preserve keyboard, mouse and trackpad steering.
+- Define enemy AABB collision extents per rendered enemy silhouette, including boss geometry; collision tests include wrapped tunnel angle and depth.
+- JavaScript syntax validation passed. Real-device iPhone Safari and MacBook browser playtests remain required.
+
+### Next campaign milestone (planned, not yet implemented)
+- Level-select map, three rounds per standard level, fifth-level boss, 3-star results and campaign completion percentage.
+- Star criteria: no death, finish with full health, and at least 70% shot accuracy.
+- Round duration sequence starts at 120 seconds and adds 5 seconds per round; boss encounter is untimed and ends on boss defeat.
+- Separate temporary round loadout from retained round/boss rewards.
+- Add ammunition crates, alternate shot crates and timed wing-drone support multipliers.
+
+
 ## v0.6.1 — Launcher ammunition hotfix
 - Launcher pickup grants three finite triple-shot volleys.
 - Each PRIME MISSILE volley consumes one charge; after the last charge, the weapon automatically falls back to LASER.
