@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const path=new URL('../Infinity-Void-Prime-v0.7.1.html',import.meta.url);
+const html=fs.readFileSync(path,'utf8');
+const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+assert.ok(script,'inline game script exists');
+new Function(script);
+for(const token of ['id="steer"','id="cameraMode"','weaponTime=Math.max(0,weaponTime-dt)','e.z=-72-Math.random()*12','Math.PI*2','id="campaign"','id="levelGrid"','id="roundResult"','id="levelResult"','id="gameTools"','touch-action:none','-webkit-user-select:none','function finishRound()','function finishLevel()','campaign.level%5===0','120+(campaign.round-1)*5','accuracy>=.70','infinity-void-prime-errors.json','viewMat(0,0)']) assert.ok(html.includes(token),`missing v0.7 feature: ${token}`);
+assert.ok(html.includes("Math.atan2(Math.sin(e.x-x),Math.cos(e.x-x))"),'angular collision distance uses wrapped angle');
+assert.ok(html.includes("e.kind===1?.55:e.kind===2?.22:.48"),'enemy hitbox follows rendered archetype extents');
+assert.ok(html.includes("$('start').onclick=showCampaign"),'start opens level select');
+console.log('Infinity Void Prime v0.7.1 slider static validation: PASS');

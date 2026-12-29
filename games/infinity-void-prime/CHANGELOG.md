@@ -1,5 +1,25 @@
 # Changelog — Infinity Void Prime
 
+## v0.7.3 — Responsive geometry + iOS orientation lock preflight (candidata)
+- Nueva versión HTML independiente; v0.7.2 y anteriores permanecen intactas.
+- Ajuste de HUD en portrait con dos columnas para evitar colisiones entre indicadores y botón LOCK; layout landscape compacto y controles táctiles adaptados; escritorio conserva teclado.
+- Canvas WebGL recalcula backing resolution y viewport en resize, orientationchange, VisualViewport y ResizeObserver.
+- Proyección perspectiva utiliza W/H para preservar proporciones geométricas; test numérico cubre 390×844, 844×390, 1280×800 y 1920×1080.
+- Botón de orientación cicla AUTO / LOCK VERTICAL / LOCK HORIZONTAL; Screen Orientation API cuando está disponible y fallback instructivo en iOS Safari cuando el navegador no autoriza bloqueo programático.
+- Estado honesto: JavaScript compilado y preflight estático/geométrico; smoke test físico iPhone/iPad y escritorio pendiente.
+
+## v0.7 — Campaign & Control Prototype
+- Added campaign level-select screen with sequential unlocks and persistent per-level star records (local storage).
+- Added three timed rounds per standard level (120/125/130 seconds) and untimed boss encounters every fifth level.
+- Star conditions: finish alive, take no damage, and achieve at least 70% registered shot accuracy.
+- Added round/level result screens, campaign mastery summary, and reward inventory progression.
+- Improved iPhone interaction: `touch-action:none`, text-selection suppression on controls, pointer default prevention, safe-area-aware controls and press feedback.
+- Corrected tunnel coordinates to angular + axial lane, stabilized camera translation, and aligned enemy collision checks more closely with rendered dimensions.
+- Added local runtime error capture and JSON export.
+- Static inline JavaScript syntax check passed. iPhone Safari / macOS browser smoke tests and hitbox visual calibration are NOT YET PASSED; this is a test candidate, not a certified playable release.
+- Preserved v0.6.1 and earlier HTML files unchanged.
+
+
 ## v0.6.1 — Launcher ammunition hotfix
 - Launcher pickup grants three finite triple-shot volleys.
 - Each PRIME MISSILE volley consumes one charge; after the last charge, the weapon automatically falls back to LASER.
@@ -82,3 +102,24 @@
 - Added a procedural animated vortex backdrop only to the main navigation menu; it is absent from active gameplay.
 - Kept the build dependency-free with native WebGL.
 - Static validation: inline JavaScript syntax PASS. Browser/device playtest remains required before calling this release fully verified.
+
+
+## v0.7.1 — Continuous cylindrical slider (candidata)
+- Reutiliza el mismo motor para niveles y escenarios paramétricos; no hay diseño artesanal por nivel.
+- Navegación angular continua 0°–360° con control táctil dedicado, giro incremental y amortiguación.
+- Enemigos y pickups fluyen en una sola dirección por el túnel y se reciclan al fondo al salir del loop.
+- Coordenadas angulares/carriles axiales compartidas por nave, enemigos, disparos y colisiones.
+- Disparo básico infinito; power-ups de arma temporales de 5 s acumulables, con aumento gradual de daño y variantes de divergencia, ráfaga y rebote.
+- Cámaras seleccionables: tercera persona, primera persona y bird view.
+- Escalado paramétrico de velocidad, densidad y HP por campaña; recompensas por tiers de logro.
+- iPhone: botones en pantalla STEER, FIRE, ACCEL y SHIELD contextual; teclado para escritorio.
+- Pendiente: smoke test físico en Safari iOS y Mac, comprobación visual de colisiones y balance de dificultad.
+
+
+## v0.7.1 — Responsive orientation preflight
+- Added resize pipeline for window resize, orientationchange, VisualViewport and ResizeObserver.
+- Canvas backing-store dimensions are recalculated from its CSS box and capped DPR; projection continues to use W/H aspect ratio.
+- Added portrait/landscape touch-layout breakpoints and iOS safe-area offsets.
+- Added mobile LOCK VIEW button using Screen Orientation API when supported. Safari iOS fallback explains Control Center orientation lock; no false success state.
+- Added runtime responsive preflight notice for canvas visibility, finite aspect ratio and backing-store geometry.
+- Validation: JavaScript syntax compile PASS; source-level assertions PASS. Physical iPhone rotation, iPad and desktop browser smoke tests remain pending.
