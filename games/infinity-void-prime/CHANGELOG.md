@@ -1,5 +1,13 @@
 # Changelog — Infinity Void Prime
 
+## v0.1.1 — hotfix de verificación y arsenal
+- Limita la división de prueba local a n ≤ 10^12; números mayores se marcan pending en vez de bloquear el navegador o afirmar primalidad.
+- Muestra recuento de pendientes en el informe de lote.
+- Añade selector visual de armas al menú de pausa y tecla M; 1–5 siguen siendo accesos rápidos.
+- Añade solicitud de bloqueo horizontal cuando el navegador lo permite, con fallback a pantalla completa.
+- Conserva v0.1.0 como archivo original independiente.
+
+
 ## v0.1.0 — primera versión jugable de prueba
 - Proyecto independiente games/infinity-void-prime; no modifica ChronoRift ni MOD360.
 - Menú principal, registro local de piloto con consentimiento, cinco pilotos toon y cinco ranuras de equipo.
