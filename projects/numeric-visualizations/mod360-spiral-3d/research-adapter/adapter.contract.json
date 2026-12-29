@@ -1,0 +1,37 @@
+{
+  "artifact": "MOD360_LIVE_RESEARCH_ADAPTER",
+  "version": "1.0.0",
+  "status": "IMPLEMENTED_SOURCE_PENDING_REMOTE_DEPLOYMENT",
+  "providers": [
+    {"id":"openalex","class":"scholarly","credential":"none_required"},
+    {"id":"crossref","class":"scholarly_metadata","credential":"none_required"},
+    {"id":"arxiv","class":"preprint","credential":"none_required"},
+    {"id":"github","class":"software_discovery","credential":"public_api"},
+    {"id":"brave","class":"general_web","credential":"optional_server_secret","secret_name":"BRAVE_SEARCH_API_KEY"}
+  ],
+  "contract": {
+    "search": "GET /api/search?q={query}&mode={all|papers|software|web}&limit=13",
+    "health": "GET /health",
+    "max_query_length": 300,
+    "max_results": 13,
+    "cache_ttl_seconds": 300,
+    "timeout_ms_per_provider": 9000,
+    "partial_provider_failures": "preserved_in_provider_status"
+  },
+  "graph_policy": {
+    "tier_0": "canonical_seed_catalog",
+    "expansion_depth_max": 3,
+    "default_round_target": 13,
+    "node_state_on_search_import": "DISCOVERED",
+    "edge_type": "DISCOVERY_CANDIDATE",
+    "candidate_edges_are_not_verified_citations": true,
+    "deduplication_key": "canonical_url",
+    "require_human_review_before_canonical_promotion": true
+  },
+  "security": {
+    "credentials_in_browser": false,
+    "cors_allowlist": ["https://jlgutierrezp-os.github.io","http://localhost:8000","http://127.0.0.1:8000"],
+    "arbitrary_url_proxy": false,
+    "server_side_secret_only": true
+  }
+}
