@@ -1,0 +1,62 @@
+# Infinity Void Prime
+
+**Versión:** v0.1.0 · **Estado:** MVP jugable en pruebas
+
+**[▶ JUGAR INFINITY VOID PRIME](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/)**
+
+Arcade web móvil de desplazamiento por túneles geométricos derivados de familias de números primos. El jugador combate oleadas y jefes mientras contribuye a una criba comunitaria reproducible.
+
+## Inicio rápido
+1. Abre el enlace de juego.
+2. Crea un alias de piloto. No uses contraseñas ni datos sensibles.
+3. Elige uno de cinco pilotos singleton y configura cinco módulos corporales.
+4. Inicia la expedición. A/D o flechas mueven; espacio dispara; P pausa; M abre arsenal; 1–5 cambia de arma.
+5. Carga CSV/TXT en Laboratorio para estudiar otra lista.
+6. Exporta el historial como CSV o JSON desde Registro.
+
+## Incluido en v0.1
+- HTML autónomo, Canvas 2D con perspectiva procedural de túnel 3D; sin librerías externas.
+- Cinco pilotos toon vectoriales generados proceduralmente: Aido, Blob, Euclid, Sieve y Rift.
+- Cinco ranuras de equipamiento, siete módulos visuales por ranura.
+- Cinco armas: láser, arco eléctrico, mini-misiles, toxina y rebote primo.
+- Movimiento lateral, disparo, oleadas, enemigos que persiguen la posición, jefes, vida y puntuación.
+- Mapa inicial, menú de armas, ayuda, teclado, controles táctiles y solicitud de orientación horizontal.
+- Carga de listas, verificación exacta por división de prueba para enteros seguros, registro local idempotente y exportación CSV/JSON.
+- La sesión activa no se recupera al cerrar la pestaña. El consentimiento local conserva solo perfil e historial de verificaciones.
+
+## Modelo matemático
+Los patrones geométricos construyen rutas, familias y orden de exploración; no prueban primalidad. Un número se etiqueta primo solo si el verificador exacto lo confirma por división de prueba. Compuestos incluyen un factor encontrado; las entradas no válidas se marcan invalid.
+
+El verificador de v0.1 es para rangos moderados, no para 100 millones de valores ni enteros enormes. La siguiente etapa debe incorporar cribado segmentado, algoritmos deterministas adecuados al dominio y certificados reproducibles.
+
+## Registro y backend
+**Disponible:** guardado local opcional, exportación CSV/JSON. La sesión activa no se guarda.
+
+**Preparado, no desplegado:** receptor Cloudflare Worker en backend/worker.js, con autenticación GitHub OAuth y escritura idempotente del CSV del repositorio. Requiere registrar una OAuth App y configurar secretos en Cloudflare. No se incluye ningún token en HTML o Git. Google y Apple no están habilitados.
+
+El Worker no debe declararse operativo hasta configurar secretos, CORS, permisos mínimos y completar pruebas de autenticación, escritura y privacidad.
+
+## Archivos
+- index.html: juego autocontenido.
+- data/prime-verification-log.csv: registro comunitario inicial.
+- data/prime-candidates-sample.csv: dataset demostrativo.
+- backend/worker.js y backend/README.md: receptor propuesto y configuración.
+- PRIVACY-AND-LEGAL.md: privacidad y aviso legal.
+- CHANGELOG.md: historial de versiones.
+
+## Privacidad y legal
+Proyecto experimental “AS IS”, sin garantía de disponibilidad, exactitud para cualquier tamaño de entrada ni cumplimiento legal universal. No es certificación criptográfica o científica. El usuario decide si activa almacenamiento local; no introduzcas datos sensibles. Consulta PRIVACY-AND-LEGAL.md.
+
+## Donativos y soporte
+- [GitHub Sponsors](https://github.com/sponsors)
+- [Issues y reportes](https://github.com/jlgutierrezp-Os/chronorift-playable/issues)
+
+Los donativos son voluntarios y no compran ventajas de juego ni alteran la validación matemática.
+
+## Referencias técnicas
+- [Phaser](https://phaser.io/oss/docs/) — referencia de UX y arquitectura, no dependencia de v0.1.
+- [PlayCanvas](https://github.com/playcanvas/engine) — referencia de evolución 3D.
+- [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site) — hosting estático.
+
+## Validación
+La sintaxis JavaScript inline se comprobó estáticamente. Pendiente smoke test real en Safari iOS y Android Chrome, orientación, persistencia y carga CSV.

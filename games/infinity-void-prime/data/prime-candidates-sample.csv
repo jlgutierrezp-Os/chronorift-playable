@@ -1,0 +1,13 @@
+dataset_id,ordinal,value,family,diagonal,source_status
+ivp-seed-001,1,2,initial,1,candidate
+ivp-seed-001,2,3,initial,1,candidate
+ivp-seed-001,3,5,initial,1,candidate
+ivp-seed-001,4,7,initial,1,candidate
+ivp-seed-001,5,11,initial,2,candidate
+ivp-seed-001,6,13,initial,2,candidate
+ivp-seed-001,7,17,initial,2,candidate
+ivp-seed-001,8,19,initial,2,candidate
+ivp-seed-001,9,23,initial,3,candidate
+ivp-seed-001,10,29,initial,3,candidate
+ivp-seed-001,11,31,initial,3,candidate
+ivp-seed-001,12,37,initial,3,candidate

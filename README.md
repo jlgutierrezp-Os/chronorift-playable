@@ -13,6 +13,17 @@ Este repositorio público aloja **dos proyectos independientes**. Comparten repo
 
 El runtime publicado permanece en la raíz para conservar la configuración actual de GitHub Pages. No moverlo como parte de los cambios del visualizador.
 
+## Proyecto B — Infinity Void Prime (juego arcade de primos)
+
+**[▶ JUGAR INFINITY VOID PRIME v0.1.0](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/)**
+
+- [README e instrucciones de Infinity Void Prime](games/infinity-void-prime/README.md)
+- [Changelog](games/infinity-void-prime/CHANGELOG.md)
+- [Privacidad y aviso legal](games/infinity-void-prime/PRIVACY-AND-LEGAL.md)
+- [Código fuente del juego](games/infinity-void-prime/index.html)
+
+Proyecto de juego independiente de ChronoRift y MOD360. El MVP ofrece exploración arcade, verificación de primos por división de prueba, registro local exportable y backend OAuth propuesto. La sincronización remota no está habilitada hasta configurar y desplegar el Worker.
+
 ## MOD360 — acceso directo a la aplicación y versiones históricas
 
 MOD360 es el sistema principal de visualización numérica. El estudio de primos sigue siendo la función central; Referencias es un submódulo documental dentro de la misma aplicación.
@@ -39,7 +50,7 @@ Las direcciones anteriores son enlaces de ejecución de GitHub Pages, no enlaces
 
 ## Estructura y límites entre proyectos
 
-- games/chronorift/: documentación y entrada del proyecto de juego.
+- games/chronorift/: documentación y entrada de ChronoRift.\n- games/infinity-void-prime/: runtime, documentación, datos y backend independiente de Infinity Void Prime.
 - projects/numeric-visualizations/mod360-spiral-3d/: HTML canónico y manual del visualizador MOD360.
 - research/: catálogo de referencias, listas numéricas, contratos, estrategia de búsqueda, auditorías Wolfram y bitácoras.
 - index.html, app.js, style.css: runtime de ChronoRift; conservar en la raíz mientras Pages dependa de esa ruta.

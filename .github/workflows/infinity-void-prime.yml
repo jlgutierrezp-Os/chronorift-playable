@@ -1,0 +1,25 @@
+name: Infinity Void Prime validation
+on:
+  push:
+    paths:
+      - "games/infinity-void-prime/**"
+      - "tests/validate-infinity-void-prime.mjs"
+      - ".github/workflows/infinity-void-prime.yml"
+  pull_request:
+    paths:
+      - "games/infinity-void-prime/**"
+      - "tests/validate-infinity-void-prime.mjs"
+      - ".github/workflows/infinity-void-prime.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate HTML, JavaScript, backend, CSV and links
+        run: node tests/validate-infinity-void-prime.mjs
