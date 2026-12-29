@@ -5,10 +5,11 @@
 Los enlaces abren la aplicación publicada, no el archivo de código fuente.
 
 <!-- MOD360_AUTO_VERSIONS_START -->
-**Última versión: [Ejecutar MOD360 v1.5](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html)**
+**Última versión: [Ejecutar MOD360 v1.6](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.6.html)**
 
 | Versión | Abrir aplicación |
 |---|---|
+| v1.6 | [Ejecutar v1.6](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.6.html) |
 | v1.5 | [Ejecutar v1.5](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html) |
 | v1.4.1 | [Ejecutar v1.4.1](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.1.html) |
 | v1.4 | [Ejecutar v1.4](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.4.html) |
@@ -19,6 +20,15 @@ Los enlaces abren la aplicación publicada, no el archivo de código fuente.
 <!-- MOD360_AUTO_VERSIONS_END -->
 
 La v1.5 es un archivo independiente; v1.4 y anteriores permanecen intactas. GitHub Pages solo se considera publicado después de un smoke test real.
+
+## Funciones principales v1.6
+
+- Etiquetas persistentes, guardado explícito y recuperación local versionada.
+- Indicador de etiquetas huérfanas y convergencias por etiqueta compartida.
+- Arrastre manual de nodos, selección rectangular y selección múltiple, con inclusión/exclusión individual.
+- Layout normalizado persistente entre vistas 1D/2D/3D/4D/radial.
+- Constructor booleano con términos incluidos/excluidos, chips eliminables y vista previa editable.
+- Envío directo a búsqueda API y apertura de Google/Bing.
 
 ## Funciones principales v1.5
 
@@ -58,12 +68,14 @@ MOD360
 
 ## Historial y registro de cambios
 
+- [Registro de cambios v1.6](CHANGELOG-v1.6.md)
 - [Registro de cambios v1.5](CHANGELOG-v1.5.md)
 
 
 | Versión | Estado | Abrir aplicación |
 |---|---|---|
-| v1.5 | Nueva versión independiente; Pages pendiente de smoke test | [Ejecutar v1.5](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html) |
+| v1.6 | Nueva versión independiente de prueba; Pages pendiente de smoke test | [Ejecutar v1.6](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.6.html) |
+| v1.5 | Versión preservada; Pages pendiente de smoke test | [Ejecutar v1.5](https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.5.html) |
 | v1.3 | Preservada | [Ejecutar v1.3]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.3.html ) |
 | v1.2 | Preservada | [Ejecutar v1.2]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20estudio%20de%20primos%20y%20referencias%20v%201.2.html ) |
 | v1.1 | Preservada | [Ejecutar v1.1]( https://jlgutierrezp-os.github.io/chronorift-playable/projects/numeric-visualizations/mod360-spiral-3d/Rueda%20de%20cribado%20MOD360%20y%20navegador%20topol%C3%B3gico%20documental%20v%201.1.html ) |
