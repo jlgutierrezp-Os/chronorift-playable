@@ -1,5 +1,12 @@
 # Changelog — Infinity Void Prime
 
+## v0.6.1 — Launcher ammunition hotfix
+- Launcher pickup grants three finite triple-shot volleys.
+- Each PRIME MISSILE volley consumes one charge; after the last charge, the weapon automatically falls back to LASER.
+- HUD reflects remaining launcher ammunition.
+- v0.6 remains unchanged as a preserved historical build.
+
+
 ## v0.6 — Surface Drift Combat
 
 - Preserved v0.5 unchanged as a historical playable build.
