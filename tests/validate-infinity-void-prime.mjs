@@ -25,7 +25,7 @@ assert.ok(csv.startsWith("event_id,timestamp,contributor,pilot_alias,level,famil
 const readme=fs.readFileSync(root+"README.md","utf8");
 assert.ok(readme.includes("▶ JUGAR INFINITY VOID PRIME"),"direct playable link in project README");
 const main=fs.readFileSync("README.md","utf8");
-assert.ok(main.includes("JUGAR INFINITY VOID PRIME v0.6"),"direct playable link in root README");
+assert.ok(main.includes("JUGAR INFINITY VOID PRIME v0.6.1"),"direct playable link in root README");
 const v02=fs.readFileSync(root+"Infinity-Void-Prime-v0.2.html","utf8");
 const v02Script=(v02.match(/<script>([\s\S]*?)<\/script>/)||[])[1];
 assert.ok(v02Script,"v0.2 inline WebGL game script exists");
@@ -85,3 +85,12 @@ assert.ok(v06.includes("const offset=dist%(depth/rings)"),"tunnel geometry scrol
 assert.ok(v06.includes("if(e.item==='weapon'){") && v06.includes("else if(e.item==='shield'){") && v06.includes("else if(e.item==='boost'){"),"pickups have distinct 3D silhouettes");
 assert.ok(readme.includes("v0.6 — Surface Drift Combat"),"project README documents v0.6");
 console.log("Infinity Void Prime v0.6 validation: PASS");
+
+const v061=fs.readFileSync(root+"Infinity-Void-Prime-v0.6.1.html","utf8");
+const v061Script=v061.split("<script>")[1]?.split("</script>")[0];
+assert.ok(v061Script,"v0.6.1 inline game script exists");
+new Function(v061Script);
+assert.ok(v061.includes("if(weapon===2&&launcherAmmo<=0)weapon=0"),"launcher returns to laser when ammunition is empty");
+assert.ok(v061.includes("launcherAmmo--"),"each launcher volley consumes one charge");
+assert.ok(readme.includes("v0.6.1 — Launcher ammunition hotfix"),"project README documents v0.6.1 hotfix");
+console.log("Infinity Void Prime v0.6.1 validation: PASS");
