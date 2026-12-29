@@ -1,4 +1,12 @@
-# Changelog — Infinity Void Prime\n\n## v0.7.2 — Responsive orientation / screen lock (candidata)\n- Añadido control visible para automático, bloquear vertical y bloquear horizontal. Usa Screen Orientation API en navegadores compatibles y solicita fullscreen tras acción del usuario.\n- Fallback explícito para iOS Safari: el navegador puede no exponer `screen.orientation.lock`; el usuario debe controlar orientación desde el Centro de control. No se simula un bloqueo físico inexistente.\n- Resize robusto mediante ResizeObserver, `resize`, `orientationchange` y `visualViewport.resize`; resolución de backing canvas y viewport WebGL recalculados.\n- Layout CSS específico portrait/landscape con safe-area insets y controles/paneles adaptados a pantallas bajas.\n- Proyección WebGL conserva relación de aspecto `W/H`; no se deforma la geometría al girar.\n- Preflight estático: compilación del script inline correcta. Smoke test real en iPhone/iPad y escritorio pendiente; no se declara aprobado.\n
+# Changelog — Infinity Void Prime
+
+## v0.7.3 — Responsive geometry + iOS orientation lock preflight (candidata)
+- Nueva versión HTML independiente; v0.7.2 y anteriores permanecen intactas.
+- Ajuste de HUD en portrait con dos columnas para evitar colisiones entre indicadores y botón LOCK; layout landscape compacto y controles táctiles adaptados; escritorio conserva teclado.
+- Canvas WebGL recalcula backing resolution y viewport en resize, orientationchange, VisualViewport y ResizeObserver.
+- Proyección perspectiva utiliza W/H para preservar proporciones geométricas; test numérico cubre 390×844, 844×390, 1280×800 y 1920×1080.
+- Botón de orientación cicla AUTO / LOCK VERTICAL / LOCK HORIZONTAL; Screen Orientation API cuando está disponible y fallback instructivo en iOS Safari cuando el navegador no autoriza bloqueo programático.
+- Estado honesto: JavaScript compilado y preflight estático/geométrico; smoke test físico iPhone/iPad y escritorio pendiente.
 
 ## v0.7 — Campaign & Control Prototype
 - Added campaign level-select screen with sequential unlocks and persistent per-level star records (local storage).
