@@ -1,8 +1,14 @@
 # Infinity Void Prime
 
-**Versión actual:** v0.6 · **Estado:** arcade WebGL 3D de combate y pilotaje sobre superficie curva con deriva rotacional.
+**Versión actual:** v0.6.1 · **Estado:** hotfix del arsenal sobre arcade WebGL 3D de combate y pilotaje sobre superficie curva.
 
-**[▶ JUGAR INFINITY VOID PRIME v0.6 — SURFACE DRIFT COMBAT](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.html)**
+**[▶ JUGAR INFINITY VOID PRIME v0.6.1 — SURFACE DRIFT COMBAT](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.1.html)**
+
+[Versión anterior v0.6 — Surface Drift Combat](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.6.html)
+
+### v0.6.1 — Launcher ammunition hotfix
+- La lanzadora consume realmente una carga por disparo triple; al agotarse las cargas, vuelve automáticamente al láser básico.
+- El contador de cargas se actualiza en el HUD. v0.6 permanece intacta.
 
 [Versión anterior v0.5 — Surface Combat](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.5.html)
 
