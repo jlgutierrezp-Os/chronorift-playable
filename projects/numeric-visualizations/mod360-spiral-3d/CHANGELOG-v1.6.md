@@ -20,7 +20,7 @@
 ### 2. Exploración espacial manual
 - Modo «Mover nodos»: arrastre individual.
 - Modo «Seleccionar área»: rectángulo de selección.
-- Selección múltiple de nodos visibles y limpieza de selección.
+- Selección múltiple de nodos visibles, selección individual desde el catálogo, inclusión/exclusión y limpieza de selección.
 - Coordenadas normalizadas `layout.x/layout.y` guardadas en cada nodo, independientes del tamaño del viewport.
 - La posición manual se conserva al cambiar la proyección 1D/2D/3D/4D/radial.
 - No se añade auto-layout ni se reordena automáticamente una disposición manual.
