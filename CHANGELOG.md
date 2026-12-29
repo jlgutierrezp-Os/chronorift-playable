@@ -1,3 +1,13 @@
+## 2026-12-28 — Infinity Void Prime v0.5 Surface Combat
+
+- Added surface-riding controls on the inner curved tunnel: angular orbit around the circumference and axial lane changes, with inertial sliding and wraparound.
+- Added coordinated enemy formations and aimed boss volleys, including multi-shot patterns at higher waves.
+- Added distinct collectible modules for weapon upgrades, launcher, shield charges and temporary boost.
+- Added hold-to-boost control on touch and keyboard Shift acceleration.
+- Added world completion percentage HUD and small progress bonuses for defeated enemies and bosses.
+- Updated hit testing to use circular distance around the tunnel surface.
+- Preserved v0.4 and all earlier playable builds unchanged.
+
 ## 2026-12-28 — Project separation and MOD360 1.0.0
 
 - Clarified the two public entry points: ChronoRift game versus numerical visualization.

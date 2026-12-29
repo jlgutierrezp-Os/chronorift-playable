@@ -1,6 +1,21 @@
 # Infinity Void Prime
 
-**Versión actual:** v0.4 · **Estado:** arcade WebGL 3D jugable en pruebas.
+**Versión actual:** v0.5 · **Estado:** arcade WebGL 3D de combate sobre superficie curva; nueva versión en validación.
+
+**[▶ JUGAR INFINITY VOID PRIME v0.5 — SURFACE COMBAT](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.5.html)**
+
+[v0.4 — Túnel 3D arcade](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.4.html)
+
+### Novedades v0.5
+- Pilotaje sobre la superficie interior del túnel curvo: el desplazamiento horizontal orbita alrededor de la circunferencia y el vertical cambia de carril axial.
+- Inercia, deslizamiento, límites con rebote y continuidad al completar una vuelta.
+- Formaciones enemigas coordinadas y jefes con salvas dirigidas y ataques múltiples.
+- Módulos visualmente diferenciados: mejora de arma, lanzadora, escudo y turbo temporal.
+- BOOST mantenido en móvil; Shift o BOOST en escritorio. FIRE sigue siendo el botón de disparo.
+- Barra de progreso del mundo en porcentaje; las bajas aportan pequeños incrementos y el avance por distancia completa la etapa.
+- Colisiones con distancia angular circular, adaptadas a la superficie enrollada.
+
+**Controles:** dedo deslizando por la pantalla para orbitar/cambiar de carril; FIRE para disparar; BOOST para acelerar; SHIELD solo cuando hay carga. En escritorio: WASD/flechas, espacio, Shift, P y 1–5.
 
 **[▶ JUGAR v0.4 — TÚNEL 3D ARCADE](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.4.html)**
 

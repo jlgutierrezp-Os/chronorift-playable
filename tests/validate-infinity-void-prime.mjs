@@ -25,7 +25,7 @@ assert.ok(csv.startsWith("event_id,timestamp,contributor,pilot_alias,level,famil
 const readme=fs.readFileSync(root+"README.md","utf8");
 assert.ok(readme.includes("▶ JUGAR INFINITY VOID PRIME"),"direct playable link in project README");
 const main=fs.readFileSync("README.md","utf8");
-assert.ok(main.includes("JUGAR INFINITY VOID PRIME v0.4"),"direct playable link in root README");
+assert.ok(main.includes("JUGAR INFINITY VOID PRIME v0.5"),"direct playable link in root README");
 const v02=fs.readFileSync(root+"Infinity-Void-Prime-v0.2.html","utf8");
 const v02Script=(v02.match(/<script>([\s\S]*?)<\/script>/)||[])[1];
 assert.ok(v02Script,"v0.2 inline WebGL game script exists");
@@ -54,3 +54,17 @@ assert.ok(v04.includes('id="fire"'),"FIRE control exists");
 assert.ok(v04.includes('id="shield"'),"conditional SHIELD control exists");
 assert.ok(v04.includes("Math.hypot(e.x-x,e.y-y,e.z+3)"),"collision check includes tunnel depth");
 assert.ok(readme.includes("v0.4 — arcade de túnel 3D"),"project README documents v0.4 gameplay");
+
+const v05=fs.readFileSync(root+"Infinity-Void-Prime-v0.5.html","utf8");
+const v05Script=(v05.match(/<script>([\s\S]*?)<\/script>/)||[])[1];
+assert.ok(v05Script,"v0.5 inline game script exists");
+new Function(v05Script);
+assert.ok(v05.includes('id="worldPct"') && v05.includes('id="progressFill"'),"world percentage progress UI exists");
+assert.ok(v05.includes('id="boost"'),"dedicated BOOST control exists");
+assert.ok(v05.includes("function spawnFormation"),"coordinated enemy formations exist");
+assert.ok(v05.includes("hostileShots.push"),"bosses fire hostile aimed projectiles");
+assert.ok(v05.includes("item==='weapon'") && v05.includes("item==='launcher'"),"weapon and launcher pickups are distinct");
+assert.ok(v05.includes("item==='shield'") && v05.includes("item==='boost'"),"shield and boost pickups are distinct");
+assert.ok(v05.includes("surfaceMode") && v05.includes("Math.cos(a)*r"),"player and combat objects map onto tunnel surface");
+assert.ok(v05.includes("26.7-Math.abs"),"surface collision wraps around circumference");
+assert.ok(readme.includes("v0.5 — SURFACE COMBAT"),"project README exposes v0.5 playable link");
