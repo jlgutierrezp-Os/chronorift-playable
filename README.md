@@ -15,7 +15,9 @@ El runtime publicado permanece en la raíz para conservar la configuración actu
 
 ## Proyecto B — Infinity Void Prime (juego arcade de primos)
 
-**[▶ JUGAR INFINITY VOID PRIME v0.3 — TÚNEL 3D ARCADE](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.3.html)**
+**[▶ JUGAR INFINITY VOID PRIME v0.4 — TÚNEL 3D ARCADE](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.4.html)**
+
+[Versión anterior v0.3 — Túnel 3D](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.3.html)
 
 [Versión anterior v0.2](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.2.html)
 
@@ -28,7 +30,7 @@ El runtime publicado permanece en la raíz para conservar la configuración actu
 - [Privacidad y aviso legal](games/infinity-void-prime/PRIVACY-AND-LEGAL.md)
 - [Código fuente del juego](games/infinity-void-prime/index.html)
 
-Proyecto de juego independiente de ChronoRift y MOD360. El MVP ofrece exploración arcade, verificación de primos por división de prueba, registro local exportable y backend OAuth propuesto. La sincronización remota no está habilitada hasta configurar y desplegar el Worker.
+Proyecto de juego independiente de ChronoRift y MOD360. Arcade WebGL 3D de túnel con control táctil directo, cinco pilotos diferenciados, combate y colisiones en profundidad. El estudio de primos y registro local exportable permanecen como sistemas auxiliares. La sincronización remota no está habilitada hasta configurar y desplegar el Worker.
 
 ## MOD360 — acceso directo a la aplicación y versiones históricas
 

@@ -1,8 +1,10 @@
 # Infinity Void Prime
 
-**Versión actual:** v0.3 · **Estado:** prototipo arcade WebGL 3D en pruebas.
+**Versión actual:** v0.4 · **Estado:** arcade WebGL 3D jugable en pruebas.
 
-**[▶ JUGAR v0.3 — TÚNEL 3D ARCADE](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.3.html)**
+**[▶ JUGAR v0.4 — TÚNEL 3D ARCADE](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.4.html)**
+
+[Versión anterior v0.3 — WebGL 3D](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.3.html)
 
 [Versión anterior v0.2 — WebGL 3D](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.2.html)
 
@@ -15,6 +17,25 @@
 **[▶ JUGAR INFINITY VOID PRIME](https://jlgutierrezp-os.github.io/chronorift-playable/games/infinity-void-prime/Infinity-Void-Prime-v0.1.1.html)**
 
 Arcade web móvil de desplazamiento por túneles geométricos derivados de familias de números primos. El jugador combate oleadas y jefes mientras contribuye a una criba comunitaria reproducible.
+
+## Jugabilidad v0.4 — arcade de túnel 3D
+
+- El escenario, la nave, los enemigos, los proyectiles y los efectos se dibujan como geometría volumétrica WebGL; no se usan sprites planos ni un rig 2D como sustituto del mundo de juego.
+- El túnel se curva, gira y ondula mientras avanza. El piloto maniobra dentro de su sección transversal; enemigos y disparos ocupan profundidad real en el eje longitudinal.
+- El movimiento tiene aceleración, inercia y amortiguación. Los límites de maniobra siguen una sección circular, no una caja rectangular.
+- Las colisiones consideran separación lateral, vertical y profundidad. Recoger cargas de escudo y golpear enemigos modifica el estado de juego.
+- En móvil, un único dedo toca y arrastra directamente sobre el área de juego para pilotar. No hay cruceta ni joystick virtual. FIRE es el único botón permanente; SHIELD aparece solo después de recoger cargas.
+- Cinco pilotos con siluetas 3D y perfiles diferenciados: NOVA (equilibrado), TITAN (pesado), GHOST (ágil), VOLT (especialista eléctrico) y ROGUE (ofensivo).
+- El vórtice animado decorativo queda restringido al menú de navegación; no se superpone al túnel durante la partida.
+
+## Referencias de diseño
+
+Se adoptan patrones de control táctil directo y zonas amplias de interacción descritos por MDN, junto con escena WebGL, geometría 3D, colisiones y cuerpos simplificados como prácticas estándar de motores 3D. El MVP conserva WebGL nativo y cero dependencias externas; no incorpora Babylon.js, Three.js ni motores externos.
+
+- [MDN — Mobile touch controls](https://developer.mozilla.org/en-US/docs/Games/Techniques/Control_mechanisms/Mobile_touch)
+- [MDN — Pointer Events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events)
+- [Three.js — WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer)
+- [Babylon.js — Physics and collision shapes](https://doc.babylonjs.com/features/featuresDeepDive/physics)
 
 ## Jugabilidad v0.3
 - Nave y enemigos construidos con geometría 3D WebGL; el túnel se curva y rota mientras avanza.

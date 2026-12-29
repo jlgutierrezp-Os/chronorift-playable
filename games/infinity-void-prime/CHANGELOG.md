@@ -50,3 +50,16 @@
 - Inline JavaScript syntax compilation passed.
 - HTML control/feature assertions passed during authoring.
 - Real-device WebGL performance and touch smoke tests remain required before calling this version fully playable.
+
+
+## v0.4 — 3D tunnel arcade handling and pilot identity
+
+- Preserved v0.3 unchanged as a historical playable build.
+- Replaced generic shared ship silhouette with five distinct volumetric pilot silhouettes: NOVA, TITAN, GHOST, VOLT and ROGUE.
+- Added acceleration, inertia, damping and circular tunnel movement bounds.
+- Mobile steering is direct one-finger touch-and-drag anywhere on the game field; no virtual directional pad or joystick.
+- FIRE remains the only permanent gameplay button. SHIELD appears only after a shield pickup grants a charge.
+- Collision checks include depth as well as both tunnel cross-section axes.
+- Added a procedural animated vortex backdrop only to the main navigation menu; it is absent from active gameplay.
+- Kept the build dependency-free with native WebGL.
+- Static validation: inline JavaScript syntax PASS. Browser/device playtest remains required before calling this release fully verified.
