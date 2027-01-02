@@ -110,5 +110,11 @@
   "test_only": true,
   "no_side_effects": true,
   "no_new_idempotency_authority": true,
-  "status": "fixture_authored_not_yet_executed"
+  "status": "local_tested_candidate_pending_exact_head_github_actions",
+  "execution_evidence": {
+    "test_command": "node --test games/infinity-void-prime/tests/k2a-consumer-adapter.test.mjs",
+    "observed_result": "5/5 PASS",
+    "runtime": "Node.js v22.16.0",
+    "scope": "local isolated test run; no network or external effects; exact-head GitHub Actions pending"
+  }
 }
