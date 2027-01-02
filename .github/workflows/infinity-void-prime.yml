@@ -23,5 +23,5 @@ jobs:
           node-version: 22
       - name: Validate HTML, JavaScript, backend, CSV and links
         run: node tests/validate-infinity-void-prime.mjs
-      - name: Test isolated segmented prime engine
+      - name: Test Infinity Void Prime modules (prime engine and K2A adapter)
         run: node --test games/infinity-void-prime/tests/*.test.mjs
