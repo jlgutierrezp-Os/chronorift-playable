@@ -1,0 +1,114 @@
+{
+  "fixture_id": "K2A-CHRONORIFT-CP046-001",
+  "contract_ref": {
+    "id": "K2A-FSM-001",
+    "version": "0.1.0",
+    "repository_full_name": "jlgutierrezp-Os/aid-os-luu-atlas-kernel",
+    "branch": "cp045-knowledge-application-state-machine-v0-1",
+    "commit_sha": "8ddeed70d87d5c8e72322f8f1079a8816150f6b8",
+    "path": "spec/knowledge_application_state_machine_v0_1.yaml",
+    "blob_sha": "3d91b45502839fbb1f6d96850ec4ef45edd9d49c"
+  },
+  "input": {
+    "providerContract": {
+      "id": "K2A-FSM-001",
+      "version": "0.1.0",
+      "repository_full_name": "jlgutierrezp-Os/aid-os-luu-atlas-kernel",
+      "commit_sha": "8ddeed70d87d5c8e72322f8f1079a8816150f6b8",
+      "path": "spec/knowledge_application_state_machine_v0_1.yaml",
+      "blob_sha": "3d91b45502839fbb1f6d96850ec4ef45edd9d49c"
+    },
+    "primeEngineEvidence": {
+      "repository_full_name": "jlgutierrezp-Os/chronorift-playable",
+      "branch": "cp044-prime-engine-segmented-mod360-v0-1",
+      "commit_sha": "c5ad17a7639c6831bbdde6cb5514f769c8127a14",
+      "implementation_path": "games/infinity-void-prime/prime-engine.mjs",
+      "implementation_blob_sha": "d2f14af8260aa4c4d45b1c94d0933a690bb3a099",
+      "test_path": "games/infinity-void-prime/tests/prime-engine.test.mjs",
+      "test_blob_sha": "168528108bcddd1cc5d0a823d242cf3774858234",
+      "local_test_result": "9/9 PASS",
+      "workflow": {
+        "run_id": 53340046160,
+        "result": "SUCCESS",
+        "exact_head": "c5ad17a7639c6831bbdde6cb5514f769c8127a14"
+      }
+    }
+  },
+  "expected_state_transition": {
+    "from": "EVIDENCE_BOUND",
+    "to": "INTEGRATION_PENDING"
+  },
+  "expected_output": {
+    "consumer_owner": {
+      "repository_full_name": "jlgutierrezp-Os/chronorift-playable",
+      "authority": "consumer_repository"
+    },
+    "adapter_contract": {
+      "id": "CHRONORIFT-K2A-ADAPTER-001",
+      "version": "0.1.0",
+      "repository_full_name": "jlgutierrezp-Os/chronorift-playable",
+      "path": "games/infinity-void-prime/interop/k2a-consumer-adapter.mjs",
+      "adapter_version": "chronorift-k2a-consumer-adapter-v0.1.0"
+    },
+    "compatibility_matrix": {
+      "compatible": true,
+      "provider_contract": {
+        "id": "K2A-FSM-001",
+        "version": "0.1.0",
+        "repository_full_name": "jlgutierrezp-Os/aid-os-luu-atlas-kernel",
+        "commit_sha": "8ddeed70d87d5c8e72322f8f1079a8816150f6b8",
+        "path": "spec/knowledge_application_state_machine_v0_1.yaml",
+        "blob_sha": "3d91b45502839fbb1f6d96850ec4ef45edd9d49c"
+      },
+      "consumer_adapter": {
+        "id": "CHRONORIFT-K2A-ADAPTER-001",
+        "version": "0.1.0",
+        "repository_full_name": "jlgutierrezp-Os/chronorift-playable",
+        "path": "games/infinity-void-prime/interop/k2a-consumer-adapter.mjs",
+        "adapter_version": "chronorift-k2a-consumer-adapter-v0.1.0"
+      },
+      "supported_transition": {
+        "from": "EVIDENCE_BOUND",
+        "to": "INTEGRATION_PENDING"
+      },
+      "state_mapping": {
+        "EVIDENCE_BOUND": "prime_engine_isolated_tested",
+        "INTEGRATION_PENDING": "consumer_adapter_contract_ready",
+        "INTEGRATED": "requires_separate_cross_repository_conformance_report"
+      },
+      "non_claims": [
+        "gameplay_ui_integrated",
+        "deployed",
+        "playable_confirmed",
+        "durable_checkpoint_resume",
+        "100m_scale_validated"
+      ]
+    },
+    "integration_plan": {
+      "scope": "contract-level consumer evidence handoff only",
+      "evidence_sources": {
+        "prime_engine_commit": "c5ad17a7639c6831bbdde6cb5514f769c8127a14",
+        "prime_engine_blob_sha": "d2f14af8260aa4c4d45b1c94d0933a690bb3a099",
+        "test_blob_sha": "168528108bcddd1cc5d0a823d242cf3774858234",
+        "workflow_run_id": 53340046160,
+        "workflow_exact_head": "c5ad17a7639c6831bbdde6cb5514f769c8127a14"
+      },
+      "acceptance": [
+        "provider contract identity and revision are pinned",
+        "consumer implementation and test blobs are pinned",
+        "workflow result is successful on the exact consumer commit",
+        "consumer adapter output is accepted by the provider FSM"
+      ],
+      "exclusions": [
+        "no gameplay or UI wiring",
+        "no external effect dispatch",
+        "no new idempotency key, digest profile or receipt ledger",
+        "no deployment or runtime activation"
+      ]
+    }
+  },
+  "test_only": true,
+  "no_side_effects": true,
+  "no_new_idempotency_authority": true,
+  "status": "fixture_authored_not_yet_executed"
+}
