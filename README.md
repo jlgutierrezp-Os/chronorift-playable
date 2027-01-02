@@ -78,6 +78,7 @@ La rueda 360 elimina candidatos divisibles por 2, 3 o 5. Las 96 clases coprimas 
 - [Estrategia de búsqueda booleana derivada del catálogo](research/BOOLEAN_QUERY_STRATEGY.md)
 - [Contrato de investigación CP-MOD360](research/CP-MOD360-RESEARCH-01.md)
 - [Plan del motor escalable de primos (propuesto; no implementado)](research/SCALABLE_PRIME_ENGINE_PLAN.md)
+- [Contrato de interoperabilidad K2A para el motor de primos (adaptador consumidor; no gameplay)](research/K2A_CHRONORIFT_CONSUMER_ADAPTER_V0_1.md)
 
 ## Índices de navegación
 
