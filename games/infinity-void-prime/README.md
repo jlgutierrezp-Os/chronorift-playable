@@ -146,3 +146,12 @@ An isolated segmented Sieve of Eratosthenes module now exists at `prime-engine.m
 This module is not yet connected to the playable HTML. It does not implement first-N mode, BigInt/UInt64, durable checkpoints, resume, Worker/WASM, measured memory profiling or the 100M target. The current game remains unchanged.
 
 Implementation contract and limits: [PRIME_ENGINE_SEGMENTED_SIEVE_V0_1](../../../research/PRIME_ENGINE_SEGMENTED_SIEVE_V0_1.md). Run tests with `node --test games/infinity-void-prime/tests/prime-engine.test.mjs`.
+
+
+## Federated K2A consumer adapter (CP046 candidate)
+
+ChronoRift now contains a read-only consumer adapter at `interop/k2a-consumer-adapter.mjs`. It validates the pinned Atlas `K2A-FSM-001 v0.1.0` provider contract and CP044 prime-engine source/test/workflow evidence, then emits the four consumer-owned fields required for `EVIDENCE_BOUND -> INTEGRATION_PENDING`.
+
+The adapter is contract-level only. It creates no request digest, idempotency key, receipt or ledger and does not wire the prime engine into gameplay. UI integration, durable resume, 100M scale and playable confirmation remain separate gates.
+
+Contract and limits: [K2A ChronoRift consumer adapter CP046](../../../research/K2A_CHRONORIFT_CONSUMER_ADAPTER_V0_1.md). Run the adapter tests with `node --test games/infinity-void-prime/tests/k2a-consumer-adapter.test.mjs`.
