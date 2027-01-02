@@ -110,7 +110,7 @@
   "test_only": true,
   "no_side_effects": true,
   "no_new_idempotency_authority": true,
-  "status": "local_tested_candidate_pending_exact_head_github_actions",
+  "status": "local_tested_candidate",
   "execution_evidence": {
     "test_command": "node --test games/infinity-void-prime/tests/k2a-consumer-adapter.test.mjs",
     "observed_result": "5/5 PASS",
