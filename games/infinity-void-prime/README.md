@@ -138,3 +138,11 @@ Los donativos son voluntarios y no compran ventajas de juego ni alteran la valid
 
 ## Validación
 La sintaxis JavaScript inline se comprobó estáticamente. Pendiente smoke test real en Safari iOS y Android Chrome, orientación, persistencia y carga CSV.
+
+## Prime analysis engine — isolated v0.1 candidate
+
+An isolated segmented Sieve of Eratosthenes module now exists at `prime-engine.mjs`, with Node regression tests at `tests/prime-engine.test.mjs`. It yields bounded inclusive-interval segments and can project a segment's prime values into exact MOD360 coordinates (band index, residue and rational phase).
+
+This module is not yet connected to the playable HTML. It does not implement first-N mode, BigInt/UInt64, durable checkpoints, resume, Worker/WASM, measured memory profiling or the 100M target. The current game remains unchanged.
+
+Implementation contract and limits: [PRIME_ENGINE_SEGMENTED_SIEVE_V0_1](../../../research/PRIME_ENGINE_SEGMENTED_SIEVE_V0_1.md). Run tests with `node --test games/infinity-void-prime/tests/prime-engine.test.mjs`.
