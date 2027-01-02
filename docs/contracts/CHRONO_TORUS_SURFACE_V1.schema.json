@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:chronorift:schema:torus-surface:1",
+  "title": "Chrono Ring Torus Surface v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "surface_id",
+    "version",
+    "surface_type",
+    "major_radius",
+    "minor_radius",
+    "length_unit",
+    "unit_scale_to_meters",
+    "coordinate_frame_id",
+    "angular_unit",
+    "orientation_convention"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "surface_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "surface_type": {
+      "const": "RING_TORUS"
+    },
+    "major_radius": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "minor_radius": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "length_unit": {
+      "enum": [
+        "METER",
+        "WORLD_UNIT"
+      ]
+    },
+    "unit_scale_to_meters": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "coordinate_frame_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "angular_unit": {
+      "const": "RADIAN"
+    },
+    "orientation_convention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "major_plane_axes",
+        "tube_height_axis",
+        "handedness"
+      ],
+      "properties": {
+        "major_plane_axes": {
+          "const": [
+            "x",
+            "y"
+          ]
+        },
+        "tube_height_axis": {
+          "const": "z"
+        },
+        "handedness": {
+          "enum": [
+            "RIGHT_HANDED",
+            "LEFT_HANDED"
+          ]
+        }
+      }
+    },
+    "world_transform_ref": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "semantic_validator_ref": {
+      "type": "string",
+      "maxLength": 512
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:chronorift:schema:domain-event:1",
+  "title": "Chrono Rift Domain Event v1",
+  "description": "Versioned event envelope. Event-specific payloads require their own schema and semantic validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "event_schema_version",
+    "payload_schema_ref",
+    "project_id",
+    "source_subsystem",
+    "subject_id",
+    "occurred_at",
+    "correlation_id",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^evt_[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "event_type": {
+      "enum": [
+        "PROJECT_CREATED",
+        "PROJECT_CONFIGURED",
+        "EXPERIENCE_COMPOSED",
+        "EXPERIENCE_VALIDATION_REQUESTED",
+        "ENTITY_MOVED",
+        "COLLISION_OCCURRED",
+        "DAMAGE_APPLIED",
+        "ENEMY_DESTROYED",
+        "REGION_ENTERED",
+        "REGION_DISCOVERED",
+        "PORTAL_ACTIVATED",
+        "PUZZLE_SOLVED",
+        "OBJECTIVE_PROGRESSED",
+        "MISSION_COMPLETED",
+        "ACHIEVEMENT_UNLOCKED",
+        "EQUIPMENT_CHANGED",
+        "PERSPECTIVE_CHANGED",
+        "SESSION_SAVED",
+        "SESSION_RECOVERED",
+        "VALIDATION_PASSED",
+        "VALIDATION_FAILED",
+        "PACKAGE_CREATED"
+      ]
+    },
+    "event_schema_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "payload_schema_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^crp_[a-z0-9][a-z0-9._-]{2,63}$"
+    },
+    "experience_id": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "source_subsystem": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "subject_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "simulation_tick": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "causation_id": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:chronorift:schema:portal-pair:1",
+  "title": "Chrono Portal Pair v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "portal_pair_id",
+    "version",
+    "entry",
+    "exit",
+    "orientation_map",
+    "speed_policy",
+    "exit_offset_m",
+    "cooldown_ticks",
+    "allowed_direction"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "portal_pair_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "entry": {
+      "$ref": "#/$defs/endpoint"
+    },
+    "exit": {
+      "$ref": "#/$defs/endpoint"
+    },
+    "orientation_map": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "type": "number"
+      }
+    },
+    "speed_policy": {
+      "enum": [
+        "PRESERVE_MAGNITUDE",
+        "SCALE_BOUNDED"
+      ]
+    },
+    "speed_scale": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 3
+    },
+    "exit_offset_m": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "cooldown_ticks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600
+    },
+    "allowed_direction": {
+      "enum": [
+        "FRONT_TO_BACK",
+        "BACK_TO_FRONT",
+        "BIDIRECTIONAL"
+      ]
+    },
+    "aperture_profile_ref": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "clearance_profile_ref": {
+      "type": "string",
+      "maxLength": 512
+    }
+  },
+  "$defs": {
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface_id",
+        "u_rad",
+        "v_rad",
+        "normal_side"
+      ],
+      "properties": {
+        "surface_id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "u_rad": {
+          "type": "number"
+        },
+        "v_rad": {
+          "type": "number"
+        },
+        "normal_side": {
+          "enum": [
+            "POSITIVE",
+            "NEGATIVE"
+          ]
+        }
+      }
+    }
+  }
+}

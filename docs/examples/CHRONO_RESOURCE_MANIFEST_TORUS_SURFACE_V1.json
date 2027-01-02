@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "resource_id": "geometry.torus.surface",
+  "resource_type": "GEOMETRY",
+  "version": "0.1.0",
+  "name": "Toroidal Surface Geometry",
+  "description": "Synthetic first-party geometry resource example; no runtime code or asset binary included.",
+  "origin": {
+    "kind": "GENERATED_DECLARATIVE",
+    "reference": "docs/examples/CHRONO_RESOURCE_MANIFEST_TORUS_SURFACE_V1.json"
+  },
+  "dependencies": [],
+  "interfaces": [
+    {
+      "interface_id": "geometry.surface.input",
+      "direction": "INPUT",
+      "data_contract_ref": "contracts/geometry-surface-input-v1.schema.json",
+      "units": "meter",
+      "coordinate_frame": "world.local.v1"
+    },
+    {
+      "interface_id": "geometry.surface.output",
+      "direction": "OUTPUT",
+      "data_contract_ref": "contracts/geometry-surface-output-v1.schema.json",
+      "units": "meter",
+      "coordinate_frame": "world.local.v1"
+    }
+  ],
+  "compatibility": {
+    "runtime_agnostic": true,
+    "platforms": [
+      "WEB_DESKTOP",
+      "WEB_MOBILE",
+      "IOS_NATIVE",
+      "ANDROID_NATIVE",
+      "DESKTOP_NATIVE"
+    ],
+    "capability_requirements": [
+      "geometry.core"
+    ],
+    "compatible_experience_families": [
+      "FREE_PLAY_TOY",
+      "ENDLESS_SURVIVAL",
+      "ROUTE_PUZZLE",
+      "EXPLORATION_ADVENTURE",
+      "CONSTRUCTION_ENGINEERING",
+      "COMBAT_TACTICS"
+    ]
+  },
+  "rights": {
+    "license_expression": "NOASSERTION",
+    "commercial_use": false,
+    "redistribution": false,
+    "derivatives": false,
+    "evidence_ref": "synthetic-example-no-license-claim"
+  },
+  "capabilities": {
+    "executable_code": false,
+    "network": false,
+    "filesystem": false,
+    "credentials": false,
+    "declared_effects": [
+      "DECLARE_GEOMETRY_SURFACE"
+    ]
+  },
+  "validation": {
+    "state": "UNVALIDATED",
+    "evidence_refs": [],
+    "validated_against": []
+  },
+  "provenance": {
+    "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

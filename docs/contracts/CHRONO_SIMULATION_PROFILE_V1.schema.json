@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:chronorift:schema:simulation-profile:1",
+  "title": "Chrono Simulation Profile v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_id",
+    "version",
+    "unit_system",
+    "fixed_step_hz",
+    "tick_policy",
+    "max_frame_delta_seconds",
+    "max_substeps",
+    "interpolation",
+    "determinism_claim"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "profile_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "unit_system": {
+      "const": "SI"
+    },
+    "fixed_step_hz": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 240
+    },
+    "tick_policy": {
+      "const": "FIXED_PER_PROFILE"
+    },
+    "max_frame_delta_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "max_substeps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+    },
+    "interpolation": {
+      "type": "boolean"
+    },
+    "determinism_claim": {
+      "enum": [
+        "NOT_CLAIMED",
+        "REPEATABLE_WITHIN_PROFILE",
+        "CROSS_PLATFORM_DETERMINISTIC"
+      ]
+    },
+    "gravity_profile_ref": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "solver_profile_ref": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "physics_adapter_id": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "physics_adapter_version": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "diagnostic_overload_policy": {
+      "enum": [
+        "RECORD_AND_LIMIT",
+        "PAUSE_SIMULATION",
+        "REDUCE_NONESSENTIAL_WORK"
+      ]
+    }
+  }
+}
